@@ -1,0 +1,1373 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#05070f">
+<meta name="description" content="TurboDrop — send files at full speed with global encrypted P2P, or switch to a temporary Gofile cloud link.">
+<title>TurboDrop — Fast P2P &amp; Cloud File Sharing</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop stop-color='%2322d3ee'/%3E%3Cstop offset='.5' stop-color='%233b82f6'/%3E%3Cstop offset='1' stop-color='%238b5cf6'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Cpath d='M36 8 16 36h13l-3 20 22-30H35z' fill='%23fff'/%3E%3C/svg%3E">
+<script>
+(function(){try{var t=localStorage.getItem('turbodrop.theme');document.documentElement.classList.toggle('dark',t?t==='dark':true);}catch(e){document.documentElement.classList.add('dark');}})();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config={darkMode:'class',theme:{extend:{fontFamily:{sans:['Inter','ui-sans-serif','system-ui','sans-serif'],display:['"Space Grotesk"','Inter','sans-serif'],mono:['"JetBrains Mono"','ui-monospace','monospace']}}}};
+</script>
+<style>
+:root{--bg:#f6f6f7;--bg-soft:#ffffff;--header:#f6f6f7;--text:#0a0a0a;--text-2:#262626;--muted:#6b7280;--faint:#9ca3af;--card:#ffffff;--card-2:#fafafa;--card-solid:#ffffff;--border:#e7e7ea;--border-2:#d6d6db;--field:#ffffff;--field-focus:#ffffff;--track:#ececef;--accent:#2563eb;--accent-2:#0891b2;--accent-3:#7c3aed;--accent-soft:#eff4ff;--success:#059669;--success-soft:#ecfdf5;--danger:#dc2626;--danger-soft:#fef2f2;--warn:#b45309;--warn-soft:#fffbeb;--shadow:0 1px 2px rgba(16,24,40,.04),0 10px 30px -18px rgba(16,24,40,.14);--glow-1:transparent;--glow-2:transparent;--glow-3:transparent;--grid:transparent;--code-bg:#f1f5f9;--grad-1:#0284c7;--grad-2:#2563eb;--grad-3:#7c3aed;--mode-bg:transparent;--mode-border:#bfdbfe;--glare:rgba(37,99,235,.14);--primary-bg:#111111;--primary-bg-hover:#000000;--primary-text:#ffffff;--primary-shadow:0 6px 16px -8px rgba(0,0,0,.45);--secondary-bg:#ffffff;--secondary-bg-hover:#fafafa;--seg-bg:#111111;--seg-text:#ffffff;--seg-icon-bg:rgba(255,255,255,.14);--glint:rgba(255,255,255,.45)}
+html.dark{--bg:#0a0a0a;--bg-soft:#111111;--header:#0a0a0a;--text:#fafafa;--text-2:#d4d4d8;--muted:#a1a1aa;--faint:#71717a;--card:#121212;--card-2:#18181b;--card-solid:#141414;--border:#242428;--border-2:#3a3a40;--field:#161618;--field-focus:#1b1b1e;--track:#27272a;--accent:#60a5fa;--accent-2:#22d3ee;--accent-3:#a78bfa;--accent-soft:rgba(96,165,250,.12);--success:#34d399;--success-soft:rgba(52,211,153,.12);--danger:#f87171;--danger-soft:rgba(248,113,113,.1);--warn:#fbbf24;--warn-soft:rgba(251,191,36,.08);--shadow:0 1px 2px rgba(0,0,0,.4),0 16px 40px -24px rgba(0,0,0,.7);--glow-1:transparent;--glow-2:transparent;--glow-3:transparent;--grid:transparent;--code-bg:rgba(96,165,250,.1);--grad-1:#22d3ee;--grad-2:#60a5fa;--grad-3:#a78bfa;--mode-bg:transparent;--mode-border:rgba(96,165,250,.45);--glare:rgba(96,165,250,.2);--primary-bg:#fafafa;--primary-bg-hover:#ffffff;--primary-text:#0a0a0a;--primary-shadow:0 6px 16px -8px rgba(0,0,0,.9);--secondary-bg:#141416;--secondary-bg-hover:#1b1b1f;--seg-bg:#fafafa;--seg-text:#0a0a0a;--seg-icon-bg:rgba(0,0,0,.08);--glint:rgba(0,0,0,.18)}
+*{box-sizing:border-box}html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}body{margin:0;font-family:'Inter',ui-sans-serif,system-ui,sans-serif;background:var(--bg);color:var(--text);transition:background-color .3s,color .3s;min-height:100vh;overflow-x:hidden}button,a,input{-webkit-tap-highlight-color:transparent}button{cursor:pointer}button:disabled{cursor:not-allowed}::selection{background:var(--accent-soft)}:focus-visible{outline:2px solid var(--accent);outline-offset:2px}.hidden{display:none!important}.no-scroll{overflow:hidden}*{scrollbar-width:thin;scrollbar-color:var(--border-2) transparent}::-webkit-scrollbar{width:8px;height:8px}::-webkit-scrollbar-thumb{background:var(--border-2);border-radius:99px}::-webkit-scrollbar-track{background:transparent}
+.bg-scene{position:fixed;inset:0;z-index:-10;pointer-events:none;background:var(--bg)}
+.site-header{position:sticky;top:0;z-index:40;background:var(--header);border-bottom:1px solid var(--border)}.logo-mark{width:40px;height:40px;border-radius:12px;display:inline-flex;align-items:center;justify-content:center;color:var(--primary-text);background:var(--primary-bg);flex-shrink:0;transition:transform .55s cubic-bezier(.34,1.8,.5,1),box-shadow .3s;will-change:transform}.logo-mark svg{width:20px;height:20px;fill:currentColor}.icon-btn{position:relative;isolation:isolate;overflow:hidden;width:40px;height:40px;border-radius:12px;display:inline-flex;align-items:center;justify-content:center;color:var(--text-2);background:var(--card);border:1px solid var(--border);transition:transform .45s cubic-bezier(.34,1.56,.64,1),background .25s,color .25s,border-color .25s,box-shadow .3s;flex-shrink:0}.icon-btn:hover{color:var(--text);border-color:var(--border-2);transform:translateY(-2px);box-shadow:0 8px 18px -12px rgba(0,0,0,.3)}.icon-btn:active{transform:scale(.9)}.icon-btn svg{transition:transform .7s cubic-bezier(.34,1.8,.5,1)}.icon-pill{position:relative;isolation:isolate;overflow:hidden;height:40px;padding:0 .9rem;border-radius:12px;display:inline-flex;align-items:center;gap:.45rem;color:var(--text-2);background:var(--card);border:1px solid var(--border);font-size:.8rem;font-weight:600;transition:transform .45s cubic-bezier(.34,1.56,.64,1),border-color .25s,color .25s,box-shadow .3s;flex-shrink:0}.icon-pill:hover{color:var(--text);border-color:var(--border-2);transform:translateY(-2px);box-shadow:0 8px 18px -12px rgba(0,0,0,.3)}.icon-pill:active{transform:scale(.95)}.icon-pill svg{transition:transform .7s cubic-bezier(.22,1,.36,1)}
+.hero-badge{display:inline-flex;align-items:center;gap:.5rem;padding:.4rem .85rem;border-radius:999px;background:var(--card);border:1px solid var(--border);font-size:.72rem;font-weight:600;color:var(--muted);letter-spacing:.01em}.pulse-dot{width:7px;height:7px;border-radius:50%;background:var(--success);box-shadow:0 0 0 0 rgba(52,211,153,.6);animation:pulse 2s infinite}@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(52,211,153,.5)}70%{box-shadow:0 0 0 7px rgba(52,211,153,0)}100%{box-shadow:0 0 0 0 rgba(52,211,153,0)}}.mode-switch{display:flex;gap:.3rem;padding:.3rem;width:100%;max-width:640px;border-radius:16px;background:var(--card);border:1px solid var(--border);box-shadow:var(--shadow)}.mode-btn{position:relative;isolation:isolate;overflow:hidden;flex:1;display:flex;align-items:center;gap:.7rem;padding:.68rem .8rem;border-radius:12px;border:1px solid transparent;color:var(--muted);text-align:left;min-width:0;background:transparent;transition:transform .45s cubic-bezier(.34,1.56,.64,1),background .3s,color .3s,border-color .3s,box-shadow .3s}.mode-btn:hover{color:var(--text)}.mode-btn:active{transform:scale(.985)}.mode-btn.active{background:var(--seg-bg);color:var(--seg-text);border-color:transparent;box-shadow:0 8px 20px -12px rgba(0,0,0,.5)}.mode-btn.active .text-soft{color:inherit;opacity:.62}.mode-icon{width:38px;height:38px;border-radius:10px;display:inline-flex;align-items:center;justify-content:center;background:var(--card-2);border:1px solid var(--border);color:var(--muted);flex-shrink:0;transition:background .3s,color .3s,border-color .3s,box-shadow .3s}.mode-btn.active .mode-icon{background:var(--seg-icon-bg);color:var(--seg-text);border-color:transparent}.mode-check{margin-left:auto;width:20px;height:20px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;background:var(--seg-text);color:var(--seg-bg);opacity:0;transform:scale(.4) rotate(-90deg);transition:opacity .3s,transform .45s cubic-bezier(.34,1.8,.5,1);flex-shrink:0}.mode-btn.active .mode-check{opacity:1;transform:scale(1) rotate(0)}
+.td-card{background:var(--card);border:1px solid var(--border);border-radius:16px;box-shadow:var(--shadow)}.eyebrow{display:inline-flex;align-items:center;gap:.35rem;font-size:.67rem;font-weight:700;letter-spacing:.13em;text-transform:uppercase;color:var(--accent)}.eyebrow svg{width:13px;height:13px}
+.btn{position:relative;isolation:isolate;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;gap:.45rem;padding:.66rem 1.05rem;border-radius:12px;border:1px solid var(--border-2);font-size:.86rem;font-weight:600;line-height:1.2;text-decoration:none;white-space:nowrap;background:var(--card);color:var(--text);transition:transform .45s cubic-bezier(.34,1.56,.64,1),box-shadow .3s ease,background .25s ease,color .25s ease,border-color .25s ease;user-select:none;will-change:transform}.btn svg{width:16px;height:16px;flex-shrink:0}.btn:disabled{opacity:.4;cursor:not-allowed}.btn-primary{color:var(--primary-text);background:var(--primary-bg);border-color:transparent;box-shadow:var(--primary-shadow)}.btn-primary:not(:disabled):hover{background:var(--primary-bg-hover);transform:translateY(-2px);box-shadow:0 12px 24px -12px rgba(0,0,0,.55)}.btn-secondary{color:var(--text);background:var(--secondary-bg);border-color:var(--border-2)}.btn-secondary:not(:disabled):hover{background:var(--secondary-bg-hover);border-color:var(--text);transform:translateY(-2px);box-shadow:0 10px 20px -14px rgba(0,0,0,.35)}.btn-ghost{color:var(--muted);background:transparent;border-color:transparent;box-shadow:none}.btn-ghost:not(:disabled):hover{color:var(--text);background:var(--card-2);border-color:var(--border)}.btn-ghost:not(:disabled):active{transform:scale(.95)}.btn-danger{color:var(--danger);background:var(--danger-soft);border-color:transparent}.btn-danger:not(:disabled):hover{background:rgba(220,38,38,.14);transform:translateY(-2px)}.btn-lg{padding:.86rem 1.3rem;border-radius:14px;font-size:.92rem}.btn-sm{padding:.45rem .72rem;border-radius:10px;font-size:.76rem;gap:.35rem}.btn-sm svg{width:14px;height:14px}.icon-ghost{width:30px;height:30px;border-radius:8px;display:inline-flex;align-items:center;justify-content:center;color:var(--faint);background:transparent;border:0;flex-shrink:0;transition:transform .35s cubic-bezier(.34,1.8,.5,1),background .2s,color .2s}.icon-ghost:hover{color:var(--danger);background:var(--danger-soft)}.icon-ghost:active{transform:scale(.85)}
+.role-switch{display:inline-flex;padding:3px;border-radius:12px;background:var(--card-2);border:1px solid var(--border);flex-shrink:0}.role-btn{position:relative;overflow:hidden;display:inline-flex;align-items:center;gap:.3rem;padding:.4rem .72rem;border-radius:9px;border:0;background:transparent;color:var(--muted);font-size:.75rem;font-weight:600;transition:transform .35s cubic-bezier(.34,1.8,.5,1),background .25s,color .25s}.role-btn:hover{color:var(--text)}.role-btn.active{background:var(--seg-bg);color:var(--seg-text)}
+.dropzone{position:relative;border:1.5px dashed var(--border-2);border-radius:14px;background:var(--card-2);padding:2rem 1.1rem;text-align:center;cursor:pointer;transition:transform .4s cubic-bezier(.34,1.56,.64,1),border-color .25s,background .25s;overflow:hidden;outline:none}.dropzone:hover,.dropzone:focus-visible{border-color:var(--accent);background:var(--accent-soft);transform:translateY(-2px)}.dropzone.drag-over{border-color:var(--accent);border-style:solid;box-shadow:0 0 0 5px var(--accent-soft),0 16px 40px -24px rgba(59,130,246,.6);background:var(--accent-soft)}.dropzone.drag-over .dropzone-icon{transform:translateY(-4px) scale(1.06)}.dropzone-icon{width:56px;height:56px;border-radius:14px;display:inline-flex;align-items:center;justify-content:center;color:var(--primary-text);background:var(--primary-bg);box-shadow:var(--primary-shadow);transition:transform .5s cubic-bezier(.34,1.8,.5,1)}.dropzone-icon svg{width:25px;height:25px}.kbd{font-family:'JetBrains Mono',monospace;font-size:.62rem;padding:.1rem .32rem;border-radius:.32rem;background:var(--card);border:1px solid var(--border-2);color:var(--muted)}
+.file-list{display:flex;flex-direction:column;gap:.5rem}.file-row{display:flex;align-items:center;gap:.7rem;padding:.6rem .7rem;border:1px solid var(--border);background:var(--card-2);border-radius:.9rem}.file-icon{width:36px;height:36px;border-radius:11px;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;background:var(--accent-soft);color:var(--accent)}.file-icon svg{width:18px;height:18px}.fi-image{background:rgba(14,165,233,.13);color:#0ea5e9}.fi-video{background:rgba(139,92,246,.14);color:#8b5cf6}.fi-audio{background:rgba(245,158,11,.14);color:#d97706}.fi-pdf{background:rgba(239,68,68,.12);color:#ef4444}.fi-archive{background:rgba(249,115,22,.13);color:#ea580c}.fi-code{background:rgba(20,184,166,.13);color:#0d9488}.fi-text{background:rgba(59,130,246,.12);color:#3b82f6}.fi-cloud{background:var(--accent-soft);color:var(--accent)}.file-name{font-size:.82rem;font-weight:600;color:var(--text);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.file-meta{font-size:.68rem;color:var(--faint);margin-top:1px}
+.conn-card{padding:1rem 1.05rem;border-radius:1.1rem;border:1px solid var(--border);background:var(--card-2);position:relative;overflow:hidden}.conn-card::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--faint);opacity:.6}.conn-card.conn-waiting::before{background:#f59e0b}.conn-card.conn-connecting::before{background:var(--accent)}.conn-card.conn-connected::before{background:var(--success)}.conn-card.conn-error::before{background:var(--danger)}.conn-dot{width:10px;height:10px;border-radius:50%;margin-top:6px;flex-shrink:0;background:var(--faint)}.conn-dot.waiting{background:#f59e0b;box-shadow:0 0 0 0 rgba(245,158,11,.5);animation:pulseWarn 1.7s infinite}.conn-dot.connecting{background:var(--accent);box-shadow:0 0 0 0 rgba(59,130,246,.5);animation:pulseBlue 1.2s infinite}.conn-dot.connected{background:var(--success);box-shadow:0 0 10px rgba(52,211,153,.7)}.conn-dot.error{background:var(--danger);box-shadow:0 0 10px rgba(248,113,113,.5)}@keyframes pulseWarn{0%{box-shadow:0 0 0 0 rgba(245,158,11,.45)}70%{box-shadow:0 0 0 8px rgba(245,158,11,0)}100%{box-shadow:0 0 0 0 rgba(245,158,11,0)}}@keyframes pulseBlue{0%{box-shadow:0 0 0 0 rgba(59,130,246,.5)}70%{box-shadow:0 0 0 8px rgba(59,130,246,0)}100%{box-shadow:0 0 0 0 rgba(59,130,246,0)}}.enc-badge{display:inline-flex;align-items:center;gap:.3rem;font-size:.65rem;font-weight:700;letter-spacing:.04em;color:var(--success);background:var(--success-soft);border:1px solid rgba(52,211,153,.25);padding:.3rem .55rem;border-radius:999px;flex-shrink:0}.steps{display:flex;gap:.35rem}.step{flex:1;display:flex;align-items:center;justify-content:center;gap:.3rem;padding:.4rem .35rem;border-radius:.65rem;border:1px solid var(--border);background:transparent;color:var(--faint);font-size:.65rem;font-weight:600;text-align:center;line-height:1.2;transition:.2s}.step-num{display:inline-flex;width:15px;height:15px;border-radius:50%;align-items:center;justify-content:center;font-size:.58rem;border:1px solid currentColor;flex-shrink:0}.step.active{color:var(--accent);border-color:var(--mode-border);background:var(--accent-soft)}.step.done{color:var(--success);border-color:rgba(52,211,153,.22);background:var(--success-soft)}.step.error{color:var(--danger);border-color:rgba(248,113,113,.25);background:var(--danger-soft)}
+.room-code-display{font-size:1.45rem;font-weight:700;letter-spacing:.06em;color:var(--text);line-height:1}.progress-track{height:10px;border-radius:999px;background:var(--track);overflow:hidden;position:relative}.progress-track-sm{height:6px}.progress-fill{height:100%;width:0%;border-radius:inherit;background:var(--accent);transition:width .18s linear;position:relative;overflow:hidden}.progress-fill::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.38),transparent);transform:translateX(-100%);animation:shimmer 1.7s infinite}.progress-fill.complete{background:var(--success)}.progress-fill.complete::after{display:none}.progress-fill.error{background:var(--danger)}@keyframes shimmer{to{transform:translateX(100%)}}.stat-tile{min-width:0;padding:.6rem .65rem;border-radius:.8rem;background:var(--card-2);border:1px solid var(--border)}.stat-label{display:block;font-size:.62rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--faint)}.stat-value{display:block;margin-top:3px;font-family:'JetBrains Mono',monospace;font-weight:600;font-size:.8rem;color:var(--text);line-height:1.3;overflow-wrap:anywhere}.fallback-banner{padding:.8rem .95rem;border-radius:1rem;border:1px dashed var(--border-2);background:var(--card-2);font-size:.8rem;color:var(--muted);transition:.3s}.fallback-banner.strong{border-color:rgba(245,158,11,.5);border-style:solid;background:var(--warn-soft);color:var(--text)}.fallback-link{display:inline-flex;align-items:center;gap:.25rem;color:var(--accent);font-weight:700;background:none;border:0;padding:0;font-size:inherit;vertical-align:baseline;text-align:left}.fallback-link:hover{text-decoration:underline}.fallback-banner.strong .fallback-link{color:var(--warn)}.fallback-link svg{width:13px;height:13px}
+.link-box{display:flex;align-items:center;gap:.5rem;background:var(--field);border:1px solid var(--border);border-radius:.9rem;padding:.5rem .5rem .5rem .85rem;min-width:0}.link-text{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:.76rem;color:var(--muted)}.step-line{height:1px;background:var(--border);flex:1}
+.qr-box{width:180px;height:180px;background:#fff;border-radius:16px;padding:10px;display:flex;align-items:center;justify-content:center;margin:0 auto;box-shadow:0 10px 28px -14px rgba(0,0,0,.35);flex-shrink:0}.qr-box canvas,.qr-box img{display:block!important;width:160px!important;height:160px!important}.qr-box img{display:none!important}.qr-fallback span{font-size:.72rem;color:#334155;text-align:center;line-height:1.5;font-weight:600}
+.success-icon{width:60px;height:60px;border-radius:20px;display:flex;align-items:center;justify-content:center;color:#fff;background:linear-gradient(135deg,#10b981,#22d3ee);box-shadow:0 16px 34px -14px rgba(16,185,129,.75),inset 0 1px 0 rgba(255,255,255,.35)}.success-icon svg{width:28px;height:28px;stroke-width:2.5}.error-card{display:flex;gap:.8rem;align-items:flex-start;padding:1rem;border-radius:1rem;border:1px solid rgba(248,113,113,.28);background:var(--danger-soft)}.error-card .err-icon{width:38px;height:38px;border-radius:12px;display:flex;align-items:center;justify-content:center;flex-shrink:0;background:rgba(248,113,113,.16);color:var(--danger)}
+.chat-card{overflow:hidden}.chat-body{border-top:1px solid var(--border);padding:.85rem}.chat-card.collapsed .chat-body{display:none}.chat-chevron{transition:transform .2s;flex-shrink:0}.chat-card.collapsed .chat-chevron{transform:rotate(180deg)}.chat-messages{height:15rem;overflow-y:auto;display:flex;flex-direction:column;gap:.55rem;padding:.15rem .1rem .55rem}.chat-empty{display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;color:var(--faint);font-size:.78rem;text-align:center;gap:.4rem}.chat-bubble{max-width:90%;border-radius:1rem;padding:.5rem .7rem;font-size:.82rem;line-height:1.45;border:1px solid var(--border);word-break:break-word}.chat-bubble.me{align-self:flex-end;background:linear-gradient(135deg,rgba(37,99,235,.95),rgba(99,102,241,.95));color:#fff;border-color:transparent;border-bottom-right-radius:.3rem}.chat-bubble.peer{align-self:flex-start;background:var(--card-2);color:var(--text);border-bottom-left-radius:.3rem}.chat-bubble.system{align-self:center;max-width:100%;background:transparent;border:0;color:var(--faint);font-size:.68rem;text-align:center;padding:.1rem .3rem}.chat-link{text-decoration:underline;text-underline-offset:2px;word-break:break-all}.chat-bubble.peer .chat-link{color:var(--accent)}.chat-meta{display:flex;justify-content:flex-end;align-items:center;gap:.45rem;margin-top:.25rem;font-size:.62rem;opacity:.72}.chat-copy{display:inline-flex;align-items:center;justify-content:center;background:none;border:0;padding:2px;color:inherit;opacity:.72;cursor:pointer}.chat-copy:hover{opacity:1}.chat-copy svg{width:12px;height:12px}.chat-unread{min-width:18px;height:18px;padding:0 5px;border-radius:99px;background:var(--accent);color:#fff;font-size:.62rem;font-weight:700;display:inline-flex;align-items:center;justify-content:center}
+.field{width:100%;background:var(--field);border:1px solid var(--border-2);border-radius:.85rem;padding:.7rem .9rem;color:var(--text);font-size:.88rem;outline:none;transition:.18s}.field::placeholder{color:var(--faint)}.field:focus{border-color:var(--accent);box-shadow:0 0 0 4px var(--accent-soft);background:var(--field-focus)}.field[readonly]{opacity:.75}.label{display:block;font-size:.76rem;font-weight:600;color:var(--text-2)}.hint{font-size:.7rem;line-height:1.55;color:var(--faint)}
+.modal-backdrop{position:fixed;inset:0;z-index:80;display:flex;align-items:center;justify-content:center;padding:1rem;background:rgba(2,6,23,.62);overflow-y:auto}.modal-card{width:100%;max-width:34rem;max-height:calc(100vh - 2rem);overflow-y:auto;background:var(--bg-soft);border:1px solid var(--border-2);border-radius:1.5rem;box-shadow:0 40px 100px -24px rgba(0,0,0,.7);animation:modalIn .22s cubic-bezier(.22,1,.36,1) both}.drawer{position:fixed;top:0;right:0;bottom:0;z-index:70;width:min(100%,26rem);display:flex;flex-direction:column;background:var(--bg-soft);border-left:1px solid var(--border-2);box-shadow:-30px 0 80px -30px rgba(0,0,0,.55);transform:translateX(105%);visibility:hidden;transition:transform .28s cubic-bezier(.22,1,.36,1),visibility .28s}.drawer.open{transform:translateX(0);visibility:visible}.drawer-backdrop{position:fixed;inset:0;z-index:65;background:rgba(2,6,23,.5)}.history-item{padding:.9rem;border-radius:1rem;border:1px solid var(--border);background:var(--card-2)}@keyframes modalIn{from{opacity:0;transform:translateY(10px) scale(.98)}to{opacity:1;transform:none}}
+#toastContainer{position:fixed;z-index:95;left:50%;bottom:calc(1rem + env(safe-area-inset-bottom,0px));transform:translateX(-50%);display:flex;flex-direction:column;gap:.5rem;width:min(calc(100vw - 1.5rem),26rem);pointer-events:none}.toast{pointer-events:auto;display:flex;align-items:flex-start;gap:.6rem;padding:.72rem .85rem;border-radius:1rem;border:1px solid var(--border-2);background:var(--card-solid);color:var(--text);box-shadow:var(--shadow);font-size:.82rem;line-height:1.4;animation:toastIn .26s cubic-bezier(.22,1,.36,1) both}.toast.out{animation:toastOut .2s ease both}.toast-icon{flex-shrink:0;margin-top:2px}.toast-success .toast-icon{color:var(--success)}.toast-error .toast-icon{color:var(--danger)}.toast-warning .toast-icon{color:var(--warn)}.toast-info .toast-icon{color:var(--accent)}@keyframes toastIn{from{opacity:0;transform:translateY(10px) scale(.97)}to{opacity:1;transform:none}}@keyframes toastOut{to{opacity:0;transform:translateY(6px) scale(.97)}}
+.spin{animation:spin 1s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}.animate-in{animation:panelIn .3s ease both}@keyframes panelIn{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+@media (max-width:639px){.mode-btn{padding:.62rem .6rem;gap:.5rem;border-radius:14px}.mode-icon{width:32px;height:32px;border-radius:10px}.mode-icon svg{width:17px;height:17px}.mode-check{display:none}.step{font-size:.58rem;padding:.38rem .2rem;gap:.2rem}.room-code-display{font-size:1.25rem}.qr-box{width:164px;height:164px;padding:8px}.qr-box canvas,.qr-box img{width:148px!important;height:148px!important}.stat-tile{padding:.5rem .45rem}.stat-value{font-size:.7rem}.chat-messages{height:13rem}}
+
+/* ============ MOTION SYSTEM: one unique animation per button ============ */
+.btn:not(:disabled):active{transform:scale(.955)}
+.td-ripple{position:absolute;left:var(--rx);top:var(--ry);width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:currentColor;opacity:0;pointer-events:none;z-index:-1;transform:scale(0);animation:tdRipple .65s cubic-bezier(.22,1,.36,1) forwards}
+@keyframes tdRipple{0%{transform:scale(0);opacity:.24}70%{opacity:.1}100%{transform:scale(var(--rs,18));opacity:0}}
+.animate-in{animation:tdPanelIn .45s cubic-bezier(.22,1,.36,1) both}
+@keyframes tdPanelIn{from{opacity:0;transform:translateY(8px) scale(.995)}to{opacity:1;transform:none}}
+
+/* 1. Brand logo: elastic pop + lightning zap */
+#brandHome:hover .logo-mark{transform:rotate(-8deg) scale(1.08) translateY(-2px);box-shadow:0 10px 20px -10px rgba(0,0,0,.55)}
+#brandHome:hover .logo-mark svg{animation:tdZap .65s cubic-bezier(.34,1.8,.5,1)}
+@keyframes tdZap{0%{transform:none}35%{transform:scale(1.4) rotate(-18deg)}65%{transform:scale(.9) rotate(8deg)}100%{transform:none}}
+#brandHome:active .logo-mark{animation:tdLogoPop .5s cubic-bezier(.34,1.8,.5,1)}
+@keyframes tdLogoPop{0%{transform:scale(1)}35%{transform:scale(.82) rotate(14deg)}70%{transform:scale(1.1) rotate(-6deg)}100%{transform:scale(1)}}
+
+/* 2. Recent links pill: accent wipe from left + clock unwind */
+#historyOpenBtn::before{content:'';position:absolute;inset:0;z-index:-1;background:var(--accent-soft);transform:translateX(-101%);transition:transform .45s cubic-bezier(.22,1,.36,1)}
+#historyOpenBtn:hover::before{transform:translateX(0)}
+#historyOpenBtn:hover{color:var(--accent);border-color:var(--accent)}
+#historyOpenBtn:hover svg{transform:rotate(-360deg)}
+#historyOpenBtn:active{transform:scale(.93)}
+
+/* 3. Settings gear: spring tilt + 180 degree gear spin */
+#settingsOpenBtn:hover{transform:translateY(-2px) rotate(-6deg);color:var(--accent);border-color:var(--accent)}
+#settingsOpenBtn:hover svg{transform:rotate(180deg) scale(1.08)}
+#settingsOpenBtn:active{transform:scale(.86) rotate(12deg)}
+
+/* 4. Theme toggle: color invert + sun spin */
+#themeToggle:hover{background:var(--text);color:var(--bg);border-color:var(--text)}
+#themeToggle:hover svg{transform:rotate(180deg) scale(1.12)}
+#themeToggle:active{transform:rotate(-25deg) scale(.84)}
+
+/* 5. P2P tab: lightning sheen sweep + bolt charge */
+.mode-btn[data-mode="p2p"] .mode-icon svg{transition:transform .45s cubic-bezier(.34,1.8,.5,1)}
+.mode-btn[data-mode="p2p"]:hover .mode-icon svg{transform:rotate(-12deg) scale(1.25) skewX(-8deg)}
+.mode-btn[data-mode="p2p"]::after{content:'';position:absolute;top:-20%;bottom:-20%;left:-45%;width:35%;z-index:-1;pointer-events:none;background:linear-gradient(100deg,transparent,var(--glare),transparent);transform:skewX(-22deg);opacity:0}
+.mode-btn[data-mode="p2p"]:hover::after{animation:tdBoltSweep .7s ease-out}
+@keyframes tdBoltSweep{0%{left:-45%;opacity:0}15%{opacity:1}100%{left:130%;opacity:0}}
+
+/* 6. Cloud tab: soft cushion scale-in + cloud drift */
+.mode-btn[data-mode="cloud"]::before{content:'';position:absolute;inset:0;z-index:-1;background:var(--accent-soft);opacity:0;transform:scale(.9);transition:opacity .3s,transform .4s cubic-bezier(.34,1.56,.64,1)}
+.mode-btn[data-mode="cloud"]:hover::before{opacity:1;transform:scale(1)}
+.mode-btn[data-mode="cloud"]:not(.active):hover{color:var(--accent)}
+.mode-btn[data-mode="cloud"] .mode-icon svg{transition:transform .6s cubic-bezier(.34,1.8,.5,1)}
+.mode-btn[data-mode="cloud"]:hover .mode-icon svg{transform:translate(3px,-4px) scale(1.18)}
+.mode-btn[data-mode="cloud"]:active{transform:translateY(1px) scale(.985)}
+
+/* 7. Copy code: rubber stamp press + wipe highlight */
+#copyP2PCode::before{content:'';position:absolute;inset:0;z-index:-1;background:var(--accent-soft);transform:scaleX(0);transform-origin:left;transition:transform .35s cubic-bezier(.22,1,.36,1)}
+#copyP2PCode:hover::before{transform:scaleX(1)}
+#copyP2PCode:hover{color:var(--accent);border-color:var(--accent);transform:translateY(0) scale(1.04);box-shadow:0 0 0 3px var(--accent-soft)}
+#copyP2PCode svg{transition:transform .4s cubic-bezier(.34,1.8,.5,1)}
+#copyP2PCode:hover svg{transform:rotate(-10deg) scale(1.18)}
+#copyP2PCode:not(:disabled):active{animation:tdStamp .38s cubic-bezier(.3,1.4,.6,1)}
+@keyframes tdStamp{0%{transform:scale(1.04)}40%{transform:scale(.88) translateY(2px)}100%{transform:scale(1.04)}}
+
+/* Primary buttons: diagonal light glint */
+.btn-primary::before{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(105deg,transparent 32%,var(--glint) 50%,transparent 68%);transform:translateX(-120%);transition:transform .7s cubic-bezier(.22,1,.36,1)}
+.btn-primary:not(:disabled):hover::before{transform:translateX(120%)}
+#copyP2PCode.btn-primary::before{display:none}
+
+/* 8. Copy link (wide): underline draw from center */
+#copyP2PLinkWide::after{content:'';position:absolute;left:12%;right:12%;bottom:5px;height:1.5px;background:currentColor;transform:scaleX(0);transform-origin:center;transition:transform .35s cubic-bezier(.22,1,.36,1)}
+#copyP2PLinkWide:hover::after{transform:scaleX(1)}
+#copyP2PLinkWide:hover{color:var(--accent);transform:translateY(-1px)}
+
+/* 9. All copy buttons: icon twist */
+.btn[data-copy] svg{transition:transform .4s cubic-bezier(.34,1.8,.5,1)}
+.btn[data-copy]:not(:disabled):hover svg{transform:rotate(-12deg) scale(1.15)}
+.btn[data-copy]:not(:disabled):active svg{transform:rotate(12deg) scale(.88)}
+
+/* 10. Chat header: curtain reveal + chevron spin + bubble wobble */
+#chatToggle{position:relative;isolation:isolate;overflow:hidden;transition:transform .35s cubic-bezier(.34,1.56,.64,1)}
+#chatToggle::before{content:'';position:absolute;inset:0;z-index:-1;background:var(--card-2);transform:scaleY(0);transform-origin:top;transition:transform .4s cubic-bezier(.22,1,.36,1)}
+#chatToggle:hover::before{transform:scaleY(1)}
+#chatToggle:hover .chat-chevron{animation:tdChevronSpin .6s cubic-bezier(.34,1.56,.64,1)}
+@keyframes tdChevronSpin{to{transform:rotate(-360deg)}}
+#chatToggle .lucide-message-square{transition:transform .45s cubic-bezier(.34,1.8,.5,1)}
+#chatToggle:hover .lucide-message-square{transform:rotate(-10deg) scale(1.15)}
+#chatToggle:active{transform:scale(.985);background:var(--card-2)}
+
+/* 11. Send clipboard: sliding tint + clipboard snap */
+#sendClipboardBtn::before{content:'';position:absolute;inset:0;z-index:-1;background:var(--accent-soft);transform:scaleX(0);transform-origin:left;transition:transform .35s cubic-bezier(.22,1,.36,1)}
+#sendClipboardBtn:hover::before{transform:scaleX(1)}
+#sendClipboardBtn:hover{color:var(--accent);border-color:var(--accent)}
+#sendClipboardBtn svg{transition:transform .5s cubic-bezier(.34,1.8,.5,1)}
+#sendClipboardBtn:hover svg{transform:rotate(-14deg) scale(1.2)}
+#sendClipboardBtn:active svg{animation:tdClipSnap .45s cubic-bezier(.34,1.8,.5,1)}
+@keyframes tdClipSnap{0%{transform:rotate(-14deg) scale(1.2)}45%{transform:rotate(8deg) scale(.86)}100%{transform:rotate(-14deg) scale(1.2)}}
+
+/* 12. Chat send: paper plane takeoff loop + squash */
+#chatForm button[type="submit"]:hover{transform:translateY(-2px) scale(1.04)}
+#chatForm button[type="submit"] svg{transition:transform .4s cubic-bezier(.34,1.8,.5,1)}
+#chatForm button[type="submit"]:hover svg{animation:tdSendFly .6s cubic-bezier(.4,0,.2,1)}
+@keyframes tdSendFly{0%{transform:translate(0,0) rotate(0);opacity:1}45%{transform:translate(14px,-14px) rotate(20deg);opacity:0}50%{transform:translate(-12px,12px) rotate(-15deg);opacity:0}100%{transform:translate(0,0) rotate(0);opacity:1}}
+#chatForm button[type="submit"]:active{transform:scale(.9)}
+
+/* 13. Recent links buttons: clock unwind + bottom line */
+.btn[data-action="open-history"]::after{content:'';position:absolute;left:0;right:0;bottom:0;height:2px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .4s cubic-bezier(.22,1,.36,1)}
+.btn[data-action="open-history"]:hover::after{transform:scaleX(1)}
+.btn[data-action="open-history"] svg{transition:transform .6s cubic-bezier(.34,1.8,.5,1)}
+.btn[data-action="open-history"]:hover svg{transform:rotate(-360deg)}
+
+/* 14. History close: swivel door rotate */
+#historyCloseBtn:hover{background:var(--danger-soft);color:var(--danger);border-color:transparent;transform:rotate(90deg) scale(1.05)}
+#historyCloseBtn:active{transform:rotate(90deg) scale(.85)}
+
+/* 15. History clear: trash rumble */
+#historyClearBtn:hover{background:var(--danger-soft);border-color:transparent;transform:translateY(-1px)}
+#historyClearBtn:hover svg{animation:tdTrashShake .5s cubic-bezier(.36,.07,.19,.97)}
+@keyframes tdTrashShake{10%,90%{transform:translateX(-1px) rotate(-6deg)}20%,80%{transform:translateX(2px) rotate(6deg)}30%,50%,70%{transform:translateX(-3px) rotate(-8deg)}40%,60%{transform:translateX(3px) rotate(8deg)}}
+#historyClearBtn:active{transform:scale(.93)}
+
+/* 16. Settings close: full button spin + color invert */
+#settingsCloseBtn:hover{background:var(--text);color:var(--bg);border-color:var(--text);transform:rotate(-90deg) scale(1.06)}
+#settingsCloseBtn:active{transform:rotate(90deg) scale(.86)}
+
+/* 17. Settings reset: 3D tilt + counter-rotate */
+#settingsResetBtn:hover{transform:perspective(300px) rotateX(12deg) translateY(-1px);background:var(--card-2);color:var(--accent);border-color:var(--accent)}
+#settingsResetBtn svg{transition:transform .6s cubic-bezier(.34,1.56,.64,1)}
+#settingsResetBtn:hover svg{transform:rotate(-180deg)}
+#settingsResetBtn:active svg{transform:rotate(-360deg)}
+
+/* 18. Save settings: check pop */
+#settingsForm button[type="submit"] svg{transition:transform .5s cubic-bezier(.34,1.8,.5,1)}
+#settingsForm button[type="submit"]:hover svg{transform:scale(1.25) rotate(-8deg)}
+#settingsForm button[type="submit"]:active{transform:scale(.95)}
+
+/* 19. Role switch: arrows launch up / drop down */
+.role-btn svg{transition:transform .45s cubic-bezier(.34,1.8,.5,1)}
+.role-btn[data-role="send"]:hover svg{transform:translateY(-3px) scale(1.1)}
+.role-btn[data-role="send"]:active svg{animation:tdArrowUp .5s cubic-bezier(.34,1.56,.64,1)}
+@keyframes tdArrowUp{0%{transform:translateY(0);opacity:1}45%{transform:translateY(-7px);opacity:.2}50%{transform:translateY(6px);opacity:0}100%{transform:translateY(0);opacity:1}}
+.role-btn[data-role="receive"]:hover svg{transform:translateY(3px) scale(1.1)}
+.role-btn[data-role="receive"]:active svg{animation:tdArrowDown .5s cubic-bezier(.34,1.56,.64,1)}
+@keyframes tdArrowDown{0%{transform:translateY(0);opacity:1}45%{transform:translateY(7px);opacity:.2}50%{transform:translateY(-6px);opacity:0}100%{transform:translateY(0);opacity:1}}
+
+/* 20. Remove file: X twists and collapses */
+.icon-ghost svg{transition:transform .4s cubic-bezier(.34,1.8,.5,1)}
+.icon-ghost:hover svg{transform:rotate(90deg) scale(1.15)}
+.icon-ghost:active svg{transform:rotate(180deg) scale(.8)}
+
+/* 21. Clear file list: trash tilt */
+.btn[data-action="clear-p2p-files"]:hover svg,.btn[data-action="clear-cloud-files"]:hover svg{animation:tdTrashTilt .45s ease}
+@keyframes tdTrashTilt{0%{transform:none}40%{transform:rotate(-20deg) scale(1.1)}100%{transform:none}}
+
+/* 22. Create room: radio tower emits pulsing rings */
+.btn[data-action="create-room"]::after{content:'';position:absolute;left:50%;top:50%;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;border:1.5px solid currentColor;opacity:0;z-index:-1;pointer-events:none}
+.btn[data-action="create-room"]:not(:disabled):hover::after{animation:tdTowerRing 1s ease-out infinite}
+@keyframes tdTowerRing{0%{transform:scale(1);opacity:.55}100%{transform:scale(30);opacity:0}}
+.btn[data-action="create-room"]:not(:disabled):hover .lucide-radio-tower{animation:tdTowerPing .9s ease-in-out infinite}
+@keyframes tdTowerPing{0%,100%{transform:scale(1)}50%{transform:scale(1.16) rotate(-6deg)}}
+.btn[data-action="create-room"]:not(:disabled):active{transform:scale(.965)}
+
+/* 23. Connect: link snaps + button kicks */
+#joinRoomForm button[type="submit"] svg{transition:transform .5s cubic-bezier(.34,1.8,.5,1)}
+#joinRoomForm button[type="submit"]:hover svg{transform:rotate(-45deg) scale(1.2)}
+#joinRoomForm button[type="submit"]:active{transform:scale(.95) rotate(-1.5deg)}
+
+/* 24. Fallback inline link: arrow slide + underline */
+.fallback-link{position:relative;transition:transform .3s}
+.fallback-link:hover{text-decoration:none}
+.fallback-link::after{content:'';position:absolute;left:0;right:0;bottom:-1px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .35s cubic-bezier(.22,1,.36,1)}
+.fallback-link:hover::after{transform:scaleX(1)}
+.fallback-link svg{transition:transform .35s cubic-bezier(.34,1.8,.5,1)}
+.fallback-link:hover svg{transform:translateX(4px)}
+.fallback-link:active svg{transform:translateX(9px)}
+
+/* 25. Cancel buttons: X rotate, no lift */
+.btn[data-action="cancel-host"] svg,.btn[data-action="cancel-join"] svg,.btn[data-action="cancel-transfer"] svg{transition:transform .4s cubic-bezier(.34,1.8,.5,1)}
+.btn[data-action="cancel-host"]:hover svg,.btn[data-action="cancel-join"]:hover svg,.btn[data-action="cancel-transfer"]:hover svg{transform:rotate(90deg) scale(1.1)}
+.btn[data-action="cancel-host"]:active,.btn[data-action="cancel-join"]:active,.btn[data-action="cancel-transfer"]:active{transform:scale(.95)}
+
+/* 26. Danger buttons: skew jitter */
+.btn-danger[data-action="cancel-transfer"]:hover,.btn-danger[data-action="cloud-cancel"]:hover{animation:tdDangerJitter .45s cubic-bezier(.36,.07,.19,.97);border-color:currentColor}
+@keyframes tdDangerJitter{0%,100%{transform:none}20%{transform:translateX(-2px) skewX(-4deg)}40%{transform:translateX(2px) skewX(3deg)}60%{transform:translateX(-1px) skewX(-2deg)}80%{transform:translateX(1px) skewX(1deg)}}
+
+/* 27. New transfer / start over: icon turn */
+.btn[data-action="new-p2p"] svg{transition:transform .5s cubic-bezier(.34,1.8,.5,1)}
+.btn[data-action="new-p2p"]:hover svg{transform:rotate(90deg) scale(1.1)}
+.btn-secondary[data-action="new-p2p"]:hover svg{transform:rotate(-180deg)}
+.btn[data-action="new-p2p"]:active{transform:scale(.95)}
+
+/* 28. Open chat: bubble bounce */
+.btn[data-action="open-chat"] svg{transition:transform .45s cubic-bezier(.34,1.8,.5,1)}
+.btn[data-action="open-chat"]:hover svg{transform:scale(1.2) rotate(-8deg)}
+.btn[data-action="open-chat"]:active{transform:scale(.95)}
+
+/* 29. Download buttons: arrow dives into tray */
+.btn[data-action="download-all"]:hover svg,a.btn[download]:hover svg{animation:tdDownloadDive .6s cubic-bezier(.34,1.8,.5,1)}
+@keyframes tdDownloadDive{0%{transform:none}40%{transform:translateY(5px) scale(.9)}55%{transform:translateY(-6px) scale(1.15)}100%{transform:none}}
+
+/* 30. Retry buttons: refresh spin (opposite directions) */
+.btn[data-action="p2p-retry"] svg,.btn[data-action="cloud-retry"] svg{transition:transform .6s cubic-bezier(.34,1.8,.5,1)}
+.btn[data-action="p2p-retry"]:hover svg{transform:rotate(180deg)}
+.btn[data-action="cloud-retry"]:hover svg{transform:rotate(-180deg)}
+.btn[data-action="p2p-retry"]:active svg{transform:rotate(360deg)}
+.btn[data-action="cloud-retry"]:active svg{transform:rotate(-360deg)}
+
+/* 31. Cloud upload: cloud lifts and settles */
+.btn[data-action="cloud-upload"] svg{transition:transform .6s cubic-bezier(.34,1.8,.5,1)}
+.btn[data-action="cloud-upload"]:not(:disabled):hover svg{animation:tdCloudLift .8s cubic-bezier(.34,1.56,.64,1)}
+@keyframes tdCloudLift{0%{transform:none}40%{transform:translateY(-5px) scale(1.2)}70%{transform:translateY(1px) scale(1.06)}100%{transform:none}}
+.btn[data-action="cloud-upload"]:not(:disabled):active{transform:scale(.96) translateY(1px)}
+
+/* 32. Upload more / start over in cloud: plus turn left, reset turn right */
+.btn[data-action="cloud-reset"] svg,.btn[data-action="cloud-new"] svg{transition:transform .55s cubic-bezier(.34,1.8,.5,1)}
+.btn[data-action="cloud-reset"]:hover svg{transform:rotate(-90deg)}
+.btn[data-action="cloud-new"]:hover svg{transform:rotate(90deg) scale(1.15)}
+.btn[data-action="cloud-reset"]:active,.btn[data-action="cloud-new"]:active{transform:scale(.94)}
+
+/* 33. "Send via Cloud Drop" secondary: cloud floats up */
+.btn-secondary[data-action="switch-cloud"] svg{transition:transform .45s cubic-bezier(.34,1.8,.5,1)}
+.btn-secondary[data-action="switch-cloud"]:hover svg{transform:translateY(-2px) scale(1.15)}
+
+/* 34. External links: arrow shoots out and re-enters */
+a.btn[target="_blank"] svg{transition:transform .45s cubic-bezier(.34,1.8,.5,1)}
+a.btn[target="_blank"]:hover svg{animation:tdExternalShoot .55s cubic-bezier(.34,1.56,.64,1)}
+@keyframes tdExternalShoot{0%{transform:none;opacity:1}40%{transform:translate(8px,-8px) scale(1.1);opacity:0}41%{transform:translate(-8px,8px) scale(.9);opacity:0}100%{transform:none;opacity:1}}
+
+/* 35. Small copy icons (chat + toast): bounce twist */
+.chat-copy{transition:transform .3s cubic-bezier(.34,1.8,.5,1)}
+.chat-copy:hover{transform:scale(1.2) rotate(-6deg)}
+.chat-copy:active{transform:scale(.85)}
+
+/* 36. Dropzone: lift + icon glide */
+.dropzone:hover .dropzone-icon svg,.dropzone:focus-visible .dropzone-icon svg{transform:translateY(-3px) scale(1.1)}
+.dropzone:active .dropzone-icon{transform:scale(.9)}
+.dropzone-icon svg{transition:transform .5s cubic-bezier(.34,1.8,.5,1)}
+
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body class="min-h-screen antialiased">
+<div class="bg-scene" aria-hidden="true"></div>
+<header class="site-header">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+    <button id="brandHome" type="button" class="flex items-center gap-2.5 group text-left" aria-label="TurboDrop home">
+      <span class="logo-mark"><i data-lucide="zap"></i></span>
+      <span class="flex flex-col items-start leading-none">
+        <span class="font-display font-bold text-[19px] tracking-tight text-main">Turbo<span class="text-gradient">Drop</span></span>
+        <span class="hidden min-[380px]:block text-[8.5px] font-semibold tracking-[0.22em] text-soft mt-1.5">DIRECT · FAST · PRIVATE</span>
+      </span>
+    </button>
+    <div class="flex items-center gap-1.5 sm:gap-2">
+      <button id="historyOpenBtn" type="button" class="icon-pill" aria-label="Open recent cloud links" aria-expanded="false"><i data-lucide="history" class="w-4 h-4"></i><span class="hidden sm:inline">Recent links</span></button>
+      <button id="settingsOpenBtn" type="button" class="icon-btn" aria-label="Open settings" title="Settings"><i data-lucide="settings-2" class="w-[18px] h-[18px]"></i></button>
+      <button id="themeToggle" type="button" class="icon-btn" aria-label="Switch color theme" title="Switch theme"><i data-lucide="sun" class="w-[18px] h-[18px]"></i></button>
+    </div>
+  </div>
+</header>
+
+<main class="max-w-6xl mx-auto px-4 sm:px-6 pb-10">
+  <section class="pt-9 sm:pt-14 pb-6 sm:pb-8 text-center relative">
+    <div class="hero-badge max-w-full text-center"><span class="pulse-dot shrink-0"></span><span class="min-w-0">No sign-up <span class="text-soft">·</span> Browser-to-browser speed <span class="text-soft">·</span> Cloud fallback</span></div>
+    <h1 class="font-display font-bold tracking-tight text-[2.35rem] leading-[1.08] sm:text-6xl mt-5 text-main">Drop it. <span class="text-gradient">Turbo it.</span></h1>
+    <p class="mt-4 max-w-2xl mx-auto text-muted text-[.95rem] sm:text-lg leading-relaxed">Send files at full speed, browser to browser. Receiver offline? Switch to a temporary cloud link in one click.</p>
+    <div class="mode-switch mx-auto mt-7" role="tablist" aria-label="Transfer mode">
+      <button type="button" class="mode-btn active" data-mode="p2p" role="tab" aria-selected="true">
+        <span class="mode-icon"><i data-lucide="zap" class="w-[18px] h-[18px]"></i></span>
+        <span class="min-w-0"><span class="block font-display font-semibold text-[.86rem] sm:text-[.95rem] leading-tight">P2P Direct</span><span class="block text-[.62rem] sm:text-[.7rem] text-soft mt-0.5 truncate"><span class="sm:hidden">Zero storage</span><span class="hidden sm:inline">Global · high speed · zero storage</span></span></span>
+        <span class="mode-check"><i data-lucide="check" class="w-3 h-3"></i></span>
+      </button>
+      <button type="button" class="mode-btn" data-mode="cloud" role="tab" aria-selected="false">
+        <span class="mode-icon"><i data-lucide="cloud" class="w-[18px] h-[18px]"></i></span>
+        <span class="min-w-0"><span class="block font-display font-semibold text-[.86rem] sm:text-[.95rem] leading-tight">Cloud Drop</span><span class="block text-[.62rem] sm:text-[.7rem] text-soft mt-0.5 truncate"><span class="sm:hidden">Temporary link</span><span class="hidden sm:inline">Temporary link · via Gofile</span></span></span>
+        <span class="mode-check"><i data-lucide="check" class="w-3 h-3"></i></span>
+      </button>
+    </div>
+  </section>
+
+  <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6 items-start">
+    <section class="lg:col-span-7 xl:col-span-8 min-w-0">
+      <div id="p2pPanel" class="td-card p-4 min-[420px]:p-5 sm:p-7"><div id="p2pPrimary"></div></div>
+      <div id="cloudPanel" class="td-card p-4 min-[420px]:p-5 sm:p-7 hidden"><div id="cloudPrimary"></div></div>
+    </section>
+
+    <aside class="lg:col-span-5 xl:col-span-4 space-y-5 min-w-0">
+      <div id="p2pShareCard" class="td-card p-5 hidden">
+        <div class="flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2.5 min-w-0"><span class="w-9 h-9 rounded-xl bg-accent-soft text-accent inline-flex items-center justify-center shrink-0"><i data-lucide="qr-code" class="w-[18px] h-[18px]"></i></span><div class="min-w-0"><p class="font-display font-semibold text-[.95rem] text-main leading-tight">Share this room</p><p id="p2pWaitHint" class="text-[.68rem] text-soft mt-0.5">Keep this tab open.</p></div></div>
+          <span class="inline-flex items-center gap-1.5 text-[.62rem] font-bold uppercase tracking-wider text-warn shrink-0"><span class="w-1.5 h-1.5 rounded-full bg-current animate-pulse"></span>Live</span>
+        </div>
+        <div class="mt-4 flex items-center justify-between gap-2 flex-wrap">
+          <span id="p2pRoomCode" class="room-code-display font-mono">TURBO-0000</span>
+          <button id="copyP2PCode" type="button" class="btn btn-secondary btn-sm" data-copy=""><i data-lucide="copy"></i>Copy code</button>
+        </div>
+        <div class="mt-3 link-box"><i data-lucide="link-2" class="w-3.5 h-3.5 text-soft shrink-0"></i><span id="p2pShareLink" class="link-text font-mono"></span><button id="copyP2PLink" type="button" class="btn btn-primary btn-sm shrink-0" data-copy="" aria-label="Copy share link"><i data-lucide="copy"></i>Copy link</button></div>
+        <div class="mt-4 flex flex-col items-center">
+          <div id="p2pQr" class="qr-box"></div>
+          <p class="text-[.7rem] text-soft text-center mt-3 leading-relaxed">Scan with a phone camera, or send the link to your receiver. The room stays open while this tab is open.</p>
+        </div>
+        <button type="button" class="btn btn-ghost btn-sm w-full mt-2" data-copy="" id="copyP2PLinkWide"><i data-lucide="copy"></i>Copy shareable link</button>
+      </div>
+
+      <div id="chatCard" class="td-card chat-card hidden">
+        <button id="chatToggle" type="button" class="w-full flex items-center gap-2.5 p-4 text-left" aria-expanded="true" aria-controls="chatBody">
+          <span class="w-9 h-9 rounded-xl bg-accent-soft text-accent inline-flex items-center justify-center shrink-0"><i data-lucide="message-square" class="w-[17px] h-[17px]"></i></span>
+          <span class="min-w-0 flex-1"><span class="flex items-center gap-1.5 font-display font-semibold text-[.92rem] text-main leading-tight">Quick Chat &amp; Clipboard</span><span class="flex items-center gap-1.5 text-[.68rem] text-success mt-0.5 font-medium"><span class="w-1.5 h-1.5 rounded-full bg-current"></span>Direct to your peer</span></span>
+          <span id="chatUnread" class="chat-unread hidden">0</span>
+          <i data-lucide="chevron-up" class="chat-chevron w-4 h-4 text-soft"></i>
+        </button>
+        <div id="chatBody" class="chat-body">
+          <div id="chatMessages" class="chat-messages" aria-live="polite"></div>
+          <div class="flex items-center justify-between gap-2 mt-1 mb-2">
+            <button id="sendClipboardBtn" type="button" class="btn btn-ghost btn-sm !px-2"><i data-lucide="clipboard"></i>Send clipboard</button>
+            <span class="text-[.64rem] text-soft inline-flex items-center gap-1"><i data-lucide="lock" class="w-3 h-3"></i>Peer-to-peer only</span>
+          </div>
+          <form id="chatForm" class="flex items-center gap-2" autocomplete="off">
+            <label for="chatInput" class="sr-only">Message</label>
+            <input id="chatInput" type="text" class="field !py-2.5 !text-[.82rem]" placeholder="Send a message, link, or password…" maxlength="2000" autocomplete="off">
+            <button type="submit" class="btn btn-primary !px-3.5 !py-2.5 shrink-0" aria-label="Send message"><i data-lucide="send"></i></button>
+          </form>
+        </div>
+      </div>
+
+      <div id="p2pInfoCard" class="td-card p-5">
+        <p class="eyebrow"><i data-lucide="sparkles"></i>Why P2P Direct</p>
+        <h3 class="font-display font-semibold text-[1.02rem] text-main mt-2 leading-snug">Your files skip the cloud.</h3>
+        <div class="mt-4 space-y-3.5">
+          <div class="flex items-start gap-3"><span class="w-8 h-8 rounded-[10px] bg-accent-soft text-accent inline-flex items-center justify-center shrink-0"><i data-lucide="zap" class="w-4 h-4"></i></span><div><p class="text-[.8rem] font-semibold text-main">Full-speed, chunked streaming</p><p class="text-[.72rem] text-muted mt-0.5 leading-relaxed">Files stream as raw binary chunks up to 128 KB with live backpressure control. Same-Wi-Fi transfers use the full speed of your local link while memory stays calm.</p></div></div>
+          <div class="flex items-start gap-3"><span class="w-8 h-8 rounded-[10px] bg-success-soft text-success inline-flex items-center justify-center shrink-0"><i data-lucide="shield-check" class="w-4 h-4"></i></span><div><p class="text-[.8rem] font-semibold text-main">Encrypted browser to browser</p><p class="text-[.72rem] text-muted mt-0.5 leading-relaxed">WebRTC encrypts the data channel in transit. Nothing is stored on a TurboDrop server.</p></div></div>
+          <div class="flex items-start gap-3"><span class="w-8 h-8 rounded-[10px] bg-warn-soft text-warn inline-flex items-center justify-center shrink-0"><i data-lucide="globe" class="w-4 h-4"></i></span><div><p class="text-[.8rem] font-semibold text-main">Works across networks</p><p class="text-[.72rem] text-muted mt-0.5 leading-relaxed">Global STUN servers help peers connect across continents. Add TURN in Settings for strict NATs.</p></div></div>
+        </div>
+      </div>
+
+      <div id="cloudInfoCard" class="td-card p-5 hidden">
+        <p class="eyebrow"><i data-lucide="cloud"></i>Cloud Drop</p>
+        <h3 class="font-display font-semibold text-[1.02rem] text-main mt-2 leading-snug">A link that works while you are offline.</h3>
+        <p class="text-[.78rem] text-muted mt-2 leading-relaxed">Files upload straight from your browser to Gofile. Multiple files land in one folder with one share link.</p>
+        <div class="mt-4 space-y-2.5 text-[.76rem] text-muted">
+          <p class="flex items-center gap-2"><i data-lucide="circle-check" class="w-3.5 h-3.5 text-success shrink-0"></i>Guest uploads work with no account</p>
+          <p class="flex items-center gap-2"><i data-lucide="circle-check" class="w-3.5 h-3.5 text-success shrink-0"></i>One link for every file in the drop</p>
+          <p class="flex items-center gap-2"><i data-lucide="circle-check" class="w-3.5 h-3.5 text-success shrink-0"></i>Instant QR code for phone transfers</p>
+        </div>
+        <button type="button" class="btn btn-secondary w-full mt-4" data-action="open-history"><i data-lucide="history"></i>Recent cloud links</button>
+        <p class="hint mt-3">Cloud drops are temporary and handled under Gofile's terms. Links can expire after inactivity.</p>
+      </div>
+    </aside>
+  </div>
+</main>
+
+<footer class="max-w-6xl mx-auto px-4 sm:px-6 pb-8 text-center">
+  <p class="text-[.7rem] text-soft leading-relaxed">TurboDrop · In P2P mode, files never touch a storage server. Cloud Drop links are hosted temporarily by Gofile.</p>
+</footer>
+
+<input type="file" id="p2pFileInput" multiple class="hidden" aria-hidden="true" tabindex="-1">
+<input type="file" id="cloudFileInput" multiple class="hidden" aria-hidden="true" tabindex="-1">
+
+<div id="historyBackdrop" class="drawer-backdrop hidden"></div>
+<aside id="historyDrawer" class="drawer" role="dialog" aria-modal="true" aria-labelledby="historyTitle" aria-hidden="true" inert>
+  <div class="flex items-center justify-between gap-3 px-5 py-4 border-b border-subtle">
+    <div class="flex items-center gap-2.5 min-w-0"><span class="w-9 h-9 rounded-xl bg-accent-soft text-accent inline-flex items-center justify-center shrink-0"><i data-lucide="history" class="w-[18px] h-[18px]"></i></span><div><h2 id="historyTitle" class="font-display font-semibold text-base text-main leading-tight">Recent Cloud Links</h2><p class="text-[.68rem] text-soft mt-0.5"><span id="historyCount">0</span> saved in this browser</p></div></div>
+    <button id="historyCloseBtn" type="button" class="icon-btn" aria-label="Close recent links"><i data-lucide="x" class="w-4 h-4"></i></button>
+  </div>
+  <div id="historyList" class="flex-1 overflow-y-auto p-4 space-y-3"></div>
+  <div class="px-4 py-3 border-t border-subtle flex items-center justify-between gap-3">
+    <p class="text-[.68rem] text-soft">Saved locally only. Clearing never deletes files from Gofile.</p>
+    <button id="historyClearBtn" type="button" class="btn btn-ghost btn-sm shrink-0" style="color:var(--danger)"><i data-lucide="trash-2"></i>Clear</button>
+  </div>
+</aside>
+
+<div id="settingsBackdrop" class="modal-backdrop hidden">
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+    <div class="flex items-center justify-between gap-3 px-5 sm:px-6 py-4 border-b border-subtle sticky top-0 z-10" style="background:var(--bg-soft)">
+      <div class="flex items-center gap-2.5"><span class="w-9 h-9 rounded-xl bg-accent-soft text-accent inline-flex items-center justify-center shrink-0"><i data-lucide="settings-2" class="w-[18px] h-[18px]"></i></span><div><h2 id="settingsTitle" class="font-display font-semibold text-base text-main leading-tight">Settings</h2><p class="text-[.68rem] text-soft mt-0.5">Stored only in this browser</p></div></div>
+      <button id="settingsCloseBtn" type="button" class="icon-btn" aria-label="Close settings"><i data-lucide="x" class="w-4 h-4"></i></button>
+    </div>
+    <form id="settingsForm" class="p-5 sm:p-6 space-y-5" novalidate>
+      <section>
+        <div class="flex items-center gap-2"><i data-lucide="shield-check" class="w-4 h-4 text-accent"></i><h3 class="font-display font-semibold text-[.95rem] text-main">Advanced Network Settings</h3></div>
+        <p class="hint mt-1.5">P2P uses PeerJS Cloud signaling and four public STUN servers by default. If you are behind a strict corporate or symmetric NAT, add your own TURN relay.</p>
+        <div class="mt-3.5 space-y-3">
+          <div><label for="turnUrlInput" class="label">TURN server URL <span class="text-soft font-normal">(optional)</span></label><input id="turnUrlInput" type="text" class="field font-mono !text-[.8rem] mt-1.5" placeholder="turn:global.turn.example.com:3478" autocomplete="off" autocapitalize="off" spellcheck="false"><p class="hint mt-1">Use <span class="font-mono">turn:</span> or <span class="font-mono">turns:</span>. Add more servers, separated by commas.</p></div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div><label for="turnUserInput" class="label">TURN username</label><input id="turnUserInput" type="text" class="field mt-1.5" placeholder="username" autocomplete="off" spellcheck="false"></div>
+            <div><label for="turnCredInput" class="label">TURN credential</label><input id="turnCredInput" type="password" class="field mt-1.5" placeholder="password or secret" autocomplete="new-password"></div>
+          </div>
+          <p class="hint">New P2P connections use these settings. Retry or create a new room after saving.</p>
+        </div>
+      </section>
+      <div class="step-line"></div>
+      <section>
+        <div class="flex items-center gap-2"><i data-lucide="cloud" class="w-4 h-4 text-accent"></i><h3 class="font-display font-semibold text-[.95rem] text-main">Gofile Cloud Drop</h3></div>
+        <div class="mt-3.5"><label for="gofileTokenInput" class="label">Custom Gofile API token <span class="text-soft font-normal">(optional)</span></label><input id="gofileTokenInput" type="password" class="field font-mono !text-[.8rem] mt-1.5" placeholder="Leave empty for guest uploads" autocomplete="off" autocapitalize="off" spellcheck="false"><p class="hint mt-1.5">Leave this empty and TurboDrop creates an anonymous Gofile guest session for each drop. Add your own token to tie uploads to your Gofile account. The token is never hardcoded and is sent only to Gofile.</p></div>
+      </section>
+      <div class="flex flex-col-reverse sm:flex-row sm:items-center justify-between gap-3 pt-1">
+        <button id="settingsResetBtn" type="button" class="btn btn-ghost btn-sm"><i data-lucide="rotate-ccw"></i>Reset all settings</button>
+        <button type="submit" class="btn btn-primary"><i data-lucide="check"></i>Save settings</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div id="toastContainer" aria-live="polite" aria-atomic="false"></div>
+<div id="srAnnounce" class="sr-only" aria-live="polite"></div>
+<script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="https://unpkg.com/lucide@latest"></script>
+<script>
+'use strict';
+const $=(s,r=document)=>r.querySelector(s);
+const $$=(s,r=document)=>Array.from(r.querySelectorAll(s));
+const STUN_URLS=['stun:stun.l.google.com:19302','stun:stun1.l.google.com:19302','stun:stun2.l.google.com:19302','stun:global.stun.twilio.com:3478'];
+const READ_SLAB_SIZE=1024*1024, MAX_CHUNK_SIZE=128*1024, MIN_CHUNK_SIZE=64*1024, HIGH_WATER=4*1024*1024, LOW_WATER=1024*1024, FALLBACK_DELAY_MS=30000;
+const GOFILE_UPLOAD_URL='https://upload.gofile.io/uploadfile';
+const ROOM_ALPHABET='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+const LS={theme:'turbodrop.theme',settings:'turbodrop.settings.v1',history:'turbodrop.history.v1'};
+const FILE_ICONS={image:'file-image',video:'file-video',audio:'file-audio',pdf:'file-text',archive:'file-archive',code:'file-code',text:'file-text',file:'file'};
+
+const state={
+  mode:'p2p',
+  settings:{turnUrls:'',turnUsername:'',turnCredential:'',gofileToken:''},
+  history:[],
+  p2p:{role:'send',phase:'idle',roomCode:null,roomInput:'',shareUrl:null,peer:null,peerReady:false,conn:null,files:[],transfer:null,error:null,everConnected:false,autoJoinRetries:0,roomCollisionRetries:0,runId:0,connectAttempt:0,fallbackTimer:null,fallbackStrong:false,connectTimer:null,pendingReady:null,pendingAck:null,activeFileIndex:-1,lastUiAt:0,qrRoomCode:null},
+  cloud:{phase:'idle',files:[],folderId:null,authToken:null,isGuest:true,results:[],nextIndex:0,totalBytes:0,bytesDone:0,meter:null,xhr:null,error:null,downloadPage:null,runId:0,lastUiAt:0},
+  chat:{messages:[],collapsed:false,unread:0}
+};
+const handledOpens=new WeakSet();
+
+function escapeHtml(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function uid(){try{if(crypto&&crypto.randomUUID)return crypto.randomUUID();}catch(e){}return Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,10);}
+function makeAbortError(msg){try{return new DOMException(msg||'Cancelled','AbortError');}catch(e){const err=new Error(msg||'Cancelled');err.name='AbortError';return err;}}
+function formatBytes(bytes,decimals=1){bytes=Number(bytes)||0;if(bytes<1024)return Math.round(bytes)+' B';const units=['KB','MB','GB','TB'];let v=bytes,i=-1;do{v/=1024;i++;}while(v>=1024&&i<units.length-1);return v.toFixed(v>=100?0:v>=10?1:decimals)+' '+units[i];}
+function formatSpeed(bps){if(!isFinite(bps)||bps<=0)return '—';if(bps>=1048576)return (bps/1048576).toFixed(bps>=10485760?1:2)+' MB/s';if(bps>=1024)return Math.round(bps/1024)+' KB/s';return Math.round(bps)+' B/s';}
+function formatEta(sec){if(!isFinite(sec)||sec<0)return '—';if(sec<1)return '<1s';if(sec<60)return Math.ceil(sec)+'s';const m=Math.floor(sec/60),s=Math.ceil(sec%60);if(m>=60)return Math.floor(m/60)+'h '+(m%60)+'m';return m+'m '+String(s).padStart(2,'0')+'s';}
+function formatHistoryDate(ts){const d=new Date(Number(ts)||Date.now());try{return d.toLocaleString(undefined,{month:'short',day:'numeric',hour:'2-digit',minute:'2-digit'});}catch(e){return d.toISOString().slice(0,16).replace('T',' ');}}
+function setText(id,text){const el=document.getElementById(id);if(el)el.textContent=text;}
+function setWidth(id,width){const el=document.getElementById(id);if(el)el.style.width=width;}
+function refreshIcons(){try{if(window.lucide&&typeof window.lucide.createIcons==='function')window.lucide.createIcons();}catch(e){}}
+function storageGet(key){try{return localStorage.getItem(key);}catch(e){return null;}}
+function storageSet(key,val){try{localStorage.setItem(key,val);return true;}catch(e){return false;}}
+function storageRemove(key){try{localStorage.removeItem(key);}catch(e){}}
+function safeUrl(url){const s=String(url||'').trim();return /^https?:\/\/[^\s]+$/i.test(s)?s:'#';}
+function linkify(text){return escapeHtml(text).replace(/(https?:\/\/[^\s<]+)/g,u=>'<a class="chat-link" href="'+u+'" target="_blank" rel="noopener noreferrer">'+u+'</a>');}
+function fileKey(f){return [f.name||'',f.size||0,f.lastModified||0].join('|');}
+function getFileKind(name='',type=''){const ext=String(name).split('.').pop().toLowerCase();if(String(type).startsWith('image/')||['png','jpg','jpeg','gif','webp','svg','bmp','heic','avif'].includes(ext))return 'image';if(String(type).startsWith('video/')||['mp4','mov','mkv','webm','avi','m4v'].includes(ext))return 'video';if(String(type).startsWith('audio/')||['mp3','wav','ogg','flac','m4a','aac'].includes(ext))return 'audio';if(ext==='pdf'||type==='application/pdf')return 'pdf';if(['zip','rar','7z','tar','gz','bz2'].includes(ext))return 'archive';if(['js','ts','jsx','tsx','html','css','json','py','java','c','cpp','h','go','rs','php','sh','xml','yml','yaml','sql'].includes(ext))return 'code';if(['doc','docx','txt','md','rtf','xls','xlsx','csv','ppt','pptx','odt'].includes(ext))return 'text';return 'file';}
+function fileIconHtml(name,type){const kind=getFileKind(name,type);return '<span class="file-icon fi-'+kind+'"><i data-lucide="'+FILE_ICONS[kind]+'"></i></span>';}
+function announce(msg){const el=$('#srAnnounce');if(el)el.textContent=msg;}
+
+class SpeedMeter{constructor(windowMs=2200){this.windowMs=windowMs;this.samples=[];this.speed=0;}reset(bytes=0){const now=performance.now();this.samples=[{t:now,b:bytes}];this.speed=0;}sample(bytes){const now=performance.now();this.samples.push({t:now,b:bytes});while(this.samples.length>2&&now-this.samples[0].t>this.windowMs)this.samples.shift();const first=this.samples[0];const dt=(now-first.t)/1000;if(dt>0.06){const inst=Math.max(0,(bytes-first.b)/dt);this.speed=this.speed>0?this.speed*0.5+inst*0.5:inst;}return this.speed;}}
+
+/* Toast feedback */
+const TOAST_ICONS={success:'circle-check',error:'circle-alert',warning:'triangle-alert',info:'info'};
+function showToast(message,type='info',duration=3200){
+  const container=$('#toastContainer');if(!container)return;
+  const el=document.createElement('div');el.className='toast toast-'+type;el.setAttribute('role',type==='error'?'alert':'status');
+  el.innerHTML='<i data-lucide="'+(TOAST_ICONS[type]||'info')+'" class="w-[17px] h-[17px] toast-icon"></i><div class="flex-1 min-w-0 break-words">'+escapeHtml(message)+'</div><button type="button" class="chat-copy -mr-0.5 mt-0.5" aria-label="Dismiss notification"><i data-lucide="x" class="w-4 h-4"></i></button>';
+  const remove=()=>{if(!el.isConnected)return;el.classList.add('out');setTimeout(()=>el.remove(),220);};
+  const closeBtn=el.querySelector('button');if(closeBtn)closeBtn.addEventListener('click',remove);
+  container.appendChild(el);while(container.children.length>4)container.firstElementChild.remove();refreshIcons();setTimeout(remove,duration);
+}
+
+/* Web Audio chime, synthesized so there are no external audio files */
+let audioCtx=null;
+function unlockAudio(){try{const Ctx=window.AudioContext||window.webkitAudioContext;if(!Ctx)return;audioCtx=audioCtx||new Ctx();if(audioCtx.state==='suspended')audioCtx.resume();}catch(e){}}
+function playChime(kind='success'){
+  try{const Ctx=window.AudioContext||window.webkitAudioContext;if(!Ctx)return;audioCtx=audioCtx||new Ctx();if(audioCtx.state==='suspended')audioCtx.resume();
+    const notes=kind==='receive'?[659.25,783.99,987.77]:[523.25,659.25,783.99];const base=audioCtx.currentTime+0.03;
+    notes.forEach((freq,i)=>{const osc=audioCtx.createOscillator(),gain=audioCtx.createGain();osc.type=i===notes.length-1?'triangle':'sine';osc.frequency.value=freq;const t=base+i*0.095;gain.gain.setValueAtTime(0.0001,t);gain.gain.exponentialRampToValueAtTime(0.085,t+0.02);gain.gain.exponentialRampToValueAtTime(0.0001,t+0.38);osc.connect(gain);gain.connect(audioCtx.destination);osc.start(t);osc.stop(t+0.4);});
+  }catch(e){}
+}
+
+/* Clipboard helpers */
+async function copyText(text){
+  const value=String(text??'');
+  try{if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(value);return true;}}catch(e){}
+  try{const ta=document.createElement('textarea');ta.value=value;ta.setAttribute('readonly','');ta.style.position='fixed';ta.style.top='-1000px';ta.style.opacity='0';document.body.appendChild(ta);ta.select();ta.setSelectionRange(0,value.length);const ok=document.execCommand('copy');ta.remove();return ok;}catch(e){return false;}
+}
+
+/* Theme */
+function renderThemeButton(){const btn=$('#themeToggle');if(!btn)return;const dark=document.documentElement.classList.contains('dark');btn.innerHTML='<i data-lucide="'+(dark?'sun':'moon')+'" class="w-[18px] h-[18px]"></i>';btn.setAttribute('aria-label',dark?'Switch to light theme':'Switch to dark theme');btn.title=dark?'Switch to light theme':'Switch to dark theme';refreshIcons();}
+function toggleTheme(){const dark=!document.documentElement.classList.contains('dark');document.documentElement.classList.toggle('dark',dark);storageSet(LS.theme,dark?'dark':'light');const meta=document.querySelector('meta[name="theme-color"]');if(meta)meta.setAttribute('content',dark?'#05070f':'#eef2fb');renderThemeButton();}
+
+/* Settings persistence */
+function loadSettings(){try{const raw=storageGet(LS.settings);if(!raw)return;const s=JSON.parse(raw);if(s&&typeof s==='object'){['turnUrls','turnUsername','turnCredential','gofileToken'].forEach(k=>{if(typeof s[k]==='string')state.settings[k]=s[k];});}}catch(e){}}
+function saveSettingsToStorage(){storageSet(LS.settings,JSON.stringify(state.settings));}
+function parseIceUrls(raw){
+  const parts=String(raw||'').split(/[\n,\s]+/).map(s=>s.trim()).filter(Boolean);const out=[];
+  for(const part of parts){if(/^turns?:|^stuns?:/i.test(part)){out.push(part);}else if(/^[a-z][a-z0-9+.-]*:\/\//i.test(part)){return null;}else{out.push('turn:'+part);}}
+  return out;
+}
+function getIceServers(){
+  const servers=STUN_URLS.map(url=>({urls:url}));const custom=parseIceUrls(state.settings.turnUrls);
+  if(custom&&custom.length){const entry={urls:custom};if(state.settings.turnUsername)entry.username=state.settings.turnUsername;if(state.settings.turnCredential)entry.credential=state.settings.turnCredential;servers.push(entry);}
+  return servers;
+}
+function peerOptions(){return {debug:1,config:{iceServers:getIceServers()}};}
+
+/* Recent cloud links history */
+function loadHistory(){try{const raw=storageGet(LS.history);const arr=raw?JSON.parse(raw):[];if(!Array.isArray(arr))return;state.history=arr.filter(h=>h&&typeof h.url==='string'&&/^https?:\/\//i.test(h.url)).slice(0,25).map(h=>({id:String(h.id||uid()),url:h.url,files:Array.isArray(h.files)?h.files.map(String).slice(0,20):[],count:Number(h.count)||(Array.isArray(h.files)?h.files.length:1),size:Number(h.size)||0,createdAt:Number(h.createdAt)||Date.now()}));}catch(e){state.history=[];}}
+function persistHistory(){storageSet(LS.history,JSON.stringify(state.history));}
+function addHistoryEntry(entry){state.history=[entry,...state.history.filter(h=>h.id!==entry.id)].slice(0,25);persistHistory();renderHistory();}
+function renderHistory(){
+  const list=$('#historyList');if(!list)return;const countEl=$('#historyCount');if(countEl)countEl.textContent=String(state.history.length);
+  if(!state.history.length){list.innerHTML='<div class="flex flex-col items-center justify-center text-center py-14 px-5"><span class="w-14 h-14 rounded-2xl bg-inset border border-subtle inline-flex items-center justify-center text-soft"><i data-lucide="history" class="w-6 h-6"></i></span><p class="font-display font-semibold text-main mt-4">No cloud links yet</p><p class="text-[.78rem] text-muted mt-1.5 max-w-[15rem] leading-relaxed">Upload a drop in Cloud Drop mode and its link will be saved here automatically.</p></div>';refreshIcons();return;}
+  list.innerHTML=state.history.map(h=>{
+    const names=Array.isArray(h.files)?h.files:[];const count=Math.max(Number(h.count)||0,names.length||1);const first=names.slice(0,2).join(' · ');const title=count<=2?first:(first?first+' +'+(count-Math.min(2,names.length))+' more':'Cloud drop');const url=safeUrl(h.url);
+    return '<article class="history-item"><div class="flex items-start gap-3"><span class="file-icon fi-cloud"><i data-lucide="cloud"></i></span><div class="min-w-0 flex-1"><p class="text-[.82rem] font-semibold text-main truncate" title="'+escapeHtml(names.join(', '))+'">'+escapeHtml(title)+'</p><p class="text-[.68rem] text-soft mt-1">'+count+' file'+(count===1?'':'s')+' · '+formatBytes(h.size)+' · '+escapeHtml(formatHistoryDate(h.createdAt))+'</p></div></div><div class="mt-3 link-box"><span class="link-text font-mono">'+escapeHtml(url)+'</span></div><div class="mt-2.5 flex flex-wrap gap-2"><button type="button" class="btn btn-primary btn-sm" data-copy="'+escapeHtml(url)+'"><i data-lucide="copy"></i>Copy</button><a class="btn btn-secondary btn-sm" href="'+escapeHtml(url)+'" target="_blank" rel="noopener noreferrer"><i data-lucide="external-link"></i>Open</a></div></article>';
+  }).join('');refreshIcons();
+}
+let historyClearArmed=false, historyClearTimer=null;
+function resetHistoryClearBtn(){const btn=$('#historyClearBtn');if(!btn)return;btn.innerHTML='<i data-lucide="trash-2"></i>Clear';refreshIcons();}
+function openHistory(){$('#historyBackdrop').classList.remove('hidden');const d=$('#historyDrawer');d.classList.add('open');d.setAttribute('aria-hidden','false');d.removeAttribute('inert');$('#historyOpenBtn').setAttribute('aria-expanded','true');renderHistory();updateScrollLock();setTimeout(()=>{const c=$('#historyCloseBtn');if(c)c.focus();},60);}
+function closeHistory(){const d=$('#historyDrawer');d.classList.remove('open');d.setAttribute('aria-hidden','true');d.setAttribute('inert','');$('#historyBackdrop').classList.add('hidden');$('#historyOpenBtn').setAttribute('aria-expanded','false');historyClearArmed=false;clearTimeout(historyClearTimer);resetHistoryClearBtn();updateScrollLock();}
+function updateScrollLock(){const settingsOpen=!$('#settingsBackdrop').classList.contains('hidden');const historyOpen=$('#historyDrawer').classList.contains('open');document.body.classList.toggle('no-scroll',settingsOpen||historyOpen);}
+
+/* QR codes via qrcodejs */
+function renderQRCode(containerId,text){
+  const box=document.getElementById(containerId);if(!box)return;box.innerHTML='';box.classList.remove('qr-fallback');
+  if(typeof QRCode==='undefined'){box.classList.add('qr-fallback');box.innerHTML='<span>QR unavailable.<br>Use the link instead.</span>';return;}
+  try{new QRCode(box,{text:String(text),width:160,height:160,colorDark:'#0b1220',colorLight:'#ffffff',correctLevel:QRCode.CorrectLevel.M});}
+  catch(e){box.classList.add('qr-fallback');box.innerHTML='<span>QR unavailable.<br>Use the link instead.</span>';}
+}
+
+/* Room codes, URLs, and mode switching */
+function generateRoomCode(){let s='';try{const arr=new Uint8Array(4);crypto.getRandomValues(arr);for(let i=0;i<4;i++)s+=ROOM_ALPHABET[arr[i]%ROOM_ALPHABET.length];}catch(e){for(let i=0;i<4;i++)s+=ROOM_ALPHABET[Math.floor(Math.random()*ROOM_ALPHABET.length)];}return 'TURBO-'+s;}
+function normalizeRoomCode(raw){
+  let v=String(raw??'').trim();const m=v.match(/[#?&]room=([^&\s#]+)/i);if(m){try{v=decodeURIComponent(m[1]);}catch(e){v=m[1];}}
+  v=v.toUpperCase().replace(/\s+/g,'');if(/^[A-Z0-9]{4}$/.test(v))v='TURBO-'+v;return v;
+}
+function isValidRoomCode(code){return /^TURBO-[A-Z0-9]{4}$/.test(String(code||''));}
+function getRoomFromHash(){try{const params=new URLSearchParams(String(location.hash||'').replace(/^#/,''));return normalizeRoomCode(params.get('room')||'');}catch(e){return '';}}
+function buildShareUrl(code){return location.href.split('#')[0]+'#room='+encodeURIComponent(code);}
+function setHash(code){try{history.replaceState(null,'','#room='+encodeURIComponent(code));}catch(e){}}
+function clearHash(){try{history.replaceState(null,'',location.pathname+location.search);}catch(e){}}
+function isOverlayOpen(){return !$('#settingsBackdrop').classList.contains('hidden')||$('#historyDrawer').classList.contains('open');}
+function setMode(mode){
+  if(mode!=='p2p'&&mode!=='cloud')return;state.mode=mode;
+  $('#p2pPanel').classList.toggle('hidden',mode!=='p2p');$('#cloudPanel').classList.toggle('hidden',mode!=='cloud');
+  $('#p2pInfoCard').classList.toggle('hidden',mode!=='p2p');$('#cloudInfoCard').classList.toggle('hidden',mode!=='cloud');
+  $$('.mode-btn').forEach(btn=>{const active=btn.dataset.mode===mode;btn.classList.toggle('active',active);btn.setAttribute('aria-selected',active?'true':'false');btn.tabIndex=active?0:-1;});
+  renderP2PAside();
+}
+
+/* Shared UI builders */
+function roleSwitchHtml(){const r=state.p2p.role;return '<div class="role-switch" role="tablist" aria-label="P2P role"><button type="button" class="role-btn '+(r==='send'?'active':'')+'" data-action="p2p-role" data-role="send" role="tab" aria-selected="'+(r==='send')+'"><i data-lucide="upload" class="w-3.5 h-3.5"></i>Send</button><button type="button" class="role-btn '+(r==='receive'?'active':'')+'" data-action="p2p-role" data-role="receive" role="tab" aria-selected="'+(r==='receive')+'"><i data-lucide="download" class="w-3.5 h-3.5"></i>Receive</button></div>';}
+function dropzoneHtml(target){
+  const p2p=target==='p2p';
+  return '<div class="dropzone" role="button" tabindex="0" data-action="browse" data-target="'+target+'" aria-label="Add files: drop files here, click to browse, or paste with Ctrl+V"><div class="relative z-10"><div class="dropzone-icon"><i data-lucide="'+(p2p?'upload':'cloud-upload')+'" class="w-6 h-6"></i></div><p class="mt-4 font-display font-semibold text-[.98rem] sm:text-lg text-main">Drop files here, or <span class="text-accent">browse</span></p><p class="text-[.78rem] sm:text-sm text-muted mt-1">Any file type · Multiple files welcome</p><div class="mt-3 inline-flex items-center gap-1.5 text-[.66rem] font-medium text-soft bg-inset border border-subtle rounded-full px-3 py-1"><i data-lucide="clipboard" class="w-3 h-3"></i>or press <kbd class="kbd">Ctrl</kbd> + <kbd class="kbd">V</kbd> to paste a screenshot</div></div></div>';
+}
+function selectionListHtml(entries,removeAction,clearAction){
+  if(!entries.length)return '';
+  const total=entries.reduce((s,e)=>s+e.size,0);
+  CachedTotal=total;
+  const rows=entries.map((e,i)=>'<div class="file-row">'+fileIconHtml(e.name,e.type)+'<div class="min-w-0 flex-1"><p class="file-name" title="'+escapeHtml(e.name)+'">'+escapeHtml(e.name)+'</p><p class="file-meta">'+formatBytes(e.size)+(e.type?' · '+escapeHtml(e.type):'')+'</p></div><button type="button" class="icon-ghost" data-action="'+removeAction+'" data-index="'+i+'" aria-label="Remove '+escapeHtml(e.name)+'"><i data-lucide="x" class="w-4 h-4"></i></button></div>').join('');
+  return '<div class="mt-4"><div class="flex items-center justify-between gap-3 mb-2.5"><div class="text-[.8rem] font-semibold text-main flex items-center gap-2"><i data-lucide="paperclip" class="w-3.5 h-3.5 text-accent"></i>'+entries.length+' file'+(entries.length===1?'':'s')+' <span class="text-soft font-normal">· '+formatBytes(total)+'</span></div><button type="button" class="btn btn-ghost btn-sm" data-action="'+clearAction+'"><i data-lucide="trash-2"></i>Clear</button></div><div class="file-list max-h-64 overflow-y-auto pr-1">'+rows+'</div></div>';
+}
+var CachedTotal=0;
+
+/* P2P primary templates */
+function buildP2PPrimary(){
+  const p=state.p2p;
+  if(p.phase==='idle')return p.role==='receive'?buildP2PReceiveSetup():buildP2PSendSetup();
+  return buildP2PSession();
+}
+function buildP2PSendSetup(){
+  const entries=state.p2p.files.map(f=>({name:f.name,size:f.size,type:f.type||''}));
+  return '<div class="animate-in"><div class="flex flex-wrap items-start justify-between gap-3 mb-5"><div class="min-w-0"><p class="eyebrow"><i data-lucide="zap"></i>P2P Direct · Step 1</p><h2 class="font-display font-semibold text-[1.35rem] sm:text-2xl tracking-tight text-main mt-1.5">Send at full speed</h2><p class="text-[.82rem] sm:text-sm text-muted mt-1.5 max-w-lg leading-relaxed">Pick your files and make a private room link. They travel straight from this browser to your receiver — no cloud copy, no sign-up.</p></div>'+roleSwitchHtml()+'</div>'+dropzoneHtml('p2p')+selectionListHtml(entries,'remove-p2p-file','clear-p2p-files')+'<div class="mt-5 flex flex-col sm:flex-row sm:items-center gap-2.5"><button type="button" class="btn btn-primary btn-lg w-full sm:w-auto sm:min-w-[235px]" data-action="create-room" '+(entries.length?'':'disabled')+'><i data-lucide="radio-tower"></i>Create Room &amp; Share</button><p class="text-[.7rem] text-soft leading-relaxed sm:ml-1">Room links work across networks and continents.</p></div></div>';
+}
+function buildP2PReceiveSetup(){
+  return '<div class="animate-in"><div class="flex flex-wrap items-start justify-between gap-3 mb-5"><div class="min-w-0"><p class="eyebrow"><i data-lucide="download"></i>P2P Direct · Step 1</p><h2 class="font-display font-semibold text-[1.35rem] sm:text-2xl tracking-tight text-main mt-1.5">Receive a direct drop</h2><p class="text-[.82rem] sm:text-sm text-muted mt-1.5 max-w-lg leading-relaxed">Enter the room code from the sender, or open their share link. The transfer starts automatically once you connect.</p></div>'+roleSwitchHtml()+'</div><form id="joinRoomForm" class="p-4 sm:p-5 rounded-2xl bg-inset border border-subtle" novalidate><label for="roomCodeInput" class="label">Room code</label><div class="flex flex-col sm:flex-row gap-2.5 mt-2"><div class="relative flex-1 min-w-0"><i data-lucide="radio-tower" class="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-soft pointer-events-none"></i><input id="roomCodeInput" type="text" class="field !pl-10 font-mono uppercase tracking-wider" placeholder="TURBO-7X9K" value="'+escapeHtml(state.p2p.roomInput||'')+'" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="120" aria-label="Room code or share link"></div><button type="submit" class="btn btn-primary btn-lg sm:min-w-[135px]"><i data-lucide="link-2"></i>Connect</button></div><p class="hint mt-2.5">Tip: you can paste the whole TurboDrop share link. Short codes like <span class="font-mono text-muted">7X9K</span> work too.</p></form><div class="mt-4 grid grid-cols-1 min-[420px]:grid-cols-3 gap-2.5"><div class="flex items-center gap-2 p-2.5 rounded-xl bg-inset border border-subtle text-[.72rem] text-muted"><i data-lucide="shield-check" class="w-4 h-4 text-success shrink-0"></i>Direct &amp; encrypted</div><div class="flex items-center gap-2 p-2.5 rounded-xl bg-inset border border-subtle text-[.72rem] text-muted"><i data-lucide="zap" class="w-4 h-4 text-accent shrink-0"></i>Streamed, not uploaded</div><div class="flex items-center gap-2 p-2.5 rounded-xl bg-inset border border-subtle text-[.72rem] text-muted"><i data-lucide="message-square" class="w-4 h-4 text-accent shrink-0"></i>Chat + clipboard sync</div></div></div>';
+}
+function handshakeInfo(){
+  const p=state.p2p;const code=p.roomCode||'…';
+  switch(p.phase){
+    case 'hosting':return {cls:'waiting',dot:'waiting',title:'Waiting for Peer',sub:p.peerReady?'Room is live. Share the code or link with your receiver.':'Opening your secure room…',steps:['active','','']};
+    case 'joining':return {cls:'connecting',dot:'connecting',title:'Connecting…',sub:'Looking for room '+code+'…',steps:['done','active','']};
+    case 'connecting':return {cls:'connecting',dot:'connecting',title:'Connecting…',sub:'Receiver found. Setting up the encrypted data channel.',steps:['done','active','']};
+    case 'connected':return {cls:'connected',dot:'connected',title:'Direct P2P Connected (Encrypted)',sub:'Files travel straight between browsers over an encrypted WebRTC channel.',steps:['done','done','active']};
+    case 'sender-complete':case 'receiver-complete':return {cls:'connected',dot:'connected',title:'Direct P2P Connected (Encrypted)',sub:'Transfer complete over a direct, encrypted WebRTC channel.',steps:['done','done','done']};
+    default:{const conn=p.everConnected;return {cls:'error',dot:'error',title:'Connection interrupted',sub:'The direct link did not finish. Use Retry below, or fall back to Cloud Drop.',steps:conn?['done','done','error']:(p.role==='host'?['error','','']:['done','error',''])};}
+  }
+}
+function stepsHtml(states){const labels=['Waiting for Peer','Connecting','Connected'];return '<div class="steps mt-4" aria-label="Connection handshake">'+labels.map((label,i)=>{const s=states[i]||'';const num=s==='done'?'<i data-lucide="check" class="w-2.5 h-2.5"></i>':String(i+1);return '<div class="step '+s+'"><span class="step-num">'+num+'</span><span>'+label+'</span></div>';}).join('')+'</div>';}
+function connCardHtml(){
+  const info=handshakeInfo();const connected=info.cls==='connected';
+  return '<div class="conn-card conn-'+info.cls+'"><div class="flex items-start gap-3"><span class="conn-dot '+info.dot+'" id="p2pDot"></span><div class="min-w-0 flex-1"><h3 id="p2pStatusTitle" class="font-display font-semibold text-[.95rem] sm:text-[1.02rem] text-main leading-snug">'+escapeHtml(info.title)+'</h3><p id="p2pStatusSub" class="text-[.78rem] sm:text-[.82rem] text-muted mt-1 leading-relaxed">'+escapeHtml(info.sub)+'</p></div>'+(connected?'<span class="enc-badge"><i data-lucide="shield-check" class="w-3.5 h-3.5"></i><span class="hidden sm:inline">Encrypted</span></span>':'')+'</div>'+stepsHtml(info.steps)+'</div>';
+}
+function p2pFileRowsHtml(t,removable){
+  return t.files.map((f,i)=>{
+    const st=f.status||'queued';const bytes=Number(f.bytes)||0;const pct=f.size>0?Math.max(0,Math.min(100,bytes/f.size*100)):(st==='done'?100:0);
+    const active=st==='active';const statusLabel=st==='done'?'Sent':st==='active'?'Sending':st==='error'?'Failed':'Queued';const icon=st==='done'?'circle-check':st==='active'?'loader-circle':st==='error'?'circle-alert':'clock';
+    return '<div class="file-row">'+fileIconHtml(f.name,f.type)+'<div class="min-w-0 flex-1"><div class="flex items-center justify-between gap-2"><p class="file-name" title="'+escapeHtml(f.name)+'">'+escapeHtml(f.name)+'</p><span id="p2p-file-pct-'+i+'" class="font-mono text-[.68rem] font-semibold '+(st==='done'?'text-success':'text-accent')+'">'+Math.floor(pct)+'%</span></div><div class="progress-track progress-track-sm mt-1.5"><div id="p2p-file-bar-'+i+'" class="progress-fill '+(st==='done'?'complete':'')+'" style="width:'+pct.toFixed(1)+'%"></div></div><div class="flex items-center justify-between gap-2 mt-1"><span id="p2p-file-bytes-'+i+'" class="text-[.66rem] text-soft font-mono">'+formatBytes(bytes)+' / '+formatBytes(f.size)+'</span><span class="text-[.66rem] '+(st==='done'?'text-success':active?'text-accent':'text-soft')+' inline-flex items-center gap-1">'+(active?'<i data-lucide="loader-circle" class="w-3 h-3 spin"></i>':'')+statusLabel+'</span></div></div><i data-lucide="'+icon+'" class="w-4 h-4 shrink-0 '+(st==='done'?'text-success':active?'text-accent spin':st==='error'?'text-danger':'text-soft')+'"></i></div>';
+  }).join('');
+}
+function hostFilesMiniHtml(){
+  const files=state.p2p.files;if(!files.length)return '';const total=files.reduce((s,f)=>s+f.size,0);
+  return '<div class="mt-4"><div class="flex items-center justify-between gap-2 mb-2"><p class="text-[.76rem] font-semibold text-main">Ready to send <span class="text-soft font-normal">· '+files.length+' file'+(files.length===1?'':'s')+' · '+formatBytes(total)+'</span></p><span class="text-[.66rem] text-soft">Auto-sends on connect</span></div><div class="file-list max-h-44 overflow-y-auto pr-1">'+files.map(f=>'<div class="file-row !py-2">'+fileIconHtml(f.name,f.type)+'<div class="min-w-0 flex-1"><p class="file-name">'+escapeHtml(f.name)+'</p><p class="file-meta">'+formatBytes(f.size)+'</p></div></div>').join('')+'</div></div>';
+}
+function fallbackBannerHtml(){
+  const p=state.p2p;
+  return '<div id="p2pFallback" class="fallback-banner mt-4 '+(p.fallbackStrong?'strong':'')+'"><div class="flex items-start gap-2.5"><i data-lucide="cloud" class="w-4 h-4 text-accent shrink-0 mt-0.5"></i><p class="leading-relaxed"><span id="fallbackLead">'+(p.fallbackStrong?'Still no receiver after 30 seconds?':'Receiver not online?')+'</span> <button type="button" class="fallback-link" data-action="switch-cloud">Switch these files to Cloud Drop <i data-lucide="arrow-right"></i></button></p></div></div>';
+}
+function progressCardHtml(t,label){
+  const total=t.totalBytes||0;const done=Math.min(t.bytesDone||0,total||0);const pct=total>0?Math.min(100,done/total*100):(t.status==='complete'?100:0);
+  return '<div class="mt-5"><div class="flex items-center justify-between gap-3 mb-2"><div class="flex items-center gap-2 text-[.82rem] font-semibold text-main min-w-0"><i data-lucide="loader-circle" class="w-4 h-4 text-accent spin shrink-0"></i><span id="p2pProgressLabel" class="truncate">'+escapeHtml(label)+'</span></div><span id="p2pPercent" class="font-mono text-[.82rem] font-semibold text-accent shrink-0">'+Math.floor(pct)+'%</span></div><div class="progress-track"><div id="p2pProgressFill" class="progress-fill" style="width:'+pct.toFixed(1)+'%"></div></div><div class="grid grid-cols-3 gap-2 sm:gap-2.5 mt-3"><div class="stat-tile"><span class="stat-label">Speed</span><span id="p2pSpeed" class="stat-value">—</span></div><div class="stat-tile"><span class="stat-label">Transferred</span><span class="stat-value !text-[.68rem] sm:!text-[.76rem]"><span id="p2pDone">'+formatBytes(done)+'</span><span class="text-soft font-normal"> / '+formatBytes(total)+'</span></span></div><div class="stat-tile"><span class="stat-label">Time left</span><span id="p2pEta" class="stat-value">—</span></div></div></div>';
+}
+function buildP2PSession(){
+  const p=state.p2p,t=p.transfer,code=p.roomCode||'';
+  let body='';
+  if(p.phase==='hosting'){
+    body='<div class="mt-4 p-4 rounded-2xl bg-inset border border-subtle"><div class="flex flex-wrap items-center justify-between gap-3"><div><p class="eyebrow mb-1.5">Room code</p><div class="flex items-center gap-2 flex-wrap"><span class="room-code-display font-mono">'+escapeHtml(code)+'</span><button type="button" class="btn btn-secondary btn-sm" data-copy="'+escapeHtml(code)+'"><i data-lucide="copy"></i>Copy</button></div></div><div class="flex items-center gap-2 text-[.72rem] text-muted"><i data-lucide="'+(p.peerReady?'wifi':'loader-circle')+'" class="w-4 h-4 '+(p.peerReady?'text-success':'text-accent spin')+'"></i>'+(p.peerReady?'Signaling connected':'Reserving room…')+'</div></div><div class="mt-3 link-box"><i data-lucide="link-2" class="w-3.5 h-3.5 text-soft shrink-0"></i><span class="link-text font-mono">'+escapeHtml(p.shareUrl||buildShareUrl(code))+'</span><button type="button" class="btn btn-primary btn-sm shrink-0" data-copy="'+escapeHtml(p.shareUrl||buildShareUrl(code))+'"><i data-lucide="copy"></i>Copy link</button></div></div>'+hostFilesMiniHtml()+fallbackBannerHtml()+'<div class="mt-4 flex flex-wrap gap-2"><button type="button" class="btn btn-ghost" data-action="cancel-host"><i data-lucide="x"></i>Cancel room</button></div><p class="hint mt-3">Files send automatically the moment your receiver joins. Keep this tab open while waiting.</p>';
+  }else if(p.phase==='joining'){
+    body='<div class="mt-4 p-5 rounded-2xl bg-inset border border-subtle text-center"><div class="w-12 h-12 mx-auto rounded-2xl bg-accent-soft text-accent inline-flex items-center justify-center"><i data-lucide="radio-tower" class="w-5 h-5"></i></div><p class="font-display font-semibold text-main mt-3">Joining room <span class="font-mono text-accent">'+escapeHtml(code)+'</span></p><p class="text-[.78rem] text-muted mt-1.5 max-w-sm mx-auto leading-relaxed">Asking the sender for a direct connection. Keep this tab open — their files will appear here automatically.</p><div class="mt-4 flex justify-center"><button type="button" class="btn btn-ghost btn-sm" data-action="cancel-join"><i data-lucide="x"></i>Cancel</button></div></div>';
+  }else if(p.phase==='connecting'){
+    body='<div class="mt-4 p-5 rounded-2xl bg-inset border border-subtle text-center"><div class="w-12 h-12 mx-auto rounded-2xl bg-accent-soft text-accent inline-flex items-center justify-center"><i data-lucide="loader-circle" class="w-5 h-5 spin"></i></div><p class="font-display font-semibold text-main mt-3">Securing the direct link…</p><p class="text-[.78rem] text-muted mt-1.5 max-w-sm mx-auto leading-relaxed">Receiver found. Negotiating an encrypted WebRTC data channel — this usually takes a few seconds.</p><div class="mt-4 flex justify-center"><button type="button" class="btn btn-ghost btn-sm" data-action="cancel-transfer"><i data-lucide="x"></i>Cancel</button></div></div>';
+  }else if(p.phase==='connected'){
+    if(p.role==='host'){
+      if(t&&t.files&&t.files.length){
+        const label=t.status==='preparing'?'Handshaking with receiver…':t.status==='finishing'?'Finishing up…':'Sending files directly…';
+        body=progressCardHtml(t,label)+'<div class="mt-3 file-list max-h-72 overflow-y-auto pr-1">'+p2pFileRowsHtml(t)+'</div><div class="mt-4 flex flex-wrap items-center justify-between gap-3"><button type="button" class="btn btn-danger btn-sm" data-action="cancel-transfer"><i data-lucide="x"></i>Cancel transfer</button><p class="hint">Keep this tab open until the transfer finishes.</p></div>';
+      }else body='<div class="mt-4 p-5 rounded-2xl bg-inset border border-subtle text-center text-[.82rem] text-muted">Preparing files…</div>';
+    }else{
+      if(t&&t.files&&t.files.length){
+        body=progressCardHtml(t,'Receiving files…')+'<div class="mt-3 file-list max-h-72 overflow-y-auto pr-1">'+p2pFileRowsHtml(t)+'</div><div class="mt-4 flex flex-wrap items-center justify-between gap-3"><button type="button" class="btn btn-danger btn-sm" data-action="cancel-transfer"><i data-lucide="x"></i>Cancel transfer</button><p class="hint">Files stay in this tab until you leave the room.</p></div>';
+      }else body='<div class="mt-4 p-5 rounded-2xl bg-inset border border-subtle text-center"><div class="w-12 h-12 mx-auto rounded-2xl bg-success-soft text-success inline-flex items-center justify-center"><i data-lucide="shield-check" class="w-5 h-5"></i></div><p class="font-display font-semibold text-main mt-3">Connected! Waiting for the file list…</p><p class="text-[.78rem] text-muted mt-1.5">The sender is about to start. Keep this tab open.</p><div class="mt-4 flex justify-center"><button type="button" class="btn btn-ghost btn-sm" data-action="cancel-transfer"><i data-lucide="x"></i>Leave room</button></div></div>';
+    }
+  }else if(p.phase==='sender-complete'){
+    const total=t?t.totalBytes:0,count=t?t.files.length:0;
+    body='<div class="mt-5 text-center"><div class="success-icon mx-auto"><i data-lucide="check"></i></div><h3 class="font-display font-semibold text-xl sm:text-2xl text-main mt-4">Transfer complete</h3><p class="text-[.82rem] text-muted mt-1.5">'+count+' file'+(count===1?'':'s')+' · '+formatBytes(total)+' delivered directly to your receiver.</p></div>'+(t?'<div class="mt-4 file-list max-h-64 overflow-y-auto pr-1">'+p2pFileRowsHtml(t)+'</div>':'')+'<div class="mt-5 flex flex-wrap gap-2.5"><button type="button" class="btn btn-primary" data-action="new-p2p"><i data-lucide="plus"></i>New transfer</button><button type="button" class="btn btn-secondary" data-action="open-chat"><i data-lucide="message-square"></i>Open chat</button></div><p class="hint mt-3">Want to send more? Start a new transfer, or send a note in Quick Chat while the room is still connected.</p>';
+  }else if(p.phase==='receiver-complete'){
+    const files=t?t.files:[];const total=t?t.totalBytes:0;
+    const rows=files.map(f=>'<div class="file-row">'+fileIconHtml(f.name,f.type)+'<div class="min-w-0 flex-1"><p class="file-name" title="'+escapeHtml(f.name)+'">'+escapeHtml(f.name)+'</p><p class="file-meta">'+formatBytes(f.size)+' · ready</p></div><a class="btn btn-secondary btn-sm shrink-0" href="'+escapeHtml(f.url||'#')+'" download="'+escapeHtml(f.name)+'"><i data-lucide="download"></i>Download</a></div>').join('');
+    body='<div class="mt-5 text-center"><div class="success-icon mx-auto"><i data-lucide="check"></i></div><h3 class="font-display font-semibold text-xl sm:text-2xl text-main mt-4">Files received</h3><p class="text-[.82rem] text-muted mt-1.5">'+files.length+' file'+(files.length===1?'':'s')+' · '+formatBytes(total)+' arrived over a direct, encrypted channel.</p></div><div class="mt-4 file-list max-h-72 overflow-y-auto pr-1">'+rows+'</div><div class="mt-5 flex flex-wrap gap-2.5">'+(files.length>1?'<button type="button" class="btn btn-primary" data-action="download-all"><i data-lucide="download"></i>Download all</button>':'')+'<button type="button" class="btn btn-secondary" data-action="new-p2p"><i data-lucide="rotate-ccw"></i>Leave room</button><button type="button" class="btn btn-secondary" data-action="open-chat"><i data-lucide="message-square"></i>Open chat</button></div><p class="hint mt-3">Downloads are saved by your browser. Files stay available in this tab until you leave or close it.</p>';
+  }else if(p.phase==='error'){
+    const err=p.error||{title:'Connection interrupted',message:'Something interrupted the direct transfer. Please retry.'};
+    body='<div class="error-card mt-4"><span class="err-icon"><i data-lucide="triangle-alert" class="w-[18px] h-[18px]"></i></span><div class="min-w-0"><h3 class="font-display font-semibold text-[.95rem] text-main">'+escapeHtml(err.title)+'</h3><p class="text-[.8rem] text-muted mt-1 leading-relaxed">'+escapeHtml(err.message)+'</p></div></div><div class="mt-5 flex flex-wrap gap-2.5"><button type="button" class="btn btn-primary" data-action="p2p-retry"><i data-lucide="refresh-cw"></i>Retry</button><button type="button" class="btn btn-secondary" data-action="new-p2p"><i data-lucide="rotate-ccw"></i>Start over</button>'+(p.role==='host'&&p.files.length?'<button type="button" class="btn btn-secondary" data-action="switch-cloud"><i data-lucide="cloud"></i>Send via Cloud Drop</button>':'')+'</div>';
+  }
+  return '<div class="animate-in">'+connCardHtml()+body+'</div>';
+}
+function buildP2PPrimaryFallback(){return '<div class="animate-in">'+connCardHtml()+'</div>';}
+
+/* P2P rendering helpers */
+function renderP2PPrimary(){const host=$('#p2pPrimary');if(!host)return;host.innerHTML=buildP2PPrimary();refreshIcons();}
+function isChatAvailable(){const p=state.p2p;return !!(p.conn&&p.conn.open&&['connected','sender-complete','receiver-complete'].includes(p.phase));}
+function updateShareCard(){
+  const p=state.p2p;if(!p.roomCode)return;const url=p.shareUrl||buildShareUrl(p.roomCode);
+  setText('p2pRoomCode',p.roomCode);setText('p2pShareLink',url);
+  ['#copyP2PCode'].forEach(sel=>{const el=$(sel);if(el)el.setAttribute('data-copy',p.roomCode);});
+  ['#copyP2PLink','#copyP2PLinkWide'].forEach(sel=>{const el=$(sel);if(el)el.setAttribute('data-copy',url);});
+  if(p.qrRoomCode!==p.roomCode){renderQRCode('p2pQr',url);p.qrRoomCode=p.roomCode;}
+}
+function updateWaitHint(){const hint=$('#p2pWaitHint');if(!hint)return;const p=state.p2p;if(p.phase!=='hosting')return;hint.textContent=!p.peerReady?'Opening your secure room…':(p.fallbackStrong?'Still waiting? Cloud Drop is one click away.':'Keep this tab open while you wait.');}
+function updateFallbackUI(){const p=state.p2p;const banner=$('#p2pFallback');if(banner)banner.classList.toggle('strong',p.fallbackStrong);const lead=$('#fallbackLead');if(lead)lead.textContent=p.fallbackStrong?'Still no receiver after 30 seconds?':'Receiver not online?';updateWaitHint();}
+function renderP2PAside(){
+  const p=state.p2p;const share=$('#p2pShareCard'),chat=$('#chatCard');if(!share||!chat)return;
+  const showShare=state.mode==='p2p'&&p.phase==='hosting'&&!!p.roomCode;share.classList.toggle('hidden',!showShare);if(showShare)updateShareCard();
+  const showChat=state.mode==='p2p'&&isChatAvailable();chat.classList.toggle('hidden',!showChat);if(showChat)updateChatHeader();
+  updateWaitHint();
+}
+
+/* Chat UI */
+function updateChatHeader(){
+  const badge=$('#chatUnread');if(!badge)return;const n=state.chat.unread;badge.textContent=n>99?'99+':String(n);badge.classList.toggle('hidden',n<=0);
+  const btn=$('#chatToggle');if(btn)btn.setAttribute('aria-expanded',state.chat.collapsed?'false':'true');
+  const card=$('#chatCard');if(card)card.classList.toggle('collapsed',state.chat.collapsed);
+}
+function renderChatMessages(){
+  const box=$('#chatMessages');if(!box)return;
+  if(!state.chat.messages.length){box.innerHTML='<div class="chat-empty"><i data-lucide="message-square" class="w-6 h-6 opacity-60"></i><span>No messages yet.<br>Send a link, note, or password.</span></div>';refreshIcons();return;}
+  box.innerHTML=state.chat.messages.map(m=>{
+    const time=new Date(m.time||Date.now()).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});
+    if(m.from==='system')return '<div class="chat-bubble system">'+escapeHtml(m.text)+'</div>';
+    const mine=m.from==='me';
+    return '<div class="chat-bubble '+(mine?'me':'peer')+'"><div class="whitespace-pre-wrap break-words">'+linkify(m.text)+'</div><div class="chat-meta"><span>'+escapeHtml(time)+'</span><button type="button" class="chat-copy" data-copy="'+escapeHtml(m.text)+'" aria-label="Copy message"><i data-lucide="copy"></i></button></div></div>';
+  }).join('');refreshIcons();if(!state.chat.collapsed)box.scrollTop=box.scrollHeight;
+}
+function resetChat(){state.chat.messages=[];state.chat.unread=0;state.chat.collapsed=false;updateChatHeader();renderChatMessages();}
+function addChatMessage(from,text,{silent=false}={}){
+  let clean=String(text??'').replace(/\r/g,'').trim();if(!clean)return;if(clean.length>2000)clean=clean.slice(0,2000);
+  state.chat.messages.push({from,text:clean,time:Date.now()});if(state.chat.messages.length>300)state.chat.messages.shift();
+  if(from==='peer'&&state.chat.collapsed){state.chat.unread++;updateChatHeader();if(!silent)showToast('New chat message from your peer.', 'info', 2200);}
+  renderChatMessages();if(!state.chat.collapsed){state.chat.unread=0;updateChatHeader();}
+}
+function startChatSession(){resetChat();addChatMessage('system','Connected directly. Messages stay between you and your peer.');}
+function setChatCollapsed(collapsed){
+  state.chat.collapsed=collapsed;if(!collapsed)state.chat.unread=0;updateChatHeader();
+  if(!collapsed){const box=$('#chatMessages');if(box)box.scrollTop=box.scrollHeight;}
+}
+function sendChat(text){
+  const p=state.p2p;let clean=String(text??'').replace(/\r/g,'').trim();if(!clean)return;if(clean.length>2000)clean=clean.slice(0,2000);
+  if(!(p.conn&&p.conn.open)){showToast('Chat is available only while both peers are connected.', 'warning');return;}
+  if(!sendControl(p.conn,{type:'chat',text:clean})){showToast('Could not send the message. The connection may be closed.', 'error');return;}
+  state.chat.collapsed=false;state.chat.unread=0;addChatMessage('me',clean);updateChatHeader();
+}
+async function sendClipboardToPeer(){
+  const p=state.p2p;if(!(p.conn&&p.conn.open)){showToast('Connect to a peer first.', 'info');return;}
+  const input=$('#chatInput');
+  if(!navigator.clipboard||!navigator.clipboard.readText){showToast('Clipboard reading is not supported here. Paste into the chat box instead.', 'info', 3600);if(input)input.focus();return;}
+  try{const text=await navigator.clipboard.readText();if(!text||!text.trim()){showToast('Your clipboard is empty.', 'info');return;}sendChat(text);showToast('Clipboard sent to your peer.', 'success', 2000);}
+  catch(e){showToast('Clipboard access was blocked. Paste into the chat box instead.', 'warning', 3600);if(input)input.focus();}
+}
+
+/* Cloud primary templates */
+function cloudEntries(){return state.cloud.files.map(x=>({name:x.name,size:x.size,type:x.type||'',file:x.file}));}
+function buildCloudPrimary(){
+  const c=state.cloud;
+  if(c.phase==='idle')return buildCloudSetup();
+  if(c.phase==='uploading')return buildCloudProgress();
+  if(c.phase==='error')return buildCloudError();
+  return buildCloudResult();
+}
+function buildCloudSetup(){
+  const c=state.cloud;const hasToken=!!state.settings.gofileToken;
+  return '<div class="animate-in"><div class="flex flex-wrap items-start justify-between gap-3 mb-5"><div class="min-w-0"><p class="eyebrow"><i data-lucide="cloud"></i>Cloud Drop · via Gofile</p><h2 class="font-display font-semibold text-[1.35rem] sm:text-2xl tracking-tight text-main mt-1.5">Share a link that sticks</h2><p class="text-[.82rem] sm:text-sm text-muted mt-1.5 max-w-lg leading-relaxed">Upload once and get one temporary link for every file. Perfect when the receiver is offline or on another time zone.</p></div><span class="inline-flex items-center gap-1.5 text-[.66rem] font-semibold px-2.5 py-1.5 rounded-full border border-subtle bg-inset text-muted shrink-0"><i data-lucide="'+(hasToken?'key-round':'user-round')+'" class="w-3 h-3 text-accent"></i>'+(hasToken?'Your Gofile token':'Guest mode')+'</span></div>'+dropzoneHtml('cloud')+selectionListHtml(cloudEntries(),'remove-cloud-file','clear-cloud-files')+'<div class="mt-5 flex flex-col sm:flex-row sm:items-center gap-2.5"><button type="button" class="btn btn-primary btn-lg w-full sm:w-auto sm:min-w-[235px]" data-action="cloud-upload" '+(c.files.length?'':'disabled')+'><i data-lucide="cloud-upload"></i>Upload to Cloud Drop</button><p class="text-[.7rem] text-soft leading-relaxed sm:ml-1">'+(hasToken?'Uploads use your saved Gofile account token.':'No account needed. A guest Gofile session is created automatically.')+'</p></div><div class="mt-4 p-3.5 rounded-xl bg-inset border border-subtle flex items-start gap-2.5"><i data-lucide="info" class="w-4 h-4 text-accent shrink-0 mt-0.5"></i><p class="hint !text-[.72rem]">All files in this drop are grouped into <strong class="font-semibold" style="color:var(--text-2)">one folder and one share link</strong>. Gofile guest storage limits apply; add your own token in Settings for larger drops.</p></div></div>';
+}
+function buildCloudProgress(){
+  const c=state.cloud;const total=c.totalBytes||0;const active=c.files.find(f=>f.status==='active');const done=Math.min(total,(c.bytesDone||0)+(active?active.bytes||0:0));const pct=total>0?Math.min(100,done/total*100):0;const idx=active?c.files.indexOf(active):-1;const label=active?'Uploading “'+active.name+'”…':'Preparing upload…';
+  const rows=c.files.map((item,i)=>{
+    const st=item.status||'queued';const bytes=st==='done'?item.size:st==='active'?item.bytes||0:0;const ipct=item.size>0?Math.max(0,Math.min(100,bytes/item.size*100)):(st==='done'?100:0);const statusLabel=st==='done'?'Uploaded':st==='active'?'Uploading':st==='error'?'Failed':'Queued';
+    return '<div class="file-row">'+fileIconHtml(item.name,item.type)+'<div class="min-w-0 flex-1"><div class="flex items-center justify-between gap-2"><p class="file-name" title="'+escapeHtml(item.name)+'">'+escapeHtml(item.name)+'</p><span id="cloud-file-pct-'+i+'" class="font-mono text-[.68rem] font-semibold '+(st==='done'?'text-success':'text-accent')+'">'+Math.floor(ipct)+'%</span></div><div class="progress-track progress-track-sm mt-1.5"><div id="cloud-file-bar-'+i+'" class="progress-fill '+(st==='done'?'complete':'')+'" style="width:'+ipct.toFixed(1)+'%"></div></div><div class="flex items-center justify-between gap-2 mt-1"><span id="cloud-file-bytes-'+i+'" class="text-[.66rem] text-soft font-mono">'+formatBytes(bytes)+' / '+formatBytes(item.size)+'</span><span class="text-[.66rem] '+(st==='done'?'text-success':st==='active'?'text-accent':'text-soft')+'">'+statusLabel+'</span></div></div><i data-lucide="'+(st==='done'?'circle-check':st==='active'?'loader-circle':st==='error'?'circle-alert':'clock')+'" class="w-4 h-4 shrink-0 '+(st==='done'?'text-success':st==='active'?'text-accent spin':st==='error'?'text-danger':'text-soft')+'"></i></div>';
+  }).join('');
+  return '<div class="animate-in"><div class="flex flex-wrap items-start justify-between gap-3 mb-5"><div><p class="eyebrow"><i data-lucide="cloud-upload"></i>Cloud Drop · Uploading</p><h2 class="font-display font-semibold text-[1.35rem] sm:text-2xl tracking-tight text-main mt-1.5">Uploading to Gofile</h2><p class="text-[.82rem] sm:text-sm text-muted mt-1.5">Files upload straight from your browser. Keep this tab open until it finishes.</p></div><span class="inline-flex items-center gap-1.5 text-[.66rem] font-semibold px-2.5 py-1.5 rounded-full border border-subtle bg-inset text-muted shrink-0"><i data-lucide="file-up" class="w-3 h-3 text-accent"></i>File '+Math.min(c.nextIndex+1,c.files.length)+' of '+c.files.length+'</span></div><div class="p-4 rounded-2xl bg-inset border border-subtle"><div class="flex items-center justify-between gap-3 mb-2"><div class="flex items-center gap-2 text-[.82rem] font-semibold text-main min-w-0"><i data-lucide="loader-circle" class="w-4 h-4 text-accent spin shrink-0"></i><span id="cloudProgressLabel" class="truncate">'+escapeHtml(label)+'</span></div><span id="cloudPercent" class="font-mono text-[.82rem] font-semibold text-accent shrink-0">'+Math.floor(pct)+'%</span></div><div class="progress-track"><div id="cloudProgressFill" class="progress-fill" style="width:'+pct.toFixed(1)+'%"></div></div><div class="grid grid-cols-3 gap-2 sm:gap-2.5 mt-3"><div class="stat-tile"><span class="stat-label">Speed</span><span id="cloudSpeed" class="stat-value">—</span></div><div class="stat-tile"><span class="stat-label">Transferred</span><span class="stat-value !text-[.68rem] sm:!text-[.76rem]"><span id="cloudDone">'+formatBytes(done)+'</span><span class="text-soft font-normal"> / '+formatBytes(total)+'</span></span></div><div class="stat-tile"><span class="stat-label">Time left</span><span id="cloudEta" class="stat-value">—</span></div></div></div><div class="mt-3 file-list max-h-72 overflow-y-auto pr-1">'+rows+'</div><div class="mt-4 flex flex-wrap items-center justify-between gap-3"><button type="button" class="btn btn-danger btn-sm" data-action="cloud-cancel"><i data-lucide="x"></i>Cancel upload</button><p class="hint">One link is created after all files finish.</p></div></div>';
+}
+function buildCloudError(){
+  const c=state.cloud;const err=c.error||{title:'Upload failed',message:'Gofile could not accept the upload. Please retry.'};const already=c.nextIndex||0;
+  return '<div class="animate-in"><p class="eyebrow"><i data-lucide="cloud"></i>Cloud Drop · Upload interrupted</p><h2 class="font-display font-semibold text-[1.35rem] sm:text-2xl tracking-tight text-main mt-1.5">Upload hit a snag</h2><div class="error-card mt-4"><span class="err-icon"><i data-lucide="triangle-alert" class="w-[18px] h-[18px]"></i></span><div class="min-w-0"><h3 class="font-display font-semibold text-[.95rem] text-main">'+escapeHtml(err.title)+'</h3><p class="text-[.8rem] text-muted mt-1 leading-relaxed">'+escapeHtml(err.message)+'</p></div></div>'+(already>0?'<div class="mt-3 p-3.5 rounded-xl bg-inset border border-subtle flex items-start gap-2.5"><i data-lucide="circle-check" class="w-4 h-4 text-success shrink-0 mt-0.5"></i><p class="hint !text-[.72rem]">'+already+' of '+c.files.length+' file'+(already===1?'':'s')+' already uploaded. Retry continues from “'+escapeHtml((c.files[already]&&c.files[already].name)||'the failed file')+'” and keeps everything in one folder.</p></div>':'')+'<div class="mt-5 flex flex-wrap gap-2.5"><button type="button" class="btn btn-primary" data-action="cloud-retry"><i data-lucide="refresh-cw"></i>Retry upload</button><button type="button" class="btn btn-secondary" data-action="cloud-reset"><i data-lucide="rotate-ccw"></i>Start over</button></div><p class="hint mt-3">Tip: if the error mentions limits or your token, open Settings to add or check a Gofile API token.</p></div>';
+}
+function buildCloudResult(){
+  const c=state.cloud;const link=safeUrl(c.downloadPage);const count=c.files.length;const total=c.totalBytes;
+  const rows=c.files.map(item=>'<div class="file-row !py-2">'+fileIconHtml(item.name,item.type)+'<div class="min-w-0 flex-1"><p class="file-name">'+escapeHtml(item.name)+'</p><p class="file-meta">'+formatBytes(item.size)+'</p></div><i data-lucide="circle-check" class="w-4 h-4 text-success shrink-0"></i></div>').join('');
+  return '<div class="animate-in"><div class="text-center"><div class="success-icon mx-auto"><i data-lucide="check"></i></div><p class="eyebrow justify-center mt-4"><i data-lucide="cloud"></i>Cloud Drop · Ready</p><h2 class="font-display font-semibold text-[1.5rem] sm:text-2xl tracking-tight text-main mt-1">Your link is live</h2><p class="text-[.82rem] text-muted mt-1.5">'+count+' file'+(count===1?'':'s')+' · '+formatBytes(total)+' · '+(c.isGuest?'guest upload':'uploaded with your token')+'</p></div><div class="mt-5 p-4 rounded-2xl bg-inset border border-subtle"><div class="link-box"><i data-lucide="link-2" class="w-3.5 h-3.5 text-soft shrink-0"></i><span class="link-text font-mono">'+escapeHtml(link)+'</span><button type="button" class="btn btn-primary btn-sm shrink-0" data-copy="'+escapeHtml(link)+'"><i data-lucide="copy"></i>Copy</button></div><div class="mt-2.5 grid grid-cols-1 min-[380px]:grid-cols-2 gap-2.5"><a class="btn btn-secondary" href="'+escapeHtml(link)+'" target="_blank" rel="noopener noreferrer"><i data-lucide="external-link"></i>Test / Open Link</a><button type="button" class="btn btn-secondary" data-action="open-history"><i data-lucide="history"></i>View recent links</button></div></div><div class="mt-4 p-4 rounded-2xl bg-inset border border-subtle flex flex-col sm:flex-row items-center gap-4"><div id="cloudQr" class="qr-box"></div><div class="text-center sm:text-left min-w-0"><p class="font-display font-semibold text-[.92rem] text-main">Scan to open on your phone</p><p class="text-[.76rem] text-muted mt-1.5 leading-relaxed">Point a phone camera at the QR code, or send the link in any chat. Anyone with the link can download the files until Gofile expires them.</p><div class="mt-3 flex flex-wrap justify-center sm:justify-start gap-2"><button type="button" class="btn btn-primary btn-sm" data-action="cloud-new"><i data-lucide="plus"></i>Upload more files</button><button type="button" class="btn btn-secondary btn-sm" data-copy="'+escapeHtml(link)+'"><i data-lucide="copy"></i>Copy link</button></div></div></div><div class="mt-4"><p class="text-[.76rem] font-semibold text-main mb-2">In this drop</p><div class="file-list max-h-56 overflow-y-auto pr-1">'+rows+'</div></div><p class="hint mt-3 text-center">Hosted temporarily by Gofile. Links can expire after a period of inactivity.</p></div>';
+}
+function renderCloudPrimary(){
+  const host=$('#cloudPrimary');if(!host)return;host.innerHTML=buildCloudPrimary();refreshIcons();
+  if(state.cloud.phase==='done'&&state.cloud.downloadPage)renderQRCode('cloudQr',state.cloud.downloadPage);
+}
+function updateCloudProgressUI(){
+  const c=state.cloud;if(c.phase!=='uploading')return;const total=c.totalBytes||0;const active=c.files.find(f=>f.status==='active');const done=Math.min(total,(c.bytesDone||0)+(active?active.bytes||0:0));const pct=total>0?Math.min(100,done/total*100):0;const speed=c.meter?c.meter.speed:0;
+  setText('cloudPercent',Math.floor(pct)+'%');setWidth('cloudProgressFill',pct.toFixed(1)+'%');setText('cloudSpeed',formatSpeed(speed));setText('cloudDone',formatBytes(done));setText('cloudEta',done>=total&&total>0?'0s':formatEta(speed>0?(total-done)/speed:Infinity));
+  if(active){const i=c.files.indexOf(active);const ipct=active.size>0?Math.min(100,(active.bytes||0)/active.size*100):0;setText('cloud-file-pct-'+i,Math.floor(ipct)+'%');setWidth('cloud-file-bar-'+i,ipct.toFixed(1)+'%');setText('cloud-file-bytes-'+i,formatBytes(active.bytes||0)+' / '+formatBytes(active.size));}
+}
+
+/* P2P timers and waiters */
+function clearFallbackCountdown(){const p=state.p2p;if(p.fallbackTimer){clearTimeout(p.fallbackTimer);p.fallbackTimer=null;}}
+function beginFallbackCountdown(){clearFallbackCountdown();const p=state.p2p;p.fallbackStrong=false;const runId=p.runId;updateFallbackUI();p.fallbackTimer=setTimeout(()=>{if(p.runId!==runId||p.phase!=='hosting')return;p.fallbackStrong=true;updateFallbackUI();showToast('No receiver after 30 seconds. Switch these files to Cloud Drop with one click.','info',5200);},FALLBACK_DELAY_MS);}
+function clearConnectTimeout(){const p=state.p2p;if(p.connectTimer){clearTimeout(p.connectTimer);p.connectTimer=null;}}
+function armConnectTimeout(runId,ms=26000){clearConnectTimeout();const p=state.p2p;p.connectTimer=setTimeout(()=>{if(p.runId!==runId)return;if(p.phase==='joining'||p.phase==='connecting'){failP2P('Connection timed out','The peer did not answer in time. Check your network and try again. On strict corporate networks, add a TURN server in Settings.');}},ms);}
+function abortPendingWaiters(){const p=state.p2p;for(const key of ['pendingReady','pendingAck']){const w=p[key];p[key]=null;if(w){if(w.timer)clearTimeout(w.timer);try{w.reject(makeAbortError('Transfer cancelled'));}catch(e){}}}}
+function waitForReady(runId,timeoutMs){
+  const p=state.p2p;
+  return new Promise((resolve,reject)=>{
+    const waiter={timer:null,resolve:null,reject:null};
+    const finish=(fn)=>{if(p.pendingReady===waiter){if(waiter.timer)clearTimeout(waiter.timer);p.pendingReady=null;}fn();};
+    waiter.timer=setTimeout(()=>{if(p.pendingReady===waiter){p.pendingReady=null;reject(new Error('The receiver did not answer in time. Please retry.'));}},timeoutMs);
+    waiter.resolve=()=>finish(()=>resolve());
+    waiter.reject=(err)=>finish(()=>reject(err||makeAbortError('Transfer cancelled')));
+    p.pendingReady=waiter;
+  });
+}
+function waitForAck(runId,id,timeoutMs){
+  const p=state.p2p;
+  return new Promise((resolve,reject)=>{
+    const waiter={id,timer:null,resolve:null,reject:null};
+    const finish=(fn)=>{if(p.pendingAck===waiter){if(waiter.timer)clearTimeout(waiter.timer);p.pendingAck=null;}fn();};
+    waiter.timer=setTimeout(()=>{if(p.pendingAck===waiter){p.pendingAck=null;reject(new Error('The receiver did not confirm the last file in time. Please retry.'));}},timeoutMs);
+    waiter.resolve=()=>finish(()=>resolve());
+    waiter.reject=(err)=>finish(()=>reject(err||makeAbortError('Transfer cancelled')));
+    p.pendingAck=waiter;
+  });
+}
+function waitForBuffer(runId,conn){
+  const p=state.p2p;
+  return new Promise((resolve,reject)=>{
+    const dc=conn.dataChannel;
+    if(!dc||dc.readyState!=='open'||!conn.open){reject(new Error('The direct connection closed.'));return;}
+    let buffered=0;try{buffered=dc.bufferedAmount||0;}catch(e){}
+    if(buffered<=HIGH_WATER){resolve();return;}
+    const started=performance.now();
+    const tick=()=>{
+      if(p.runId!==runId||p.conn!==conn||!conn.open){reject(makeAbortError('Connection cancelled'));return;}
+      if(p.transfer&&p.transfer.cancelled){reject(makeAbortError('Transfer cancelled'));return;}
+      let amount=0;try{amount=dc.bufferedAmount||0;}catch(e){reject(new Error('The direct connection closed.'));return;}
+      if(amount<=LOW_WATER){resolve();return;}
+      if(performance.now()-started>60000){reject(new Error('The transfer stalled. The connection may be too slow or interrupted. Please retry.'));return;}
+      setTimeout(tick,4);
+    };
+    setTimeout(tick,4);
+  });
+}
+
+/* P2P transfer helpers */
+function sendControl(conn,obj){if(!conn||!conn.open)return false;try{conn.send(JSON.stringify(obj));return true;}catch(e){return false;}}
+function makeTransfer(direction,files){
+  return {id:uid(),direction,status:'preparing',files:files.map((f,i)=>({id:'f'+i+'-'+uid().slice(0,8),name:f.name||('file-'+(i+1)),size:Number(f.size)||0,type:f.type||'',status:'queued',bytes:0,url:null})),totalBytes:files.reduce((s,f)=>s+(Number(f.size)||0),0),bytesDone:0,completedBytes:0,meter:new SpeedMeter(),currentFile:null};
+}
+function releaseTransferUrls(t){if(!t||!Array.isArray(t.files))return;t.files.forEach(f=>{if(f&&f.url){try{URL.revokeObjectURL(f.url);}catch(e){}f.url=null;}});}
+function describePeerError(err){
+  const type=(err&&err.type)||'';
+  if(type==='browser-incompatible')return {title:'Browser not supported',message:'This browser does not support WebRTC data channels. Try the latest Chrome, Edge, Firefox, or Safari.'};
+  if(type==='peer-unavailable')return {title:'Room not found',message:'No sender is waiting in that room. Check the code, or ask the sender to keep their tab open and share a fresh link.'};
+  if(['network','server-error','socket-error','socket-closed','ssl-unavailable'].includes(type))return {title:'Signaling server unavailable',message:'TurboDrop could not reach the PeerJS signaling server. Check your connection, then press Retry.'};
+  if(type==='webrtc'||type==='negotiation-failed')return {title:'Direct link failed',message:'The browsers could not establish a direct WebRTC link. Retry, or add a TURN server in Settings if you are on a strict network.'};
+  if(type==='invalid-id')return {title:'Invalid room code',message:'That room code is not valid. Go back and create or enter a fresh code.'};
+  return {title:'P2P connection error',message:(err&&err.message)?String(err.message):'Something interrupted the direct connection. Please retry.'};
+}
+function cleanupConnection(){
+  const p=state.p2p;p.runId++;abortPendingWaiters();clearFallbackCountdown();clearConnectTimeout();
+  if(p.conn){const c=p.conn;p.conn=null;try{c.close();}catch(e){}}
+  if(p.peer){const peer=p.peer;p.peer=null;try{peer.destroy();}catch(e){}}
+  p.peerReady=false;p.activeFileIndex=-1;
+}
+function failP2P(title,message){
+  const p=state.p2p;const role=p.role;cleanupConnection();releaseTransferUrls(p.transfer);p.transfer=null;p.phase='error';p.error={title,message};p.peerReady=false;p.activeFileIndex=-1;
+  if(role==='host')clearHash();else if(p.roomCode)setHash(p.roomCode);
+  renderP2PPrimary();renderP2PAside();showToast(title,'error',4400);announce(title);
+}
+
+/* Hosting and joining */
+function startHosting(files){
+  const p=state.p2p;files=(files||[]).filter(Boolean);
+  if(!files.length){showToast('Add at least one file first.','info');return;}
+  if(typeof Peer==='undefined'){cleanupConnection();p.phase='error';p.error={title:'PeerJS did not load',message:'The P2P library could not be loaded from the CDN. Check your internet connection and reload the page.'};renderP2PPrimary();renderP2PAside();return;}
+  cleanupConnection();releaseTransferUrls(p.transfer);resetChat();
+  p.files=files.slice();p.role='host';p.phase='hosting';p.error=null;p.transfer=null;p.everConnected=false;p.peerReady=false;p.roomCollisionRetries=0;p.autoJoinRetries=0;p.fallbackStrong=false;p.qrRoomCode=null;p.roomCode=generateRoomCode();p.roomInput='';p.shareUrl=buildShareUrl(p.roomCode);
+  setHash(p.roomCode);beginFallbackCountdown();renderP2PPrimary();renderP2PAside();createHostPeer(0);
+}
+function createHostPeer(collisionRetries){
+  const p=state.p2p;let peer;
+  try{peer=new Peer(p.roomCode,peerOptions());}catch(err){failP2P('Could not start P2P','PeerJS could not open a room. Check your connection, then retry.');return;}
+  p.peer=peer;p.peerReady=false;
+  peer.on('open',()=>{if(p.peer!==peer)return;p.peerReady=true;p.roomCollisionRetries=collisionRetries;if(p.phase==='hosting')renderP2PPrimary();updateWaitHint();renderP2PAside();showToast('Room is live. Share the code or link with your receiver.','success',2600);});
+  peer.on('connection',(conn)=>{
+    if(p.peer!==peer)return;
+    if(p.conn){if(p.conn.open){try{conn.close();}catch(e){}return;}const old=p.conn;p.conn=null;try{old.close();}catch(e){}abortPendingWaiters();}
+    acceptIncomingConnection(conn,peer);
+  });
+  peer.on('disconnected',()=>{if(p.peer!==peer)return;if(!peer.destroyed){try{peer.reconnect();}catch(e){}}});
+  peer.on('error',(err)=>{
+    if(p.peer!==peer)return;
+    if(err&&err.type==='unavailable-id'){
+      if(collisionRetries<3){
+        cleanupConnection();releaseTransferUrls(p.transfer);p.phase='hosting';p.error=null;p.everConnected=false;p.transfer=null;p.roomCode=generateRoomCode();p.shareUrl=buildShareUrl(p.roomCode);p.qrRoomCode=null;setHash(p.roomCode);
+        showToast('That room code was busy. A fresh code was generated.','info');beginFallbackCountdown();renderP2PPrimary();renderP2PAside();createHostPeer(collisionRetries+1);
+      }else failP2P('Could not reserve a room code','The signaling server kept rejecting the room code. Please retry.');
+      return;
+    }
+    if(p.conn&&p.conn.open&&['connected','sender-complete'].includes(p.phase))return;
+    const info=describePeerError(err);failP2P(info.title,info.message);
+  });
+}
+function acceptIncomingConnection(conn,peer){
+  const p=state.p2p;p.conn=conn;p.phase='connecting';p.everConnected=false;p.error=null;clearFallbackCountdown();p.fallbackStrong=false;
+  renderP2PPrimary();renderP2PAside();armConnectTimeout(p.runId,28000);attachConnHandlers(conn);
+}
+function joinRoom(raw,{auto=false}={}){
+  const p=state.p2p;const rawStr=String(raw??'');p.roomInput=rawStr;const code=normalizeRoomCode(rawStr);
+  if(!isValidRoomCode(code)){if(!auto)showToast('Enter a valid room code like TURBO-7X9K.','error');return;}
+  if(typeof Peer==='undefined'){cleanupConnection();p.role='receiver';p.roomCode=code;p.phase='error';p.error={title:'PeerJS did not load',message:'The P2P library could not be loaded from the CDN. Check your internet connection and reload the page.'};renderP2PPrimary();renderP2PAside();return;}
+  cleanupConnection();releaseTransferUrls(p.transfer);resetChat();
+  p.role='receiver';p.files=[];p.roomCode=code;p.roomInput=code;p.shareUrl=buildShareUrl(code);p.phase='joining';p.error=null;p.everConnected=false;p.transfer=null;p.peerReady=false;p.autoJoinRetries=0;p.qrRoomCode=null;p.fallbackStrong=false;p.activeFileIndex=-1;
+  setHash(code);startJoinPeer(code);
+}
+function startJoinPeer(code){
+  const p=state.p2p;if(typeof Peer==='undefined'){failP2P('PeerJS did not load','The P2P library could not be loaded from the CDN. Check your internet connection and reload the page.');return;}
+  cleanupConnection();releaseTransferUrls(p.transfer);p.transfer=null;p.phase='joining';p.error=null;p.peerReady=false;p.activeFileIndex=-1;renderP2PPrimary();renderP2PAside();
+  let peer;try{peer=new Peer(peerOptions());}catch(err){failP2P('Could not start P2P','PeerJS could not start in this browser. Check your connection, then retry.');return;}
+  p.peer=peer;armConnectTimeout(p.runId,26000);
+  const connectOnce=()=>{
+    if(p.peer!==peer||p.phase!=='joining')return;let conn;p.connectAttempt=(p.connectAttempt||0)+1;
+    try{conn=peer.connect(code,{reliable:true,serialization:'raw',metadata:{app:'TurboDrop'}});}catch(err){failP2P('Could not connect','That room code is not valid for a direct connection. Check the code and retry.');return;}
+    p.conn=conn;attachConnHandlers(conn);
+  };
+  peer.on('open',connectOnce);
+  peer.on('disconnected',()=>{if(p.peer!==peer)return;if(!peer.destroyed){try{peer.reconnect();}catch(e){}}});
+  peer.on('error',(err)=>{
+    if(p.peer!==peer)return;
+    if(err&&err.type==='peer-unavailable'){
+      failP2P('Room not found','No sender is waiting in room '+code+'. Check the code, or ask the sender to keep their tab open and share a fresh link.');
+      return;
+    }
+    if(p.conn&&p.conn.open&&['connected','receiver-complete'].includes(p.phase))return;
+    const info=describePeerError(err);failP2P(info.title,info.message);
+  });
+}
+
+/* Data connection lifecycle */
+function attachConnHandlers(conn){
+  const p=state.p2p;
+  conn.on('open',()=>{if(p.conn!==conn)return;handleConnectionOpen(conn);});
+  conn.on('data',(data)=>{if(p.conn!==conn)return;handleConnectionData(data).catch(()=>{if(p.conn===conn)failP2P('Transfer error','The browser could not process incoming file data. Please retry.');});});
+  conn.on('close',()=>{if(p.conn!==conn)return;handleConnectionClose(conn);});
+  conn.on('error',(err)=>{if(p.conn!==conn)return;handleConnectionError(err,conn);});
+  if(conn.open)handleConnectionOpen(conn);
+}
+function handleConnectionOpen(conn){
+  const p=state.p2p;if(p.conn!==conn||handledOpens.has(conn))return;handledOpens.add(conn);clearConnectTimeout();
+  p.phase='connected';p.everConnected=true;p.error=null;p.peerReady=true;startChatSession();
+  if(p.role==='host'){
+    const files=p.files.slice();if(!files.length){failP2P('No files to send','There are no files in this room. Add files, then retry.');return;}
+    const t=makeTransfer('send',files);p.transfer=t;p.activeFileIndex=-1;p.lastUiAt=0;renderP2PPrimary();renderP2PAside();runHostTransfer(p.runId,conn,t,files);
+  }else{p.transfer=null;renderP2PPrimary();renderP2PAside();sendControl(conn,{type:'hello',app:'TurboDrop',protocol:1,role:'receiver'});}
+}
+async function runHostTransfer(runId,conn,t,files){
+  const p=state.p2p;const alive=()=>p.runId===runId&&p.conn===conn&&conn.open;
+  try{
+    if(!sendControl(conn,{type:'hello',app:'TurboDrop',protocol:1,role:'host'})||!sendControl(conn,{type:'manifest',transferId:t.id,files:t.files.map(f=>({id:f.id,name:f.name,size:f.size,type:f.type})),totalBytes:t.totalBytes}))throw new Error('The connection closed before the transfer could start.');
+    await waitForReady(runId,20000);if(!alive())return;
+    t.status='sending';t.meter.reset(0);p.lastUiAt=0;renderP2PPrimary();
+    const chunkSize=pickChunkSize(conn);
+    for(let i=0;i<files.length;i++){
+      if(!alive())return;const file=files[i],meta=t.files[i];meta.status='active';meta.bytes=0;p.activeFileIndex=i;t.bytesDone=t.completedBytes;
+      sendControl(conn,{type:'file-start',id:meta.id,index:i});renderP2PPrimary();
+      for(let offset=0;offset<file.size;){
+        if(!alive())return;
+        const slabEnd=Math.min(offset+READ_SLAB_SIZE,file.size);
+        const slab=await file.slice(offset,slabEnd).arrayBuffer();if(!alive())return;
+        for(let pos=0;pos<slab.byteLength;pos+=chunkSize){
+          await waitForBuffer(runId,conn);if(!alive())return;
+          const end=Math.min(pos+chunkSize,slab.byteLength);
+          const buf=(pos===0&&end===slab.byteLength)?slab:slab.slice(pos,end);
+          try{conn.send(buf);}catch(err){throw new Error('Could not send data over the direct connection. The receiver may have disconnected.');}
+          meta.bytes=offset+end;t.bytesDone=t.completedBytes+meta.bytes;const now=performance.now();
+          if(now-p.lastUiAt>60){p.lastUiAt=now;t.meter.sample(t.bytesDone);updateP2PProgressUI();}
+        }
+        offset=slabEnd;
+      }
+      const ack=waitForAck(runId,meta.id,90000);if(!sendControl(conn,{type:'file-end',id:meta.id}))throw new Error('The connection closed while finishing a file.');
+      await ack;if(!alive())return;
+      meta.status='done';meta.bytes=file.size;t.completedBytes+=file.size;t.bytesDone=t.completedBytes;p.activeFileIndex=-1;t.meter.sample(t.bytesDone);renderP2PPrimary();
+    }
+    if(!alive())return;t.status='finishing';t.bytesDone=t.totalBytes;t.meter.sample(t.totalBytes);updateP2PProgressUI();
+    sendControl(conn,{type:'transfer-complete',transferId:t.id});finishHostComplete(runId,conn,t);
+  }catch(err){
+    if(p.runId!==runId||p.conn!==conn)return;if(err&&err.name==='AbortError')return;
+    failP2P('Transfer failed',(err&&err.message)?err.message:'The transfer stopped unexpectedly. Please retry.');
+  }
+}
+function pickChunkSize(conn){
+  let max=0;try{const sctp=conn&&conn.peerConnection&&conn.peerConnection.sctp;if(sctp&&isFinite(sctp.maxMessageSize))max=Number(sctp.maxMessageSize)||0;}catch(e){}
+  if(!max)max=MIN_CHUNK_SIZE;
+  return Math.max(16384,Math.min(MAX_CHUNK_SIZE,max));
+}
+function updateP2PProgressUI(){
+  const p=state.p2p,t=p.transfer;if(!t)return;const total=t.totalBytes||0;const done=total>0?Math.max(0,Math.min(t.bytesDone||0,total)):(t.status==='complete'?0:0);const pct=total>0?Math.min(100,done/total*100):(t.status==='complete'?100:0);const speed=t.meter?t.meter.speed:0;
+  setText('p2pPercent',Math.floor(pct)+'%');setWidth('p2pProgressFill',pct.toFixed(1)+'%');setText('p2pSpeed',formatSpeed(speed));setText('p2pDone',formatBytes(done));setText('p2pEta',done>=total&&total>0?'0s':formatEta(speed>0?(total-done)/speed:Infinity));
+  const ai=p.activeFileIndex;if(ai>=0&&t.files[ai]){const f=t.files[ai];const fp=f.size>0?Math.min(100,(f.bytes||0)/f.size*100):100;setText('p2p-file-pct-'+ai,Math.floor(fp)+'%');setWidth('p2p-file-bar-'+ai,fp.toFixed(1)+'%');setText('p2p-file-bytes-'+ai,formatBytes(f.bytes||0)+' / '+formatBytes(f.size));}
+}
+function finishHostComplete(runId,conn,t){
+  const p=state.p2p;if(p.runId!==runId||p.conn!==conn)return;t.status='complete';t.files.forEach(f=>{f.status='done';f.bytes=f.size;});t.bytesDone=t.totalBytes;p.activeFileIndex=-1;p.phase='sender-complete';
+  if(t.meter)t.meter.sample(t.totalBytes);
+  renderP2PPrimary();renderP2PAside();playChime('success');showToast('Transfer complete. '+t.files.length+' file'+(t.files.length===1?'':'s')+' delivered directly.','success',3800);announce('Transfer complete');
+}
+async function handleConnectionData(data){
+  const p=state.p2p;
+  if(typeof data==='string'){let msg;try{msg=JSON.parse(data);}catch(e){return;}handleControlMessage(msg);return;}
+  let buffer=null;
+  if(data instanceof ArrayBuffer)buffer=data;
+  else if(ArrayBuffer.isView(data))buffer=data.buffer.slice(data.byteOffset,data.byteOffset+data.byteLength);
+  else if(typeof Blob!=='undefined'&&data instanceof Blob){try{buffer=await data.arrayBuffer();}catch(e){return;}}
+  if(!buffer||p.role!=='receiver')return;handleIncomingChunk(buffer);
+}
+function handleControlMessage(msg){
+  if(!msg||typeof msg!=='object')return;const p=state.p2p;
+  switch(msg.type){
+    case 'ready':if(p.pendingReady)p.pendingReady.resolve();break;
+    case 'manifest':if(p.role==='receiver')acceptManifest(msg);break;
+    case 'file-start':if(p.role==='receiver')acceptFileStart(msg);break;
+    case 'file-end':if(p.role==='receiver')acceptFileEnd(msg);break;
+    case 'file-ack':if(p.pendingAck&&p.pendingAck.id===msg.id){if(msg.ok===false)p.pendingAck.reject(new Error(typeof msg.error==='string'?msg.error:'The receiver could not save this file.'));else p.pendingAck.resolve();}break;
+    case 'transfer-complete':if(p.role==='receiver')acceptTransferComplete();break;
+    case 'cancel':if(!['receiver-complete','sender-complete'].includes(p.phase))failP2P('Transfer cancelled',typeof msg.message==='string'?msg.message:'The sender cancelled the transfer.');break;
+    case 'error':if(!['receiver-complete','sender-complete'].includes(p.phase))failP2P('Transfer error',typeof msg.message==='string'?msg.message:'The other side reported an error. Please retry.');break;
+    case 'chat':if(p.conn&&p.conn.open)addChatMessage('peer',typeof msg.text==='string'?msg.text:String(msg.text||''));break;
+    default:break;
+  }
+}
+function acceptManifest(msg){
+  const p=state.p2p,conn=p.conn;if(p.role!=='receiver'||!conn)return;if(!Array.isArray(msg.files))return;
+  if(p.transfer&&(p.transfer.currentFile||p.transfer.files.some(f=>f.status!=='queued')))return;
+  const files=msg.files.slice(0,50000).map((f,i)=>({id:String((f&&f.id)??i),name:String((f&&f.name)||('file-'+(i+1))).slice(0,500),size:Math.max(0,Number(f&&f.size)||0),type:typeof (f&&f.type)==='string'?(f.type||'').slice(0,120):'',status:'queued',bytes:0,url:null}));
+  const totalBytes=files.reduce((s,f)=>s+f.size,0);
+  p.transfer={id:typeof msg.transferId==='string'?msg.transferId:uid(),direction:'receive',status:'receiving',files,totalBytes,bytesDone:0,completedBytes:0,meter:new SpeedMeter(),currentFile:null};p.activeFileIndex=-1;p.lastUiAt=0;
+  sendControl(conn,{type:'ready'});renderP2PPrimary();renderP2PAside();
+}
+function acceptFileStart(msg){
+  const p=state.p2p,t=p.transfer,conn=p.conn;if(!t||t.direction!=='receive'||!conn||!conn.open)return;
+  const idx=Number.isInteger(msg.index)?msg.index:-1;let meta=t.files.find(f=>f.id===msg.id);if(!meta&&idx>=0)meta=t.files[idx];if(!meta)return;
+  if(t.currentFile){sendControl(conn,{type:'error',message:'The incoming file stream arrived out of order.'});failP2P('Transfer error','The incoming file stream was out of order. Please retry.');return;}
+  meta.status='active';meta.bytes=0;t.currentFile={id:meta.id,meta,size:meta.size,parts:[],received:0};p.activeFileIndex=t.files.indexOf(meta);renderP2PPrimary();
+}
+function handleIncomingChunk(buf){
+  const p=state.p2p,t=p.transfer;if(!t||t.direction!=='receive'||!t.currentFile)return;const cf=t.currentFile;
+  if(cf.received+buf.byteLength>cf.size){if(p.conn&&p.conn.open)sendControl(p.conn,{type:'error',message:'Received more data than expected for "'+cf.meta.name+'".'});failP2P('Transfer error','The incoming file was larger than expected. Please retry.');return;}
+  cf.parts.push(buf);cf.received+=buf.byteLength;cf.meta.bytes=cf.received;t.bytesDone=t.completedBytes+cf.received;const now=performance.now();
+  if(now-p.lastUiAt>90){p.lastUiAt=now;t.meter.sample(t.bytesDone);updateP2PProgressUI();}
+}
+function acceptFileEnd(msg){
+  const p=state.p2p,t=p.transfer,conn=p.conn;if(!t||t.direction!=='receive'||!t.currentFile||t.currentFile.id!==msg.id)return;const cf=t.currentFile;
+  if(cf.received!==cf.size){if(conn&&conn.open)sendControl(conn,{type:'error',message:'File size mismatch for "'+cf.meta.name+'".'});failP2P('Transfer error','“'+cf.meta.name+'” arrived incomplete. Please retry.');return;}
+  let url;
+  try{const blob=new Blob(cf.parts,{type:cf.meta.type||'application/octet-stream'});url=URL.createObjectURL(blob);}catch(err){if(conn&&conn.open)sendControl(conn,{type:'error',message:'The browser could not assemble the received file.'});failP2P('Could not save file','The browser ran out of memory or could not assemble “'+cf.meta.name+'”. Try a smaller file.');return;}
+  cf.meta.url=url;cf.meta.status='done';cf.meta.bytes=cf.meta.size;t.completedBytes+=cf.meta.size;t.bytesDone=t.completedBytes;t.currentFile=null;p.activeFileIndex=-1;
+  if(conn&&conn.open)sendControl(conn,{type:'file-ack',id:cf.meta.id,ok:true});t.meter.sample(t.bytesDone);renderP2PPrimary();
+}
+function acceptTransferComplete(){
+  const p=state.p2p,t=p.transfer;if(!t||t.direction!=='receive')return;
+  if(t.currentFile||t.files.some(f=>f.status!=='done')){if(p.conn&&p.conn.open)sendControl(p.conn,{type:'error',message:'Some files did not finish before the transfer ended.'});failP2P('Transfer incomplete','The sender finished before every file arrived. Please retry.');return;}
+  t.status='complete';t.bytesDone=t.totalBytes;t.completedBytes=t.totalBytes;if(t.meter)t.meter.sample(t.totalBytes);p.phase='receiver-complete';if(p.conn&&p.conn.open)sendControl(p.conn,{type:'all-ack'});
+  renderP2PPrimary();renderP2PAside();playChime('receive');showToast('Received '+t.files.length+' file'+(t.files.length===1?'':'s')+' over direct P2P.','success',3800);announce('Files received');
+}
+function handleConnectionClose(conn){
+  const p=state.p2p;if(p.conn!==conn)return;p.conn=null;clearConnectTimeout();abortPendingWaiters();
+  if(['sender-complete','receiver-complete'].includes(p.phase)){renderP2PAside();return;}
+  if(p.role==='host'){
+    const hadTransfer=!!p.transfer;releaseTransferUrls(p.transfer);p.transfer=null;p.activeFileIndex=-1;p.everConnected=false;resetChat();
+    if(p.peer&&!p.peer.destroyed){p.phase='hosting';p.error=null;p.peerReady=!!p.peer.open;p.fallbackStrong=false;beginFallbackCountdown();renderP2PPrimary();renderP2PAside();showToast(hadTransfer?'Receiver disconnected. The room is still open for another receiver.':'Receiver left. Waiting for a peer…','warning',4200);}
+    else failP2P('Receiver disconnected','The connection closed unexpectedly. Retry to open a new room.');
+    return;
+  }
+  const wasConnected=p.everConnected;releaseTransferUrls(p.transfer);p.transfer=null;p.activeFileIndex=-1;resetChat();
+  if(wasConnected)failP2P('Connection lost','The sender closed the connection before the transfer finished. Ask them to keep their tab open, then Retry.');
+  else{
+    const runId=p.runId,peer=p.peer,attempt=p.connectAttempt||0;
+    setTimeout(()=>{if(p.runId!==runId||p.peer!==peer||p.phase!=='joining'||(p.connectAttempt||0)!==attempt)return;failP2P('Could not connect','The connection closed before it was established. Retry to try again.');},1200);
+  }
+}
+function handleConnectionError(err,conn){
+  const p=state.p2p;if(p.conn!==conn)return;if(['sender-complete','receiver-complete'].includes(p.phase))return;
+  failP2P('Connection error','The direct connection reported an error. Retry to reconnect. If this keeps happening, add a TURN server in Settings.');
+}
+
+/* P2P user actions */
+function retryP2P(){const p=state.p2p;if(p.role==='host'){if(!p.files.length){resetP2P({role:'send'});return;}startHosting(p.files);}else{if(p.roomCode)joinRoom(p.roomCode,{auto:false});else resetP2P({role:'receive'});}}
+function cancelHosting(){const p=state.p2p;cleanupConnection();releaseTransferUrls(p.transfer);p.transfer=null;p.role='send';p.phase='idle';p.roomCode=null;p.shareUrl=null;p.error=null;p.everConnected=false;p.fallbackStrong=false;p.qrRoomCode=null;p.autoJoinRetries=0;p.activeFileIndex=-1;clearHash();resetChat();renderP2PPrimary();renderP2PAside();}
+function cancelJoining(){const p=state.p2p;const code=p.roomCode||'';cleanupConnection();releaseTransferUrls(p.transfer);p.transfer=null;p.role='receive';p.phase='idle';p.roomCode=null;p.shareUrl=null;p.roomInput=code;p.error=null;p.everConnected=false;p.qrRoomCode=null;p.activeFileIndex=-1;clearHash();resetChat();renderP2PPrimary();renderP2PAside();}
+function cancelP2PTransfer(){
+  const p=state.p2p;
+  if(p.role==='host'){
+    const oldConn=p.conn,oldT=p.transfer;p.runId++;abortPendingWaiters();clearConnectTimeout();p.conn=null;p.activeFileIndex=-1;
+    if(oldConn){sendControl(oldConn,{type:'cancel',message:'The sender cancelled this transfer.'});setTimeout(()=>{try{oldConn.close();}catch(e){}},90);}
+    releaseTransferUrls(oldT);p.transfer=null;resetChat();
+    if(p.peer&&!p.peer.destroyed){p.phase='hosting';p.everConnected=false;p.error=null;p.peerReady=!!p.peer.open;p.fallbackStrong=false;beginFallbackCountdown();renderP2PPrimary();renderP2PAside();showToast('Transfer cancelled. The room is still open for another receiver.','info',3200);}
+    else failP2P('Transfer cancelled','The room closed. Retry to open a new one.');
+  }else{
+    const code=p.roomCode||'';cleanupConnection();releaseTransferUrls(p.transfer);p.transfer=null;p.role='receive';p.phase='idle';p.roomCode=null;p.shareUrl=null;p.roomInput=code;p.error=null;p.everConnected=false;p.qrRoomCode=null;clearHash();resetChat();renderP2PPrimary();renderP2PAside();showToast('Left the room. The transfer was cancelled.','info');
+  }
+}
+function resetP2P({role=null}={}){
+  const p=state.p2p;const nextRole=role||(p.role==='receiver'?'receive':'send');const savedInput=p.roomInput||'';cleanupConnection();releaseTransferUrls(p.transfer);p.transfer=null;p.role=nextRole;p.phase='idle';p.files=[];p.roomCode=null;p.shareUrl=null;p.roomInput=nextRole==='receive'?savedInput:'';p.error=null;p.everConnected=false;p.peerReady=false;p.fallbackStrong=false;p.qrRoomCode=null;p.autoJoinRetries=0;p.activeFileIndex=-1;resetChat();clearHash();renderP2PPrimary();renderP2PAside();
+}
+function downloadAllReceived(){const p=state.p2p,t=p.transfer;if(!t)return;const files=t.files.filter(f=>f.url);if(!files.length)return;files.forEach((f,i)=>setTimeout(()=>{try{const a=document.createElement('a');a.href=f.url;a.download=f.name;a.rel='noopener';document.body.appendChild(a);a.click();a.remove();}catch(e){}},i*320));showToast('Starting '+files.length+' downloads. Your browser may ask to allow multiple downloads.','info',3800);}
+function openP2PChat(){if(!isChatAvailable())return;setChatCollapsed(false);renderP2PAside();const card=$('#chatCard');if(card)card.scrollIntoView({behavior:'smooth',block:'center'});setTimeout(()=>{const i=$('#chatInput');if(i)i.focus();},350);}
+
+/* Cloud Drop engine (Gofile) */
+function makeCloudItem(file){return {uid:uid(),file,name:file.name||('file-'+uid().slice(0,5)),size:Number(file.size)||0,type:file.type||'',status:'queued',bytes:0,error:null};}
+function mergeUniqueFiles(existing,incoming){const seen=new Set(existing.map(fileKey));const merged=existing.slice();let added=0;for(const f of incoming){const k=fileKey(f);if(seen.has(k))continue;seen.add(k);merged.push(f);added++;}return {merged,added};}
+function beginCloudSession(){
+  const c=state.cloud;if(!c.files.length){showToast('Add at least one file first.','info');return;}if(c.xhr)return;
+  c.runId++;c.folderId=null;c.nextIndex=0;c.results=[];c.bytesDone=0;c.downloadPage=null;c.error=null;c.totalBytes=c.files.reduce((s,x)=>s+x.size,0);c.files.forEach(x=>{x.status='queued';x.bytes=0;x.error=null;});c.isGuest=!state.settings.gofileToken;c.authToken=state.settings.gofileToken||null;c.meter=new SpeedMeter();c.meter.reset(0);c.lastUiAt=0;c.xhr=null;
+  continueCloudUpload();
+}
+async function continueCloudUpload(){
+  const c=state.cloud;if(!c.files.length)return;if(c.xhr)return;
+  if(c.nextIndex>=c.files.length){c.phase='error';c.error={title:'No share link',message:'All files finished uploading, but Gofile did not return a share link. Start over to create a fresh drop.'};renderCloudPrimary();return;}
+  const runId=++c.runId;c.phase='uploading';c.error=null;c.xhr=null;if(!c.meter)c.meter=new SpeedMeter();c.meter.reset(c.bytesDone||0);c.lastUiAt=0;
+  for(let i=c.nextIndex;i<c.files.length;i++){
+    if(c.runId!==runId)return;c.nextIndex=i;const item=c.files[i];
+    c.files.forEach((x,idx)=>{if(idx<i){x.status='done';x.bytes=x.size;}else if(idx===i){x.status='active';x.bytes=0;x.error=null;}else{x.status='queued';x.bytes=0;}});
+    c.lastUiAt=0;renderCloudPrimary();
+    try{
+      const json=await uploadSingleToGofile(item,c,runId);if(c.runId!==runId)return;
+      const payload=extractGofilePayload(json);
+      if(c.files.length>1&&!c.folderId&&!payload.folderId)throw new Error('Gofile did not return a folder id, so the files could not be grouped into one link. Please start over.');
+      if(payload.folderId)c.folderId=payload.folderId;
+      if(c.isGuest&&!c.authToken&&payload.guestToken)c.authToken=payload.guestToken;
+      if(!c.downloadPage)c.downloadPage=payload.downloadPage;
+      c.results.push({name:item.name,url:payload.downloadPage,size:item.size});
+      c.bytesDone=(c.bytesDone||0)+item.size;c.nextIndex=i+1;item.status='done';item.bytes=item.size;item.error=null;c.xhr=null;if(c.meter)c.meter.sample(c.bytesDone);updateCloudProgressUI();
+    }catch(err){
+      if(c.runId!==runId)return;if(err&&err.name==='AbortError')return;
+      item.status='error';item.error=(err&&err.message)||'Upload failed';c.xhr=null;c.phase='error';c.error={title:'Upload failed',message:describeCloudError(err)};
+      renderCloudPrimary();showToast('Cloud upload failed. Retry continues from the failed file.','error',4400);announce('Cloud upload failed');return;
+    }
+  }
+  if(c.runId!==runId)return;finishCloudUpload(runId);
+}
+function uploadSingleToGofile(item,c,runId){
+  return new Promise((resolve,reject)=>{
+    let xhr;try{xhr=new XMLHttpRequest();}catch(e){reject(new Error('This browser could not start the upload.'));return;}
+    c.xhr=xhr;const form=new FormData();form.append('file',item.file,item.name);if(c.folderId)form.append('folderId',c.folderId);
+    xhr.open('POST',GOFILE_UPLOAD_URL,true);if(c.authToken)xhr.setRequestHeader('Authorization','Bearer '+c.authToken);
+    xhr.upload.onprogress=(ev)=>{if(c.runId!==runId||c.xhr!==xhr)return;const loaded=Math.max(0,Math.min(item.size,Number(ev.loaded)||0));item.bytes=loaded;const now=performance.now();if(now-c.lastUiAt>90){c.lastUiAt=now;if(c.meter)c.meter.sample((c.bytesDone||0)+loaded);updateCloudProgressUI();}};
+    xhr.onload=()=>{
+      if(c.runId!==runId){reject(makeAbortError('Upload cancelled'));return;}
+      let json=null;try{json=JSON.parse(xhr.responseText);}catch(e){}
+      if(xhr.status>=200&&xhr.status<300){if(!json){reject(new Error('Gofile returned an unreadable response. Please retry.'));return;}if(json.status&&json.status!=='ok'){const err=new Error('Gofile returned '+json.status+'.');err.gofileStatus=json.status;err.status=xhr.status;reject(err);return;}resolve(json);return;}
+      const err=new Error((json&&(json.status||json.message))||('Gofile returned HTTP '+xhr.status+'.'));err.gofileStatus=json&&json.status;err.status=xhr.status;reject(err);
+    };
+    xhr.onerror=()=>{if(c.runId!==runId){reject(makeAbortError('Upload cancelled'));return;}const err=new Error('Network error during upload. Check your connection, then retry.');err.kind='network';reject(err);};
+    xhr.onabort=()=>{reject(makeAbortError('Upload cancelled'));};
+    xhr.ontimeout=()=>{reject(new Error('The upload timed out. Check your connection, then retry.'));};
+    xhr.onloadend=()=>{if(c.xhr===xhr)c.xhr=null;};
+    xhr.send(form);
+  });
+}
+function extractGofilePayload(json){
+  if(!json||typeof json!=='object')throw new Error('Gofile returned an empty response. Please retry.');
+  if(json.status!=='ok'){const err=new Error('Gofile returned '+(json.status||'an error')+'.');err.gofileStatus=json.status;throw err;}
+  let data=json.data;if(data&&typeof data==='object'&&data.data&&typeof data.data==='object'&&!data.downloadPage&&!data.parentFolder)data=data.data;
+  if(!data||typeof data!=='object')throw new Error('Gofile returned an empty response. Please retry.');
+  const folderRaw=data.parentFolder;const folderId=typeof folderRaw==='string'?folderRaw:(folderRaw&&typeof folderRaw==='object'?(folderRaw.id||folderRaw.folderId||null):null);
+  const downloadPage=typeof data.downloadPage==='string'&&/^https?:\/\//i.test(data.downloadPage)?data.downloadPage:null;
+  if(!downloadPage)throw new Error('Gofile did not return a download link. Please retry.');
+  const guestToken=typeof data.guestToken==='string'&&data.guestToken?data.guestToken:null;
+  return {folderId:folderId?String(folderId):null,downloadPage,guestToken};
+}
+function describeCloudError(err){
+  const st=(err&&err.gofileStatus)||'';const status=err&&err.status;
+  if(st==='error-rateLimit'||status===429)return 'Gofile is rate-limiting uploads right now. Wait about a minute, then press Retry.';
+  if(st==='error-limits')return 'The Gofile storage limit was reached for this account. Try fewer or smaller files, or add your own Gofile token in Settings.';
+  if(status===413)return 'This file is too large for Gofile to accept.';
+  if(st==='error-token'||status===401)return 'Gofile rejected the API token. Check it in Settings, or clear it to use guest uploads.';
+  if(status===403)return 'Gofile refused this upload. The storage limit may be reached, or the token may lack access. Check Settings, then retry.';
+  if(err&&err.kind==='network')return 'Network error during upload. Check your connection. Files that already finished stay grouped — Retry continues from the failed file.';
+  return (err&&err.message)?err.message:'Gofile could not accept the upload. Please retry.';
+}
+function finishCloudUpload(runId){
+  const c=state.cloud;if(c.runId!==runId)return;
+  if(!c.downloadPage){c.phase='error';c.error={title:'No share link',message:'Gofile finished without returning a download link. Please start over.'};renderCloudPrimary();return;}
+  c.phase='done';c.xhr=null;c.error=null;c.bytesDone=c.totalBytes;c.files.forEach(x=>{x.status='done';x.bytes=x.size;});if(c.meter)c.meter.sample(c.totalBytes);
+  addHistoryEntry({id:uid(),url:c.downloadPage,files:c.files.slice(0,20).map(f=>f.name),count:c.files.length,size:c.totalBytes,createdAt:Date.now()});
+  renderCloudPrimary();playChime('success');showToast('Upload complete. Your cloud link is ready.','success',3600);announce('Cloud upload complete');
+}
+function cancelCloudUpload(){
+  const c=state.cloud;if(c.phase!=='uploading')return;c.runId++;const xhr=c.xhr;c.xhr=null;if(xhr){try{xhr.abort();}catch(e){}}
+  c.phase='idle';c.error=null;c.folderId=null;c.authToken=null;c.isGuest=!state.settings.gofileToken;c.results=[];c.nextIndex=0;c.bytesDone=0;c.downloadPage=null;c.meter=null;c.files.forEach(x=>{x.status='queued';x.bytes=0;x.error=null;});
+  renderCloudPrimary();showToast('Upload cancelled. Your files are still selected.','info',2600);
+}
+function retryCloudUpload(){const c=state.cloud;if(c.phase!=='error')return;if(c.nextIndex>=c.files.length){resetCloudToSetup();return;}continueCloudUpload();}
+function resetCloudToSetup(){
+  const c=state.cloud;c.runId++;if(c.xhr){try{c.xhr.abort();}catch(e){}c.xhr=null;}
+  c.phase='idle';c.files=[];c.error=null;c.folderId=null;c.authToken=null;c.isGuest=true;c.results=[];c.nextIndex=0;c.totalBytes=0;c.bytesDone=0;c.meter=null;c.downloadPage=null;renderCloudPrimary();
+}
+function switchToCloudFallback(){
+  const p=state.p2p;if(!p.files.length){showToast('There are no files to switch. Add files first.','info');return;}
+  const files=p.files.slice();resetP2P({role:'send'});
+  const c=state.cloud;c.runId++;if(c.xhr){try{c.xhr.abort();}catch(e){}c.xhr=null;}c.phase='idle';c.files=files.map(makeCloudItem);c.folderId=null;c.authToken=null;c.isGuest=true;c.results=[];c.nextIndex=0;c.totalBytes=0;c.bytesDone=0;c.meter=null;c.error=null;c.downloadPage=null;
+  setMode('cloud');renderCloudPrimary();showToast('Files moved to Cloud Drop. Starting upload…','info',2600);beginCloudSession();
+}
+
+/* File attach: drag & drop, browse, and Ctrl+V paste */
+function extFromMime(type){const map={'image/png':'png','image/jpeg':'jpg','image/gif':'gif','image/webp':'webp','image/svg+xml':'svg','text/plain':'txt','application/pdf':'pdf'};if(map[type])return map[type];const m=/^[a-z]+\/([a-z0-9.+-]+)/i.exec(type||'');if(m){const sub=m[1].split(/[.+-]/)[0];return /^[a-z0-9]{2,5}$/i.test(sub)?sub:'bin';}return 'bin';}
+function renamePastedFile(f,index){
+  const generic=!f.name||/^(image|blob)(\.[a-z0-9]+)?$/i.test(f.name)||!/\.[a-z0-9]{1,6}$/i.test(f.name);
+  if(!generic)return f;
+  const kind=(f.type||'').startsWith('image/')?'screenshot':'file';const name='pasted-'+kind+'-'+Date.now().toString(36)+'-'+(index+1)+'.'+extFromMime(f.type);
+  try{return new File([f],name,{type:f.type||'application/octet-stream',lastModified:Date.now()+index});}catch(e){try{Object.defineProperty(f,'name',{value:name});}catch(_){}return f;}
+}
+function extractClipboardFiles(clipboardData){
+  const out=[];if(!clipboardData)return out;
+  const items=clipboardData.items?Array.from(clipboardData.items):[];
+  for(const item of items){if(!item||item.kind!=='file')continue;const f=item.getAsFile&&item.getAsFile();if(f)out.push(renamePastedFile(f,out.length));}
+  if(!out.length&&clipboardData.files&&clipboardData.files.length)Array.from(clipboardData.files).forEach((f,i)=>out.push(renamePastedFile(f,i)));
+  return out;
+}
+function addFilesTo(target,fileList,{fromPaste=false}={}){
+  const incoming=Array.from(fileList||[]).filter(f=>f&&typeof f.size==='number');if(!incoming.length)return;
+  if(target==='p2p'){
+    const p=state.p2p;
+    if(p.phase==='idle'){
+      if(p.role!=='send')p.role='send';
+      const res=mergeUniqueFiles(p.files,incoming);p.files=res.merged;renderP2PPrimary();
+      if(fromPaste)showToast(res.added?(res.added+' pasted file'+(res.added===1?'':'s')+' attached.'):'Those files are already attached.','success',2100);
+    }else if(p.phase==='hosting'){
+      const res=mergeUniqueFiles(p.files,incoming);p.files=res.merged;
+      if(res.added){renderP2PPrimary();renderP2PAside();showToast(res.added+' file'+(res.added===1?'':'s')+' added to this room.','success',2200);}else showToast('Those files are already in this room.','info',2000);
+    }else showToast('Finish or cancel the current P2P session before adding files.','info',3200);
+  }else{
+    const c=state.cloud;if(c.phase!=='idle'){showToast('Finish or cancel the current upload before adding files.','info',3200);return;}
+    const res=mergeUniqueFiles(c.files.map(x=>x.file),incoming);c.files=res.merged.map(makeCloudItem);renderCloudPrimary();
+    if(fromPaste)showToast(res.added?(res.added+' pasted file'+(res.added===1?'':'s')+' attached.'):'Those files are already attached.','success',2100);
+  }
+}
+
+/* Event bindings */
+function bindEvents(){
+  $('#p2pFileInput').addEventListener('change',(e)=>{addFilesTo('p2p',e.target.files);e.target.value='';});
+  $('#cloudFileInput').addEventListener('change',(e)=>{addFilesTo('cloud',e.target.files);e.target.value='';});
+
+  document.addEventListener('pointerdown',(event)=>{
+    const btn=event.target instanceof Element?event.target.closest('button,.btn'):null;
+    if(!btn||btn.disabled)return;
+    const r=btn.getBoundingClientRect();if(!r.width||!r.height)return;
+    const s=document.createElement('span');s.className='td-ripple';
+    s.style.setProperty('--rx',(event.clientX-r.left)+'px');
+    s.style.setProperty('--ry',(event.clientY-r.top)+'px');
+    s.style.setProperty('--rs',String(Math.ceil(Math.max(r.width,r.height)/7)));
+    btn.appendChild(s);setTimeout(()=>s.remove(),700);
+  });
+
+  document.addEventListener('click',async(event)=>{
+    const el=event.target instanceof Element?event.target:null;if(!el)return;
+    const copyEl=el.closest('[data-copy]');
+    if(copyEl){event.preventDefault();const val=copyEl.getAttribute('data-copy')||'';if(!val)return;const ok=await copyText(val);showToast(ok?'Copied to clipboard.':'Could not copy automatically. Select the text and copy it manually.',ok?'success':'error',2100);return;}
+    const actionEl=el.closest('[data-action]');if(!actionEl)return;
+    const action=actionEl.dataset.action;const p=state.p2p,pc=state.cloud;
+    switch(action){
+      case 'browse':{const input=actionEl.dataset.target==='cloud'?$('#cloudFileInput'):$('#p2pFileInput');if(input){input.value='';input.click();}break;}
+      case 'p2p-role':{if(p.phase!=='idle')break;const r=actionEl.dataset.role==='receive'?'receive':'send';if(p.role!==r){p.role=r;renderP2PPrimary();}break;}
+      case 'remove-p2p-file':{if(p.phase!=='idle')break;const i=Number(actionEl.dataset.index);if(Number.isInteger(i)&&i>=0&&i<p.files.length){p.files.splice(i,1);renderP2PPrimary();}break;}
+      case 'clear-p2p-files':{if(p.phase!=='idle')break;p.files=[];renderP2PPrimary();break;}
+      case 'remove-cloud-file':{if(pc.phase!=='idle')break;const i=Number(actionEl.dataset.index);if(Number.isInteger(i)&&i>=0&&i<pc.files.length){pc.files.splice(i,1);renderCloudPrimary();}break;}
+      case 'clear-cloud-files':{if(pc.phase!=='idle')break;pc.files=[];renderCloudPrimary();break;}
+      case 'create-room':startHosting(p.files.slice());break;
+      case 'switch-cloud':switchToCloudFallback();break;
+      case 'cancel-host':cancelHosting();break;
+      case 'cancel-join':cancelJoining();break;
+      case 'cancel-transfer':cancelP2PTransfer();break;
+      case 'p2p-retry':retryP2P();break;
+      case 'new-p2p':resetP2P({role:p.role==='host'?'send':'receive'});break;
+      case 'download-all':downloadAllReceived();break;
+      case 'open-chat':openP2PChat();break;
+      case 'cloud-upload':if(pc.phase==='idle'&&!pc.xhr)beginCloudSession();break;
+      case 'cloud-cancel':cancelCloudUpload();break;
+      case 'cloud-retry':retryCloudUpload();break;
+      case 'cloud-reset':case 'cloud-new':resetCloudToSetup();break;
+      case 'open-history':openHistory();break;
+      default:break;
+    }
+  });
+
+  document.addEventListener('submit',(event)=>{
+    const form=event.target;
+    if(form&&form.id==='joinRoomForm'){event.preventDefault();const input=$('#roomCodeInput');joinRoom(input?input.value:'');}
+    else if(form&&form.id==='chatForm'){event.preventDefault();const input=$('#chatInput');if(!input)return;const text=input.value;if(text.trim()){sendChat(text);input.value='';}input.focus();}
+  });
+  document.addEventListener('input',(event)=>{if(event.target&&event.target.id==='roomCodeInput')state.p2p.roomInput=event.target.value;});
+
+  document.addEventListener('keydown',(event)=>{
+    if(event.key==='Escape'){if(!$('#settingsBackdrop').classList.contains('hidden'))closeSettings();else if($('#historyDrawer').classList.contains('open'))closeHistory();return;}
+    const el=event.target instanceof Element?event.target:null;
+    if(el&&el.classList.contains('dropzone')&&(event.key==='Enter'||event.key===' ')){event.preventDefault();el.click();}
+  });
+
+  /* Ctrl+V paste-to-send anywhere outside text fields */
+  document.addEventListener('paste',(event)=>{
+    const target=event.target;const tag=target&&target.tagName?target.tagName.toLowerCase():'';if(tag==='input'||tag==='textarea'||(target&&target.isContentEditable))return;if(isOverlayOpen())return;
+    const files=extractClipboardFiles(event.clipboardData);if(!files.length)return;event.preventDefault();
+    addFilesTo(state.mode==='cloud'?'cloud':'p2p',files,{fromPaste:true});
+  });
+
+  /* Drag and drop */
+  const hasFiles=(event)=>!!(event.dataTransfer&&Array.from(event.dataTransfer.types||[]).includes('Files'));
+  document.addEventListener('dragenter',(event)=>{
+    const dz=event.target instanceof Element?event.target.closest('.dropzone'):null;
+    if(hasFiles(event))event.preventDefault();
+    if(!dz||isOverlayOpen())return;event.preventDefault();dz.classList.add('drag-over');
+  });
+  document.addEventListener('dragover',(event)=>{
+    const dz=event.target instanceof Element?event.target.closest('.dropzone'):null;
+    if(hasFiles(event))event.preventDefault();
+    if(!dz||isOverlayOpen())return;event.preventDefault();if(event.dataTransfer)event.dataTransfer.dropEffect='copy';dz.classList.add('drag-over');
+  });
+  document.addEventListener('dragleave',(event)=>{
+    const dz=event.target instanceof Element?event.target.closest('.dropzone'):null;if(!dz)return;if(!event.relatedTarget||!dz.contains(event.relatedTarget))dz.classList.remove('drag-over');
+  });
+  document.addEventListener('drop',(event)=>{
+    const dz=event.target instanceof Element?event.target.closest('.dropzone'):null;
+    if(hasFiles(event))event.preventDefault();
+    if(!dz||isOverlayOpen())return;event.preventDefault();dz.classList.remove('drag-over');
+    if(event.dataTransfer&&event.dataTransfer.files&&event.dataTransfer.files.length)addFilesTo(dz.dataset.target==='cloud'?'cloud':'p2p',event.dataTransfer.files);
+  });
+
+  /* Mode switcher */
+  $$('.mode-btn').forEach(btn=>{
+    btn.addEventListener('click',()=>setMode(btn.dataset.mode));
+    btn.addEventListener('keydown',(event)=>{if(event.key!=='ArrowRight'&&event.key!=='ArrowLeft')return;event.preventDefault();const next=btn.dataset.mode==='p2p'?'cloud':'p2p';setMode(next);const nextBtn=$('.mode-btn[data-mode="'+next+'"]');if(nextBtn)nextBtn.focus();});
+  });
+
+  /* Header, history drawer, and settings modal */
+  $('#brandHome').addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
+  $('#themeToggle').addEventListener('click',toggleTheme);
+  $('#historyOpenBtn').addEventListener('click',()=>{$('#historyDrawer').classList.contains('open')?closeHistory():openHistory();});
+  $('#historyCloseBtn').addEventListener('click',closeHistory);
+  $('#historyBackdrop').addEventListener('click',closeHistory);
+  $('#historyClearBtn').addEventListener('click',()=>{
+    const btn=$('#historyClearBtn');if(!state.history.length){showToast('There are no recent links to clear.','info');return;}
+    if(!historyClearArmed){historyClearArmed=true;btn.innerHTML='<i data-lucide="check"></i>Confirm clear?';refreshIcons();clearTimeout(historyClearTimer);historyClearTimer=setTimeout(()=>{historyClearArmed=false;resetHistoryClearBtn();},3000);return;}
+    historyClearArmed=false;clearTimeout(historyClearTimer);state.history=[];persistHistory();renderHistory();resetHistoryClearBtn();showToast('Recent cloud links cleared.','info',2400);
+  });
+  $('#settingsOpenBtn').addEventListener('click',openSettings);
+  $('#settingsCloseBtn').addEventListener('click',closeSettings);
+  $('#settingsBackdrop').addEventListener('click',(event)=>{if(event.target===$('#settingsBackdrop'))closeSettings();});
+  $('#settingsResetBtn').addEventListener('click',()=>{
+    state.settings={turnUrls:'',turnUsername:'',turnCredential:'',gofileToken:''};storageRemove(LS.settings);['#turnUrlInput','#turnUserInput','#turnCredInput','#gofileTokenInput'].forEach(sel=>{const el=$(sel);if(el)el.value='';});closeSettings();if(state.cloud.phase==='idle')renderCloudPrimary();showToast('Network and token settings were reset.','info',2800);
+  });
+  $('#settingsForm').addEventListener('submit',(event)=>{
+    event.preventDefault();
+    const rawTurn=$('#turnUrlInput').value.trim(),user=$('#turnUserInput').value.trim(),cred=$('#turnCredInput').value.trim(),token=$('#gofileTokenInput').value.trim();const parsed=parseIceUrls(rawTurn);
+    if(parsed===null){showToast('TURN URL looks invalid. Use turn:host:port or turns:host:port.','error',4200);$('#turnUrlInput').focus();return;}
+    state.settings={turnUrls:parsed.join(', '),turnUsername:user,turnCredential:cred,gofileToken:token};saveSettingsToStorage();closeSettings();if(state.cloud.phase==='idle')renderCloudPrimary();showToast('Settings saved. New connections will use them.','success',2800);
+  });
+
+  /* Chat */
+  $('#chatToggle').addEventListener('click',()=>setChatCollapsed(!state.chat.collapsed));
+  $('#sendClipboardBtn').addEventListener('click',sendClipboardToPeer);
+
+  /* Hash links: open #room=… and auto-connect as receiver */
+  window.addEventListener('hashchange',()=>{
+    const code=getRoomFromHash();if(!isValidRoomCode(code)||state.p2p.phase!=='idle')return;setMode('p2p');state.p2p.role='receive';state.p2p.roomInput=code;renderP2PPrimary();joinRoom(code,{auto:true});
+  });
+  document.addEventListener('pointerdown',unlockAudio,{once:true,passive:true});
+  window.addEventListener('beforeunload',(event)=>{
+    const p=state.p2p,c=state.cloud;const busy=c.phase==='uploading'||(p.phase==='connected'&&p.transfer&&p.transfer.status!=='complete');if(busy){event.preventDefault();event.returnValue='';}
+  });
+}
+function openSettings(){
+  const s=state.settings;$('#turnUrlInput').value=s.turnUrls||'';$('#turnUserInput').value=s.turnUsername||'';$('#turnCredInput').value=s.turnCredential||'';$('#gofileTokenInput').value=s.gofileToken||'';
+  $('#settingsBackdrop').classList.remove('hidden');updateScrollLock();setTimeout(()=>{const el=$('#turnUrlInput');if(el)el.focus();},60);
+}
+function closeSettings(){$('#settingsBackdrop').classList.add('hidden');updateScrollLock();const btn=$('#settingsOpenBtn');if(btn)btn.focus();}
+
+/* Boot */
+function init(){
+  loadSettings();loadHistory();renderThemeButton();bindEvents();
+  setMode('p2p');renderCloudPrimary();renderP2PAside();renderHistory();refreshIcons();
+  const hashCode=getRoomFromHash();
+  if(hashCode&&isValidRoomCode(hashCode)){
+    state.mode='p2p';state.p2p.role='receive';state.p2p.roomInput=hashCode;setMode('p2p');
+    joinRoom(hashCode,{auto:true});
+  }else{
+    renderP2PPrimary();renderP2PAside();
+    if(/[#?&]room=/.test(location.hash))setTimeout(()=>showToast('That room link is not valid. Enter a code like TURBO-7X9K.','warning',3800),350);
+  }
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+</script>
+</body>
+</html>
