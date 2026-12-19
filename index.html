@@ -360,7 +360,7 @@ a.btn[target="_blank"]:hover svg{animation:tdExternalShoot .55s cubic-bezier(.34
         <p class="eyebrow"><i data-lucide="sparkles"></i>Why P2P Direct</p>
         <h3 class="font-display font-semibold text-[1.02rem] text-main mt-2 leading-snug">Your files skip the cloud.</h3>
         <div class="mt-4 space-y-3.5">
-          <div class="flex items-start gap-3"><span class="w-8 h-8 rounded-[10px] bg-accent-soft text-accent inline-flex items-center justify-center shrink-0"><i data-lucide="zap" class="w-4 h-4"></i></span><div><p class="text-[.8rem] font-semibold text-main">Full-speed, chunked streaming</p><p class="text-[.72rem] text-muted mt-0.5 leading-relaxed">Files stream as raw binary chunks up to 256 KB with live backpressure control and a deep send queue. Same-Wi-Fi transfers use the full speed of your local link while memory stays calm.</p></div></div>
+          <div class="flex items-start gap-3"><span class="w-8 h-8 rounded-[10px] bg-accent-soft text-accent inline-flex items-center justify-center shrink-0"><i data-lucide="zap" class="w-4 h-4"></i></span><div><p class="text-[.8rem] font-semibold text-main">Full-speed, chunked streaming</p><p class="text-[.72rem] text-muted mt-0.5 leading-relaxed">Files stream over up to 4 parallel encrypted links in small chunks, with live backpressure control. More links keep far-apart devices moving without building a long send queue.</p></div></div>
           <div class="flex items-start gap-3"><span class="w-8 h-8 rounded-[10px] bg-success-soft text-success inline-flex items-center justify-center shrink-0"><i data-lucide="shield-check" class="w-4 h-4"></i></span><div><p class="text-[.8rem] font-semibold text-main">Encrypted browser to browser</p><p class="text-[.72rem] text-muted mt-0.5 leading-relaxed">WebRTC encrypts the data channel in transit. Nothing is stored on a TurboDrop server.</p></div></div>
           <div class="flex items-start gap-3"><span class="w-8 h-8 rounded-[10px] bg-warn-soft text-warn inline-flex items-center justify-center shrink-0"><i data-lucide="globe" class="w-4 h-4"></i></span><div><p class="text-[.8rem] font-semibold text-main">Works across networks</p><p class="text-[.72rem] text-muted mt-0.5 leading-relaxed">Global STUN servers help peers connect across continents. Add TURN in Settings for strict NATs.</p></div></div>
         </div>
@@ -444,7 +444,7 @@ a.btn[target="_blank"]:hover svg{animation:tdExternalShoot .55s cubic-bezier(.34
 const $=(s,r=document)=>r.querySelector(s);
 const $$=(s,r=document)=>Array.from(r.querySelectorAll(s));
 const STUN_URLS=['stun:stun.l.google.com:19302','stun:stun1.l.google.com:19302','stun:stun2.l.google.com:19302','stun:global.stun.twilio.com:3478'];
-const READ_SLAB_SIZE=4*1024*1024, MAX_CHUNK_SIZE=256*1024, MIN_CHUNK_SIZE=64*1024, HIGH_WATER=8*1024*1024, LOW_WATER=4*1024*1024, FALLBACK_DELAY_MS=30000;
+const READ_SLAB_SIZE=1024*1024, MAX_CHUNK_SIZE=64*1024, MIN_CHUNK_SIZE=16*1024, HIGH_WATER=512*1024, LOW_WATER=128*1024, LANE_COUNT=4, LANE_SPLIT_UNIT=64*1024, FALLBACK_DELAY_MS=30000;
 const GOFILE_UPLOAD_URL='https://upload.gofile.io/uploadfile';
 const ROOM_ALPHABET='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
 const LS={theme:'turbodrop.theme',settings:'turbodrop.settings.v1',history:'turbodrop.history.v1'};
@@ -454,7 +454,7 @@ const state={
   mode:'p2p',
   settings:{turnUrls:'',turnUsername:'',turnCredential:'',gofileToken:''},
   history:[],
-  p2p:{role:'send',phase:'idle',roomCode:null,roomInput:'',shareUrl:null,peer:null,peerReady:false,conn:null,files:[],transfer:null,error:null,everConnected:false,autoJoinRetries:0,roomCollisionRetries:0,runId:0,connectAttempt:0,fallbackTimer:null,fallbackStrong:false,connectTimer:null,pendingReady:null,pendingAck:null,activeFileIndex:-1,lastUiAt:0,qrRoomCode:null},
+  p2p:{role:'send',phase:'idle',roomCode:null,roomInput:'',shareUrl:null,peer:null,peerReady:false,conn:null,files:[],transfer:null,error:null,everConnected:false,autoJoinRetries:0,roomCollisionRetries:0,runId:0,connectAttempt:0,fallbackTimer:null,fallbackStrong:false,connectTimer:null,pendingReady:null,pendingAck:null,pendingStart:null,dataLanes:{},hostSid:null,activeFileIndex:-1,lastUiAt:0,qrRoomCode:null},
   cloud:{phase:'idle',files:[],folderId:null,authToken:null,isGuest:true,results:[],nextIndex:0,totalBytes:0,bytesDone:0,meter:null,xhr:null,error:null,downloadPage:null,runId:0,lastUiAt:0},
   chat:{messages:[],collapsed:false,unread:0}
 };
@@ -609,7 +609,7 @@ function handshakeInfo(){
     case 'hosting':return {cls:'waiting',dot:'waiting',title:'Waiting for Peer',sub:p.peerReady?'Room is live. Share the code or link with your receiver.':'Opening your secure room…',steps:['active','','']};
     case 'joining':return {cls:'connecting',dot:'connecting',title:'Connecting…',sub:'Looking for room '+code+'…',steps:['done','active','']};
     case 'connecting':return {cls:'connecting',dot:'connecting',title:'Connecting…',sub:'Receiver found. Setting up the encrypted data channel.',steps:['done','active','']};
-    case 'connected':return {cls:'connected',dot:'connected',title:'Direct P2P Connected (Encrypted)',sub:'Files travel straight between browsers over an encrypted WebRTC channel.',steps:['done','done','active']};
+    case 'connected':return {cls:'connected',dot:'connected',title:'Direct P2P Connected (Encrypted)',sub:'Files travel straight between browsers over parallel encrypted WebRTC links.',steps:['done','done','active']};
     case 'sender-complete':case 'receiver-complete':return {cls:'connected',dot:'connected',title:'Direct P2P Connected (Encrypted)',sub:'Transfer complete over a direct, encrypted WebRTC channel.',steps:['done','done','done']};
     default:{const conn=p.everConnected;return {cls:'error',dot:'error',title:'Connection interrupted',sub:'The direct link did not finish. Use Retry below, or fall back to Cloud Drop.',steps:conn?['done','done','error']:(p.role==='host'?['error','','']:['done','error',''])};}
   }
@@ -779,14 +779,14 @@ function clearFallbackCountdown(){const p=state.p2p;if(p.fallbackTimer){clearTim
 function beginFallbackCountdown(){clearFallbackCountdown();const p=state.p2p;p.fallbackStrong=false;const runId=p.runId;updateFallbackUI();p.fallbackTimer=setTimeout(()=>{if(p.runId!==runId||p.phase!=='hosting')return;p.fallbackStrong=true;updateFallbackUI();showToast('No receiver after 30 seconds. Switch these files to Cloud Drop with one click.','info',5200);},FALLBACK_DELAY_MS);}
 function clearConnectTimeout(){const p=state.p2p;if(p.connectTimer){clearTimeout(p.connectTimer);p.connectTimer=null;}}
 function armConnectTimeout(runId,ms=26000){clearConnectTimeout();const p=state.p2p;p.connectTimer=setTimeout(()=>{if(p.runId!==runId)return;if(p.phase==='joining'||p.phase==='connecting'){failP2P('Connection timed out','The peer did not answer in time. Check your network and try again. On strict corporate networks, add a TURN server in Settings.');}},ms);}
-function abortPendingWaiters(){const p=state.p2p;for(const key of ['pendingReady','pendingAck']){const w=p[key];p[key]=null;if(w){if(w.timer)clearTimeout(w.timer);try{w.reject(makeAbortError('Transfer cancelled'));}catch(e){}}}}
+function abortPendingWaiters(){const p=state.p2p;for(const key of ['pendingReady','pendingAck','pendingStart']){const w=p[key];p[key]=null;if(w){if(w.timer)clearTimeout(w.timer);try{w.reject(makeAbortError('Transfer cancelled'));}catch(e){}}}}
 function waitForReady(runId,timeoutMs){
   const p=state.p2p;
   return new Promise((resolve,reject)=>{
     const waiter={timer:null,resolve:null,reject:null};
     const finish=(fn)=>{if(p.pendingReady===waiter){if(waiter.timer)clearTimeout(waiter.timer);p.pendingReady=null;}fn();};
     waiter.timer=setTimeout(()=>{if(p.pendingReady===waiter){p.pendingReady=null;reject(new Error('The receiver did not answer in time. Please retry.'));}},timeoutMs);
-    waiter.resolve=()=>finish(()=>resolve());
+    waiter.resolve=(msg)=>finish(()=>resolve(msg));
     waiter.reject=(err)=>finish(()=>reject(err||makeAbortError('Transfer cancelled')));
     p.pendingReady=waiter;
   });
@@ -802,23 +802,38 @@ function waitForAck(runId,id,timeoutMs){
     p.pendingAck=waiter;
   });
 }
+function waitForStartAck(runId,id,timeoutMs){
+  const p=state.p2p;
+  return new Promise((resolve,reject)=>{
+    const waiter={id,timer:null,resolve:null,reject:null};
+    const finish=(fn)=>{if(p.pendingStart===waiter){if(waiter.timer)clearTimeout(waiter.timer);p.pendingStart=null;}fn();};
+    waiter.timer=setTimeout(()=>{if(p.pendingStart===waiter){p.pendingStart=null;reject(new Error('The receiver did not answer in time. Please retry.'));}},timeoutMs);
+    waiter.resolve=()=>finish(()=>resolve());
+    waiter.reject=(err)=>finish(()=>reject(err||makeAbortError('Transfer cancelled')));
+    p.pendingStart=waiter;
+  });
+}
 function waitForBuffer(runId,conn){
   const p=state.p2p;
   return new Promise((resolve,reject)=>{
-    const dc=conn.dataChannel;
+    const dc=conn&&conn.dataChannel;
     if(!dc||dc.readyState!=='open'||!conn.open){reject(new Error('The direct connection closed.'));return;}
     let buffered=0;try{buffered=dc.bufferedAmount||0;}catch(e){}
     if(buffered<=HIGH_WATER){resolve();return;}
-    const started=performance.now();
-    const tick=()=>{
-      if(p.runId!==runId||p.conn!==conn||!conn.open){reject(makeAbortError('Connection cancelled'));return;}
-      if(p.transfer&&p.transfer.cancelled){reject(makeAbortError('Transfer cancelled'));return;}
-      let amount=0;try{amount=dc.bufferedAmount||0;}catch(e){reject(new Error('The direct connection closed.'));return;}
-      if(amount<=LOW_WATER){resolve();return;}
-      if(performance.now()-started>60000){reject(new Error('The transfer stalled. The connection may be too slow or interrupted. Please retry.'));return;}
-      setTimeout(tick,2);
+    let done=false,pollTimer=null,stallTimer=null;
+    const finish=(err)=>{if(done)return;done=true;if(pollTimer)clearInterval(pollTimer);if(stallTimer)clearTimeout(stallTimer);try{dc.removeEventListener('bufferedamountlow',onLow);}catch(e){}if(err)reject(err);else resolve();};
+    const check=()=>{
+      if(done)return;
+      if(p.runId!==runId||!conn.open){finish(makeAbortError('Connection cancelled'));return;}
+      if(p.transfer&&p.transfer.cancelled){finish(makeAbortError('Transfer cancelled'));return;}
+      let amount=0;try{amount=dc.bufferedAmount||0;}catch(e){finish(new Error('The direct connection closed.'));return;}
+      if(amount<=LOW_WATER)finish();
     };
-    setTimeout(tick,2);
+    const onLow=()=>check();
+    let hasEvent=false;try{hasEvent=typeof dc.addEventListener==='function'&&('onbufferedamountlow' in dc);}catch(e){}
+    if(hasEvent){try{dc.bufferedAmountLowThreshold=LOW_WATER;dc.addEventListener('bufferedamountlow',onLow);}catch(e){hasEvent=false;}}
+    if(!hasEvent)pollTimer=setInterval(check,4);
+    stallTimer=setTimeout(()=>{if(done)return;let amount=0;try{amount=dc.bufferedAmount||0;}catch(e){}if(amount<=LOW_WATER)finish();else if(p.runId!==runId||!conn.open)finish(makeAbortError('Connection cancelled'));else finish(new Error('The transfer stalled. The connection may be too slow or interrupted. Please retry.'));},60000);
   });
 }
 
@@ -837,9 +852,37 @@ function describePeerError(err){
   if(type==='invalid-id')return {title:'Invalid room code',message:'That room code is not valid. Go back and create or enter a fresh code.'};
   return {title:'P2P connection error',message:(err&&err.message)?String(err.message):'Something interrupted the direct connection. Please retry.'};
 }
+function closeDataLanes(){
+  const p=state.p2p;
+  for(const key of Object.keys(p.dataLanes)){const c=p.dataLanes[key];delete p.dataLanes[key];try{if(c)c.close();}catch(e){}}
+  p.hostSid=null;
+}
+function bindLaneHandlers(laneId,conn){
+  const p=state.p2p;
+  conn.on('data',(data)=>{handleLaneData(laneId,data).catch(()=>{if(p.conn)failP2P('Transfer error','The browser could not process incoming file data. Please retry.');});});
+  conn.on('close',()=>{for(const key of Object.keys(p.dataLanes)){if(p.dataLanes[key]===conn)delete p.dataLanes[key];}});
+  conn.on('error',()=>{});
+}
+function acceptHostDataLane(conn,laneId,sid){
+  const p=state.p2p;
+  if(laneId<1||laneId>=LANE_COUNT||!['hosting','connecting','connected'].includes(p.phase)){try{conn.close();}catch(e){}return;}
+  if(p.conn&&p.conn.open&&p.hostSid&&sid&&sid!==p.hostSid){try{conn.close();}catch(e){}return;}
+  const key=(sid||'default')+':'+laneId;
+  const old=p.dataLanes[key];if(old&&old!==conn){try{old.close();}catch(e){}}
+  p.dataLanes[key]=conn;bindLaneHandlers(laneId,conn);
+}
+function openReceiverDataLanes(peer,code,sid){
+  const p=state.p2p;
+  for(let laneId=1;laneId<LANE_COUNT;laneId++){
+    let lc;try{lc=peer.connect(code,{reliable:true,serialization:'raw',metadata:{app:'TurboDrop',dataLane:true,laneId,session:sid}});}catch(e){continue;}
+    if(!lc)continue;
+    p.dataLanes[laneId]=lc;bindLaneHandlers(laneId,lc);
+  }
+}
 function cleanupConnection(){
   const p=state.p2p;p.runId++;abortPendingWaiters();clearFallbackCountdown();clearConnectTimeout();
   if(p.conn){const c=p.conn;p.conn=null;try{c.close();}catch(e){}}
+  closeDataLanes();
   if(p.peer){const peer=p.peer;p.peer=null;try{peer.destroy();}catch(e){}}
   p.peerReady=false;p.activeFileIndex=-1;
 }
@@ -865,6 +908,8 @@ function createHostPeer(collisionRetries){
   peer.on('open',()=>{if(p.peer!==peer)return;p.peerReady=true;p.roomCollisionRetries=collisionRetries;if(p.phase==='hosting')renderP2PPrimary();updateWaitHint();renderP2PAside();showToast('Room is live. Share the code or link with your receiver.','success',2600);});
   peer.on('connection',(conn)=>{
     if(p.peer!==peer)return;
+    const md=(conn&&conn.metadata)||{};
+    if(md.dataLane){acceptHostDataLane(conn,Number(md.laneId)||0,String(md.session||''));return;}
     if(p.conn){if(p.conn.open){try{conn.close();}catch(e){}return;}const old=p.conn;p.conn=null;try{old.close();}catch(e){}abortPendingWaiters();}
     acceptIncomingConnection(conn,peer);
   });
@@ -883,7 +928,9 @@ function createHostPeer(collisionRetries){
   });
 }
 function acceptIncomingConnection(conn,peer){
-  const p=state.p2p;p.conn=conn;p.phase='connecting';p.everConnected=false;p.error=null;clearFallbackCountdown();p.fallbackStrong=false;
+  const p=state.p2p;const sid=String((conn&&conn.metadata&&conn.metadata.session)||'default');
+  for(const key of Object.keys(p.dataLanes)){if(!key.startsWith(sid+':')){const c=p.dataLanes[key];delete p.dataLanes[key];try{c.close();}catch(e){}}}
+  p.hostSid=sid;p.conn=conn;p.phase='connecting';p.everConnected=false;p.error=null;clearFallbackCountdown();p.fallbackStrong=false;
   renderP2PPrimary();renderP2PAside();armConnectTimeout(p.runId,28000);attachConnHandlers(conn);
 }
 function joinRoom(raw,{auto=false}={}){
@@ -899,10 +946,12 @@ function startJoinPeer(code){
   cleanupConnection();releaseTransferUrls(p.transfer);p.transfer=null;p.phase='joining';p.error=null;p.peerReady=false;p.activeFileIndex=-1;renderP2PPrimary();renderP2PAside();
   let peer;try{peer=new Peer(peerOptions());}catch(err){failP2P('Could not start P2P','PeerJS could not start in this browser. Check your connection, then retry.');return;}
   p.peer=peer;armConnectTimeout(p.runId,26000);
+  const sid=uid();p.joinSid=sid;
   const connectOnce=()=>{
     if(p.peer!==peer||p.phase!=='joining')return;let conn;p.connectAttempt=(p.connectAttempt||0)+1;
-    try{conn=peer.connect(code,{reliable:true,serialization:'raw',metadata:{app:'TurboDrop'}});}catch(err){failP2P('Could not connect','That room code is not valid for a direct connection. Check the code and retry.');return;}
+    try{conn=peer.connect(code,{reliable:true,serialization:'raw',metadata:{app:'TurboDrop',session:sid}});}catch(err){failP2P('Could not connect','That room code is not valid for a direct connection. Check the code and retry.');return;}
     p.conn=conn;attachConnHandlers(conn);
+    openReceiverDataLanes(peer,code,sid);
   };
   peer.on('open',connectOnce);
   peer.on('disconnected',()=>{if(p.peer!==peer)return;if(!peer.destroyed){try{peer.reconnect();}catch(e){}}});
@@ -934,32 +983,59 @@ function handleConnectionOpen(conn){
     const t=makeTransfer('send',files);p.transfer=t;p.activeFileIndex=-1;p.lastUiAt=0;renderP2PPrimary();renderP2PAside();runHostTransfer(p.runId,conn,t,files);
   }else{p.transfer=null;renderP2PPrimary();renderP2PAside();sendControl(conn,{type:'hello',app:'TurboDrop',protocol:1,role:'receiver'});}
 }
+function collectSendLanes(conn,readyMsg){
+  const p=state.p2p;const want=Math.max(1,Math.min(LANE_COUNT,Number(readyMsg&&readyMsg.lanes)||1));
+  const lanes=[{id:0,conn}];
+  if(p.hostSid){for(let id=1;id<LANE_COUNT&&lanes.length<want;id++){const c=p.dataLanes[p.hostSid+':'+id];if(c&&c.open)lanes.push({id,conn:c});}}
+  return lanes;
+}
+function splitFileAcrossLanes(size,lanes){
+  const count=lanes.length;if(count<=1||size<=0)return [{id:lanes[0].id,start:0,end:size}];
+  const totalChunks=Math.max(1,Math.ceil(size/LANE_SPLIT_UNIT));const base=Math.floor(totalChunks/count),extra=totalChunks%count;const out=[];let idx=0;
+  for(let i=0;i<count;i++){const n=base+(i<extra?1:0);const start=Math.min(size,idx*LANE_SPLIT_UNIT);idx+=n;const end=Math.min(size,idx*LANE_SPLIT_UNIT);out.push({id:lanes[i].id,start,end});}
+  return out;
+}
 async function runHostTransfer(runId,conn,t,files){
   const p=state.p2p;const alive=()=>p.runId===runId&&p.conn===conn&&conn.open;
   try{
     if(!sendControl(conn,{type:'hello',app:'TurboDrop',protocol:1,role:'host'})||!sendControl(conn,{type:'manifest',transferId:t.id,files:t.files.map(f=>({id:f.id,name:f.name,size:f.size,type:f.type})),totalBytes:t.totalBytes}))throw new Error('The connection closed before the transfer could start.');
-    await waitForReady(runId,20000);if(!alive())return;
+    const readyMsg=await waitForReady(runId,20000);if(!alive())return;
+    const wantLanes=Math.max(1,Math.min(LANE_COUNT,Number(readyMsg&&readyMsg.lanes)||1));
+    let lanes=collectSendLanes(conn,readyMsg);const laneDeadline=performance.now()+700;
+    while(lanes.length<wantLanes&&performance.now()<laneDeadline&&alive()){await new Promise(r=>setTimeout(r,25));lanes=collectSendLanes(conn,readyMsg);}
     t.status='sending';t.meter.reset(0);p.lastUiAt=0;renderP2PPrimary();
-    const chunkSize=pickChunkSize(conn);
     for(let i=0;i<files.length;i++){
       if(!alive())return;const file=files[i],meta=t.files[i];meta.status='active';meta.bytes=0;p.activeFileIndex=i;t.bytesDone=t.completedBytes;
-      sendControl(conn,{type:'file-start',id:meta.id,index:i});renderP2PPrimary();
-      for(let offset=0;offset<file.size;){
-        if(!alive())return;
-        const slabEnd=Math.min(offset+READ_SLAB_SIZE,file.size);
-        const slab=await file.slice(offset,slabEnd).arrayBuffer();if(!alive())return;
-        for(let pos=0;pos<slab.byteLength;pos+=chunkSize){
-          if(!alive())return;
-          let buffered=0;try{buffered=conn.dataChannel?conn.dataChannel.bufferedAmount||0:0;}catch(e){}
-          if(buffered>HIGH_WATER){await waitForBuffer(runId,conn);if(!alive())return;}
-          const end=Math.min(pos+chunkSize,slab.byteLength);
-          const buf=(pos===0&&end===slab.byteLength)?slab:slab.slice(pos,end);
-          try{conn.send(buf);}catch(err){throw new Error('Could not send data over the direct connection. The receiver may have disconnected.');}
-          meta.bytes=offset+end;t.bytesDone=t.completedBytes+meta.bytes;const now=performance.now();
-          if(now-p.lastUiAt>60){p.lastUiAt=now;t.meter.sample(t.bytesDone);updateP2PProgressUI();}
-        }
-        offset=slabEnd;
-      }
+      const laneRanges=splitFileAcrossLanes(file.size,lanes);
+      const startAck=waitForStartAck(runId,meta.id,20000);
+      if(!sendControl(conn,{type:'file-start',id:meta.id,index:i,lanes:laneRanges.map(r=>({id:r.id,start:r.start,end:r.end}))}))throw new Error('The connection closed before the file could start.');
+      renderP2PPrimary();
+      await startAck;if(!alive())return;
+      let sent=0;
+      const noteSent=(n)=>{sent+=n;meta.bytes=Math.min(file.size,sent);t.bytesDone=t.completedBytes+meta.bytes;const now=performance.now();if(now-p.lastUiAt>60){p.lastUiAt=now;t.meter.sample(t.bytesDone);updateP2PProgressUI();}};
+      const runLane=(range,idx)=>{
+        const lconn=lanes[idx].conn;const csize=pickChunkSize(lconn);
+        return (async()=>{
+          let offset=range.start;
+          while(offset<range.end){
+            if(!alive())return;
+            const slabEnd=Math.min(offset+READ_SLAB_SIZE,range.end);
+            const slab=await file.slice(offset,slabEnd).arrayBuffer();if(!alive())return;
+            for(let pos=0;pos<slab.byteLength;pos+=csize){
+              if(!alive())return;
+              if(!lconn.open)throw new Error('A parallel link closed during the transfer. Please retry.');
+              let buffered=0;try{buffered=lconn.dataChannel?lconn.dataChannel.bufferedAmount||0:0;}catch(e){}
+              if(buffered>HIGH_WATER){await waitForBuffer(runId,lconn);if(!alive())return;}
+              const end=Math.min(pos+csize,slab.byteLength);
+              const buf=(pos===0&&end===slab.byteLength)?slab:slab.slice(pos,end);
+              try{lconn.send(buf);}catch(err){throw new Error('Could not send data over the direct connection. The receiver may have disconnected.');}
+              noteSent(end-pos);
+            }
+            offset=slabEnd;
+          }
+        })();
+      };
+      await Promise.all(laneRanges.map((range,idx)=>runLane(range,idx)));if(!alive())return;
       const ack=waitForAck(runId,meta.id,90000);if(!sendControl(conn,{type:'file-end',id:meta.id}))throw new Error('The connection closed while finishing a file.');
       await ack;if(!alive())return;
       meta.status='done';meta.bytes=file.size;t.completedBytes+=file.size;t.bytesDone=t.completedBytes;p.activeFileIndex=-1;t.meter.sample(t.bytesDone);renderP2PPrimary();
@@ -989,16 +1065,21 @@ function finishHostComplete(runId,conn,t){
 async function handleConnectionData(data){
   const p=state.p2p;
   if(typeof data==='string'){let msg;try{msg=JSON.parse(data);}catch(e){return;}handleControlMessage(msg);return;}
+  if(p.role==='receiver')await handleLaneData(0,data);
+}
+async function handleLaneData(laneId,data){
+  const p=state.p2p;if(p.role!=='receiver'||typeof data==='string')return;
   let buffer=null;
   if(data instanceof ArrayBuffer)buffer=data;
   else if(ArrayBuffer.isView(data))buffer=data.buffer.slice(data.byteOffset,data.byteOffset+data.byteLength);
   else if(typeof Blob!=='undefined'&&data instanceof Blob){try{buffer=await data.arrayBuffer();}catch(e){return;}}
-  if(!buffer||p.role!=='receiver')return;handleIncomingChunk(buffer);
+  if(!buffer)return;handleIncomingLaneChunk(Number(laneId)||0,buffer);
 }
 function handleControlMessage(msg){
   if(!msg||typeof msg!=='object')return;const p=state.p2p;
   switch(msg.type){
     case 'ready':if(p.pendingReady)p.pendingReady.resolve();break;
+    case 'file-start-ack':if(p.pendingStart&&p.pendingStart.id===msg.id)p.pendingStart.resolve();break;
     case 'manifest':if(p.role==='receiver')acceptManifest(msg);break;
     case 'file-start':if(p.role==='receiver')acceptFileStart(msg);break;
     case 'file-end':if(p.role==='receiver')acceptFileEnd(msg);break;
@@ -1016,25 +1097,47 @@ function acceptManifest(msg){
   const files=msg.files.slice(0,50000).map((f,i)=>({id:String((f&&f.id)??i),name:String((f&&f.name)||('file-'+(i+1))).slice(0,500),size:Math.max(0,Number(f&&f.size)||0),type:typeof (f&&f.type)==='string'?(f.type||'').slice(0,120):'',status:'queued',bytes:0,url:null}));
   const totalBytes=files.reduce((s,f)=>s+f.size,0);
   p.transfer={id:typeof msg.transferId==='string'?msg.transferId:uid(),direction:'receive',status:'receiving',files,totalBytes,bytesDone:0,completedBytes:0,meter:new SpeedMeter(),currentFile:null};p.activeFileIndex=-1;p.lastUiAt=0;
-  sendControl(conn,{type:'ready'});renderP2PPrimary();renderP2PAside();
+  renderP2PPrimary();renderP2PAside();
+  let laneWait=0;const sendReady=()=>{if(p.conn!==conn||!conn.open)return;const openCount=1+Object.keys(p.dataLanes).filter(k=>p.dataLanes[k]&&p.dataLanes[k].open).length;if(openCount>=LANE_COUNT||laneWait>=800){sendControl(conn,{type:'ready',lanes:Math.min(LANE_COUNT,openCount)});return;}laneWait+=25;setTimeout(sendReady,25);};sendReady();
 }
 function acceptFileStart(msg){
   const p=state.p2p,t=p.transfer,conn=p.conn;if(!t||t.direction!=='receive'||!conn||!conn.open)return;
   const idx=Number.isInteger(msg.index)?msg.index:-1;let meta=t.files.find(f=>f.id===msg.id);if(!meta&&idx>=0)meta=t.files[idx];if(!meta)return;
   if(t.currentFile){sendControl(conn,{type:'error',message:'The incoming file stream arrived out of order.'});failP2P('Transfer error','The incoming file stream was out of order. Please retry.');return;}
-  meta.status='active';meta.bytes=0;t.currentFile={id:meta.id,meta,size:meta.size,parts:[],received:0};p.activeFileIndex=t.files.indexOf(meta);renderP2PPrimary();
+  let ranges=Array.isArray(msg.lanes)?msg.lanes.map(r=>({id:Number(r&&r.id)||0,start:Math.max(0,Number(r&&r.start)||0),end:Math.min(meta.size,Math.max(0,Number(r&&r.end)||0))})):[{id:0,start:0,end:meta.size}];
+  ranges=ranges.filter(r=>r.end>=r.start&&r.start<=meta.size).sort((a,b)=>a.start-b.start);
+  let ok=ranges.length>0,cursor=0;for(const r of ranges){if(r.start!==cursor){ok=false;break;}cursor=r.end;}if(cursor!==meta.size)ok=false;
+  if(!ok){if(conn&&conn.open)sendControl(conn,{type:'error',message:'The incoming file plan was not valid.'});failP2P('Transfer error','The incoming file plan was not valid. Please retry.');return;}
+  meta.status='active';meta.bytes=0;
+  t.currentFile={id:meta.id,meta,size:meta.size,lanes:ranges.map(r=>({id:r.id,start:r.start,end:r.end,parts:[],received:0})),receivedTotal:0,endSeen:false};
+  p.activeFileIndex=t.files.indexOf(meta);renderP2PPrimary();
+  sendControl(conn,{type:'file-start-ack',id:meta.id});
 }
-function handleIncomingChunk(buf){
-  const p=state.p2p,t=p.transfer;if(!t||t.direction!=='receive'||!t.currentFile)return;const cf=t.currentFile;
-  if(cf.received+buf.byteLength>cf.size){if(p.conn&&p.conn.open)sendControl(p.conn,{type:'error',message:'Received more data than expected for "'+cf.meta.name+'".'});failP2P('Transfer error','The incoming file was larger than expected. Please retry.');return;}
-  cf.parts.push(buf);cf.received+=buf.byteLength;cf.meta.bytes=cf.received;t.bytesDone=t.completedBytes+cf.received;const now=performance.now();
-  if(now-p.lastUiAt>90){p.lastUiAt=now;t.meter.sample(t.bytesDone);updateP2PProgressUI();}
+function handleIncomingLaneChunk(laneId,buf){
+  const p=state.p2p,t=p.transfer;if(!t||t.direction!=='receive'||!t.currentFile)return;
+  const cf=t.currentFile,conn=p.conn;const lane=cf.lanes.find(l=>l.id===laneId);
+  if(!lane){if(conn&&conn.open)sendControl(conn,{type:'error',message:'Data arrived on an unknown link.'});failP2P('Transfer error','The incoming file data arrived on an unknown link. Please retry.');return;}
+  if(lane.received+buf.byteLength>lane.end-lane.start){if(conn&&conn.open)sendControl(conn,{type:'error',message:'Received more data than expected for "'+cf.meta.name+'".'});failP2P('Transfer error','The incoming file was larger than expected. Please retry.');return;}
+  lane.parts.push(buf);lane.received+=buf.byteLength;cf.receivedTotal+=buf.byteLength;cf.meta.bytes=cf.receivedTotal;t.bytesDone=t.completedBytes+cf.receivedTotal;
+  const now=performance.now();if(now-p.lastUiAt>90){p.lastUiAt=now;t.meter.sample(t.bytesDone);updateP2PProgressUI();}
+  maybeFinishIncomingFile();
+}
+function incomingLanesComplete(cf){return cf.lanes.every(l=>l.received===l.end-l.start);}
+function maybeFinishIncomingFile(){
+  const p=state.p2p,t=p.transfer;if(!t||t.direction!=='receive'||!t.currentFile)return;
+  const cf=t.currentFile;if(!cf.endSeen||!incomingLanesComplete(cf))return;
+  finishIncomingFile(cf);
 }
 function acceptFileEnd(msg){
-  const p=state.p2p,t=p.transfer,conn=p.conn;if(!t||t.direction!=='receive'||!t.currentFile||t.currentFile.id!==msg.id)return;const cf=t.currentFile;
-  if(cf.received!==cf.size){if(conn&&conn.open)sendControl(conn,{type:'error',message:'File size mismatch for "'+cf.meta.name+'".'});failP2P('Transfer error','“'+cf.meta.name+'” arrived incomplete. Please retry.');return;}
+  const p=state.p2p,t=p.transfer;if(!t||t.direction!=='receive'||!t.currentFile||t.currentFile.id!==msg.id)return;
+  t.currentFile.endSeen=true;maybeFinishIncomingFile();
+}
+function finishIncomingFile(cf){
+  const p=state.p2p,t=p.transfer,conn=p.conn;if(!t||t.currentFile!==cf)return;
+  if(!incomingLanesComplete(cf)||cf.receivedTotal!==cf.size){if(conn&&conn.open)sendControl(conn,{type:'error',message:'File size mismatch for "'+cf.meta.name+'".'});failP2P('Transfer error','“'+cf.meta.name+'” arrived incomplete. Please retry.');return;}
+  const parts=[];for(const l of cf.lanes)for(const part of l.parts)parts.push(part);
   let url;
-  try{const blob=new Blob(cf.parts,{type:cf.meta.type||'application/octet-stream'});url=URL.createObjectURL(blob);}catch(err){if(conn&&conn.open)sendControl(conn,{type:'error',message:'The browser could not assemble the received file.'});failP2P('Could not save file','The browser ran out of memory or could not assemble “'+cf.meta.name+'”. Try a smaller file.');return;}
+  try{const blob=new Blob(parts,{type:cf.meta.type||'application/octet-stream'});url=URL.createObjectURL(blob);}catch(err){if(conn&&conn.open)sendControl(conn,{type:'error',message:'The browser could not assemble the received file.'});failP2P('Could not save file','The browser ran out of memory or could not assemble “'+cf.meta.name+'”. Try a smaller file.');return;}
   cf.meta.url=url;cf.meta.status='done';cf.meta.bytes=cf.meta.size;t.completedBytes+=cf.meta.size;t.bytesDone=t.completedBytes;t.currentFile=null;p.activeFileIndex=-1;
   if(conn&&conn.open)sendControl(conn,{type:'file-ack',id:cf.meta.id,ok:true});t.meter.sample(t.bytesDone);renderP2PPrimary();
   triggerFileDownload(url,cf.meta.name);
@@ -1050,7 +1153,7 @@ function acceptTransferComplete(){
   renderP2PPrimary();renderP2PAside();playChime('receive');showToast('Received '+t.files.length+' file'+(t.files.length===1?'':'s')+' over direct P2P.','success',3800);announce('Files received');
 }
 function handleConnectionClose(conn){
-  const p=state.p2p;if(p.conn!==conn)return;p.conn=null;clearConnectTimeout();abortPendingWaiters();
+  const p=state.p2p;if(p.conn!==conn)return;p.conn=null;clearConnectTimeout();abortPendingWaiters();closeDataLanes();
   if(['sender-complete','receiver-complete'].includes(p.phase)){renderP2PAside();return;}
   if(p.role==='host'){
     const hadTransfer=!!p.transfer;releaseTransferUrls(p.transfer);p.transfer=null;p.activeFileIndex=-1;p.everConnected=false;resetChat();
@@ -1077,7 +1180,7 @@ function cancelJoining(){const p=state.p2p;const code=p.roomCode||'';cleanupConn
 function cancelP2PTransfer(){
   const p=state.p2p;
   if(p.role==='host'){
-    const oldConn=p.conn,oldT=p.transfer;p.runId++;abortPendingWaiters();clearConnectTimeout();p.conn=null;p.activeFileIndex=-1;
+    const oldConn=p.conn,oldT=p.transfer;p.runId++;abortPendingWaiters();clearConnectTimeout();p.conn=null;closeDataLanes();p.activeFileIndex=-1;
     if(oldConn){sendControl(oldConn,{type:'cancel',message:'The sender cancelled this transfer.'});setTimeout(()=>{try{oldConn.close();}catch(e){}},90);}
     releaseTransferUrls(oldT);p.transfer=null;resetChat();
     if(p.peer&&!p.peer.destroyed){p.phase='hosting';p.everConnected=false;p.error=null;p.peerReady=!!p.peer.open;p.fallbackStrong=false;beginFallbackCountdown();renderP2PPrimary();renderP2PAside();showToast('Transfer cancelled. The room is still open for another receiver.','info',3200);}
