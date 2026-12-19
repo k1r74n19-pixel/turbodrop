@@ -1,7 +1,6 @@
 <!DOCTYPE html>
 <html lang="en" class="dark">
 <head>
-  <meta name="google-site-verification" content="Loxg0n6tQo4v9POlQ4HC6WdnfW3iE6WYLsUsrF-X_V4" />
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#05070f">
@@ -361,7 +360,7 @@ a.btn[target="_blank"]:hover svg{animation:tdExternalShoot .55s cubic-bezier(.34
         <p class="eyebrow"><i data-lucide="sparkles"></i>Why P2P Direct</p>
         <h3 class="font-display font-semibold text-[1.02rem] text-main mt-2 leading-snug">Your files skip the cloud.</h3>
         <div class="mt-4 space-y-3.5">
-          <div class="flex items-start gap-3"><span class="w-8 h-8 rounded-[10px] bg-accent-soft text-accent inline-flex items-center justify-center shrink-0"><i data-lucide="zap" class="w-4 h-4"></i></span><div><p class="text-[.8rem] font-semibold text-main">Full-speed, chunked streaming</p><p class="text-[.72rem] text-muted mt-0.5 leading-relaxed">Files stream as raw binary chunks up to 128 KB with live backpressure control. Same-Wi-Fi transfers use the full speed of your local link while memory stays calm.</p></div></div>
+          <div class="flex items-start gap-3"><span class="w-8 h-8 rounded-[10px] bg-accent-soft text-accent inline-flex items-center justify-center shrink-0"><i data-lucide="zap" class="w-4 h-4"></i></span><div><p class="text-[.8rem] font-semibold text-main">Full-speed, chunked streaming</p><p class="text-[.72rem] text-muted mt-0.5 leading-relaxed">Files stream as raw binary chunks up to 256 KB with live backpressure control and a deep send queue. Same-Wi-Fi transfers use the full speed of your local link while memory stays calm.</p></div></div>
           <div class="flex items-start gap-3"><span class="w-8 h-8 rounded-[10px] bg-success-soft text-success inline-flex items-center justify-center shrink-0"><i data-lucide="shield-check" class="w-4 h-4"></i></span><div><p class="text-[.8rem] font-semibold text-main">Encrypted browser to browser</p><p class="text-[.72rem] text-muted mt-0.5 leading-relaxed">WebRTC encrypts the data channel in transit. Nothing is stored on a TurboDrop server.</p></div></div>
           <div class="flex items-start gap-3"><span class="w-8 h-8 rounded-[10px] bg-warn-soft text-warn inline-flex items-center justify-center shrink-0"><i data-lucide="globe" class="w-4 h-4"></i></span><div><p class="text-[.8rem] font-semibold text-main">Works across networks</p><p class="text-[.72rem] text-muted mt-0.5 leading-relaxed">Global STUN servers help peers connect across continents. Add TURN in Settings for strict NATs.</p></div></div>
         </div>
@@ -445,7 +444,7 @@ a.btn[target="_blank"]:hover svg{animation:tdExternalShoot .55s cubic-bezier(.34
 const $=(s,r=document)=>r.querySelector(s);
 const $$=(s,r=document)=>Array.from(r.querySelectorAll(s));
 const STUN_URLS=['stun:stun.l.google.com:19302','stun:stun1.l.google.com:19302','stun:stun2.l.google.com:19302','stun:global.stun.twilio.com:3478'];
-const READ_SLAB_SIZE=1024*1024, MAX_CHUNK_SIZE=128*1024, MIN_CHUNK_SIZE=64*1024, HIGH_WATER=4*1024*1024, LOW_WATER=1024*1024, FALLBACK_DELAY_MS=30000;
+const READ_SLAB_SIZE=4*1024*1024, MAX_CHUNK_SIZE=256*1024, MIN_CHUNK_SIZE=64*1024, HIGH_WATER=8*1024*1024, LOW_WATER=4*1024*1024, FALLBACK_DELAY_MS=30000;
 const GOFILE_UPLOAD_URL='https://upload.gofile.io/uploadfile';
 const ROOM_ALPHABET='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
 const LS={theme:'turbodrop.theme',settings:'turbodrop.settings.v1',history:'turbodrop.history.v1'};
@@ -665,7 +664,7 @@ function buildP2PSession(){
   }else if(p.phase==='receiver-complete'){
     const files=t?t.files:[];const total=t?t.totalBytes:0;
     const rows=files.map(f=>'<div class="file-row">'+fileIconHtml(f.name,f.type)+'<div class="min-w-0 flex-1"><p class="file-name" title="'+escapeHtml(f.name)+'">'+escapeHtml(f.name)+'</p><p class="file-meta">'+formatBytes(f.size)+' · ready</p></div><a class="btn btn-secondary btn-sm shrink-0" href="'+escapeHtml(f.url||'#')+'" download="'+escapeHtml(f.name)+'"><i data-lucide="download"></i>Download</a></div>').join('');
-    body='<div class="mt-5 text-center"><div class="success-icon mx-auto"><i data-lucide="check"></i></div><h3 class="font-display font-semibold text-xl sm:text-2xl text-main mt-4">Files received</h3><p class="text-[.82rem] text-muted mt-1.5">'+files.length+' file'+(files.length===1?'':'s')+' · '+formatBytes(total)+' arrived over a direct, encrypted channel.</p></div><div class="mt-4 file-list max-h-72 overflow-y-auto pr-1">'+rows+'</div><div class="mt-5 flex flex-wrap gap-2.5">'+(files.length>1?'<button type="button" class="btn btn-primary" data-action="download-all"><i data-lucide="download"></i>Download all</button>':'')+'<button type="button" class="btn btn-secondary" data-action="new-p2p"><i data-lucide="rotate-ccw"></i>Leave room</button><button type="button" class="btn btn-secondary" data-action="open-chat"><i data-lucide="message-square"></i>Open chat</button></div><p class="hint mt-3">Downloads are saved by your browser. Files stay available in this tab until you leave or close it.</p>';
+    body='<div class="mt-5 text-center"><div class="success-icon mx-auto"><i data-lucide="check"></i></div><h3 class="font-display font-semibold text-xl sm:text-2xl text-main mt-4">Files received</h3><p class="text-[.82rem] text-muted mt-1.5">'+files.length+' file'+(files.length===1?'':'s')+' · '+formatBytes(total)+' arrived over a direct, encrypted channel.</p></div><div class="mt-4 file-list max-h-72 overflow-y-auto pr-1">'+rows+'</div><div class="mt-5 flex flex-wrap gap-2.5">'+(files.length>1?'<button type="button" class="btn btn-primary" data-action="download-all"><i data-lucide="download"></i>Download all</button>':'')+'<button type="button" class="btn btn-secondary" data-action="new-p2p"><i data-lucide="rotate-ccw"></i>Leave room</button><button type="button" class="btn btn-secondary" data-action="open-chat"><i data-lucide="message-square"></i>Open chat</button></div><p class="hint mt-3">Each file saves to your device automatically when it finishes. If your browser blocked a download, press its Download button above. Files stay available in this tab until you leave or close it.</p>';
   }else if(p.phase==='error'){
     const err=p.error||{title:'Connection interrupted',message:'Something interrupted the direct transfer. Please retry.'};
     body='<div class="error-card mt-4"><span class="err-icon"><i data-lucide="triangle-alert" class="w-[18px] h-[18px]"></i></span><div class="min-w-0"><h3 class="font-display font-semibold text-[.95rem] text-main">'+escapeHtml(err.title)+'</h3><p class="text-[.8rem] text-muted mt-1 leading-relaxed">'+escapeHtml(err.message)+'</p></div></div><div class="mt-5 flex flex-wrap gap-2.5"><button type="button" class="btn btn-primary" data-action="p2p-retry"><i data-lucide="refresh-cw"></i>Retry</button><button type="button" class="btn btn-secondary" data-action="new-p2p"><i data-lucide="rotate-ccw"></i>Start over</button>'+(p.role==='host'&&p.files.length?'<button type="button" class="btn btn-secondary" data-action="switch-cloud"><i data-lucide="cloud"></i>Send via Cloud Drop</button>':'')+'</div>';
@@ -817,9 +816,9 @@ function waitForBuffer(runId,conn){
       let amount=0;try{amount=dc.bufferedAmount||0;}catch(e){reject(new Error('The direct connection closed.'));return;}
       if(amount<=LOW_WATER){resolve();return;}
       if(performance.now()-started>60000){reject(new Error('The transfer stalled. The connection may be too slow or interrupted. Please retry.'));return;}
-      setTimeout(tick,4);
+      setTimeout(tick,2);
     };
-    setTimeout(tick,4);
+    setTimeout(tick,2);
   });
 }
 
@@ -950,7 +949,9 @@ async function runHostTransfer(runId,conn,t,files){
         const slabEnd=Math.min(offset+READ_SLAB_SIZE,file.size);
         const slab=await file.slice(offset,slabEnd).arrayBuffer();if(!alive())return;
         for(let pos=0;pos<slab.byteLength;pos+=chunkSize){
-          await waitForBuffer(runId,conn);if(!alive())return;
+          if(!alive())return;
+          let buffered=0;try{buffered=conn.dataChannel?conn.dataChannel.bufferedAmount||0:0;}catch(e){}
+          if(buffered>HIGH_WATER){await waitForBuffer(runId,conn);if(!alive())return;}
           const end=Math.min(pos+chunkSize,slab.byteLength);
           const buf=(pos===0&&end===slab.byteLength)?slab:slab.slice(pos,end);
           try{conn.send(buf);}catch(err){throw new Error('Could not send data over the direct connection. The receiver may have disconnected.');}
@@ -1036,6 +1037,11 @@ function acceptFileEnd(msg){
   try{const blob=new Blob(cf.parts,{type:cf.meta.type||'application/octet-stream'});url=URL.createObjectURL(blob);}catch(err){if(conn&&conn.open)sendControl(conn,{type:'error',message:'The browser could not assemble the received file.'});failP2P('Could not save file','The browser ran out of memory or could not assemble “'+cf.meta.name+'”. Try a smaller file.');return;}
   cf.meta.url=url;cf.meta.status='done';cf.meta.bytes=cf.meta.size;t.completedBytes+=cf.meta.size;t.bytesDone=t.completedBytes;t.currentFile=null;p.activeFileIndex=-1;
   if(conn&&conn.open)sendControl(conn,{type:'file-ack',id:cf.meta.id,ok:true});t.meter.sample(t.bytesDone);renderP2PPrimary();
+  triggerFileDownload(url,cf.meta.name);
+}
+function triggerFileDownload(url,name){
+  if(!url)return;
+  try{const a=document.createElement('a');a.href=url;a.download=name||'file';a.rel='noopener';a.style.display='none';document.body.appendChild(a);a.click();a.remove();}catch(e){}
 }
 function acceptTransferComplete(){
   const p=state.p2p,t=p.transfer;if(!t||t.direction!=='receive')return;
@@ -1083,7 +1089,7 @@ function cancelP2PTransfer(){
 function resetP2P({role=null}={}){
   const p=state.p2p;const nextRole=role||(p.role==='receiver'?'receive':'send');const savedInput=p.roomInput||'';cleanupConnection();releaseTransferUrls(p.transfer);p.transfer=null;p.role=nextRole;p.phase='idle';p.files=[];p.roomCode=null;p.shareUrl=null;p.roomInput=nextRole==='receive'?savedInput:'';p.error=null;p.everConnected=false;p.peerReady=false;p.fallbackStrong=false;p.qrRoomCode=null;p.autoJoinRetries=0;p.activeFileIndex=-1;resetChat();clearHash();renderP2PPrimary();renderP2PAside();
 }
-function downloadAllReceived(){const p=state.p2p,t=p.transfer;if(!t)return;const files=t.files.filter(f=>f.url);if(!files.length)return;files.forEach((f,i)=>setTimeout(()=>{try{const a=document.createElement('a');a.href=f.url;a.download=f.name;a.rel='noopener';document.body.appendChild(a);a.click();a.remove();}catch(e){}},i*320));showToast('Starting '+files.length+' downloads. Your browser may ask to allow multiple downloads.','info',3800);}
+function downloadAllReceived(){const p=state.p2p,t=p.transfer;if(!t)return;const files=t.files.filter(f=>f.url);if(!files.length)return;files.forEach((f,i)=>setTimeout(()=>triggerFileDownload(f.url,f.name),i*320));showToast('Starting '+files.length+' downloads. Your browser may ask to allow multiple downloads.','info',3800);}
 function openP2PChat(){if(!isChatAvailable())return;setChatCollapsed(false);renderP2PAside();const card=$('#chatCard');if(card)card.scrollIntoView({behavior:'smooth',block:'center'});setTimeout(()=>{const i=$('#chatInput');if(i)i.focus();},350);}
 
 /* Cloud Drop engine (Gofile) */
